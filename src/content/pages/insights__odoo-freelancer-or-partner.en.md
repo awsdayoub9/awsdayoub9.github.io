@@ -27,7 +27,7 @@ cta:
   body: "Describe your company in a few lines: entities, users, apps in scope, whether you have in-house IT. I will tell you honestly whether a freelancer fits, or whether you should be talking to a partner."
   whatsapp_label: "Message on WhatsApp"
   email_label: "Send an email"
-draft: true
+draft: false
 sources:
   - label: "Odoo partner directory"
     url: "https://www.odoo.com/partners"

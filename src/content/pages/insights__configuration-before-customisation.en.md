@@ -28,7 +28,7 @@ cta:
   body: "Send one requirement you think needs custom code. I will reply with where it lands in the sequence and why, before any quote."
   whatsapp_label: "Message on WhatsApp"
   email_label: "Send an email"
-draft: true
+draft: false
 sources:
   - label: "Upgrade — Odoo 19.0 documentation"
     url: "https://www.odoo.com/documentation/19.0/administration/upgrade.html"

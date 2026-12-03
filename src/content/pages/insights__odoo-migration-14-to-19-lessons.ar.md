@@ -31,7 +31,7 @@ cta:
   body: "أرسلوا إلي قائمة وحداتكم المخصصة والإصدار الذي تعملون عليه، وسأخبركم بما أتحقق منه أولا، قبل أي عرض سعر."
   whatsapp_label: "راسلني على واتساب"
   email_label: "راسلني عبر البريد الإلكتروني"
-draft: true
+draft: false
 sources:
   - label: "الترقية — وثائق أودو 19.0"
     url: "https://www.odoo.com/documentation/19.0/administration/upgrade.html"

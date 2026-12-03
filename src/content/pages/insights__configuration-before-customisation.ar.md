@@ -28,7 +28,7 @@ cta:
   body: "أرسلوا متطلبا واحدا تظنون أنه يحتاج إلى كود مخصص، وسأرد عليكم بموقعه في التسلسل والسبب، قبل أي عرض سعر."
   whatsapp_label: "راسلني على واتساب"
   email_label: "راسلني عبر البريد الإلكتروني"
-draft: true
+draft: false
 sources:
   - label: "الترقية — وثائق أودو 19.0"
     url: "https://www.odoo.com/documentation/19.0/administration/upgrade.html"

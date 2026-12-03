@@ -31,7 +31,7 @@ cta:
   body: "Send me the list of your custom modules and the version you are on. I will tell you what I would check first, before any quote."
   whatsapp_label: "Message on WhatsApp"
   email_label: "Send an email"
-draft: true
+draft: false
 sources:
   - label: "Upgrade — Odoo 19.0 documentation"
     url: "https://www.odoo.com/documentation/19.0/administration/upgrade.html"
