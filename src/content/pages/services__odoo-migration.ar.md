@@ -10,6 +10,7 @@ kind: service
 updated: 2026-09-06
 breadcrumb: "الترقية"
 related:
+  - /insights/odoo-migration-14-to-19-lessons/
   - /ar/work/construction-project-suite/
   - /ar/services/odoo-customization/
   - /ar/services/odoo-support/

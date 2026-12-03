@@ -10,6 +10,7 @@ kind: hub
 updated: 2026-09-06
 breadcrumb: "الخدمات"
 related:
+  - /insights/
   - /ar/services/odoo-implementation/
   - /ar/services/odoo-customization/
   - /ar/services/odoo-migration/

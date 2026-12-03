@@ -10,6 +10,7 @@ kind: service
 updated: 2026-09-06
 breadcrumb: "الدعم"
 related:
+  - /insights/odoo-freelancer-or-partner/
   - /ar/how-i-work/
   - /ar/faq/
   - /ar/services/odoo-implementation/

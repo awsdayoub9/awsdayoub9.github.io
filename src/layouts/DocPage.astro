@@ -80,7 +80,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
 <BaseLayout
   locale={locale} title={p.title} description={p.description} path={key}
   ogType={isArticle ? 'article' : p.profile ? 'profile' : 'website'} ogAlt={p.ogAlt}
-  current={current} hasTwin={twin} graph={graph} rss={isArticle} published={pubIso} modified={updatedIso}
+  current={current} hasTwin={twin} graph={graph} rss={isArticle || key === 'insights'} published={pubIso} modified={updatedIso}
 >
   <article class:list={['doc', 'docpage', `docpage--${kind}`]} aria-labelledby="doc-h1">
     <div class="detail__top">

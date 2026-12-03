@@ -10,6 +10,7 @@ kind: service
 updated: 2026-09-06
 breadcrumb: "التنفيذ"
 related:
+  - /insights/configuration-before-customisation/
   - /ar/work/hotel-management-system/
   - /ar/work/construction-project-suite/
   - /ar/services/odoo-customization/

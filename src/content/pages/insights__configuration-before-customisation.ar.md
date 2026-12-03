@@ -7,8 +7,8 @@ og_alt: "الإعداد قبل التخصيص: كيف يقرر أوس ديوب �
 locale: ar
 translationKey: insights/configuration-before-customisation
 kind: article
-updated: 2026-09-06
-pubDate: 2026-09-06
+updated: 2026-12-03
+pubDate: 2026-12-03
 tags:
   - الإعداد
   - التخصيص

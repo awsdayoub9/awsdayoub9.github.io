@@ -7,8 +7,8 @@ og_alt: "Freelance Odoo developer or Odoo partner: an honest comparison by Aws D
 locale: en
 translationKey: insights/odoo-freelancer-or-partner
 kind: article
-updated: 2026-09-06
-pubDate: 2026-09-06
+updated: 2026-12-03
+pubDate: 2026-12-03
 tags:
   - freelance
   - Odoo partner

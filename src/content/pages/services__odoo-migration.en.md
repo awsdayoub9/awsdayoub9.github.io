@@ -10,6 +10,7 @@ kind: service
 updated: 2026-09-06
 breadcrumb: Migration
 related:
+  - /insights/odoo-migration-14-to-19-lessons/
   - /work/construction-project-suite/
   - /services/odoo-customization/
   - /services/odoo-support/

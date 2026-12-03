@@ -10,6 +10,7 @@ kind: method
 updated: 2026-09-06
 breadcrumb: "طريقة العمل"
 related:
+  - /insights/configuration-before-customisation/
   - /ar/services/
   - /ar/services/odoo-support/
   - /ar/faq/

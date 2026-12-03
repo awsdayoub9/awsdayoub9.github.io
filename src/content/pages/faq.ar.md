@@ -10,6 +10,7 @@ kind: faq
 updated: 2026-09-06
 breadcrumb: "الأسئلة الشائعة"
 related:
+  - /insights/odoo-freelancer-or-partner/
   - /ar/how-i-work/
   - /ar/services/odoo-migration/
   - /ar/services/odoo-support/

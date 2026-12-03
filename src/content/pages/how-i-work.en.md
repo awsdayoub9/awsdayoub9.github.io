@@ -10,6 +10,7 @@ kind: method
 updated: 2026-09-06
 breadcrumb: "How I work"
 related:
+  - /insights/configuration-before-customisation/
   - /services/
   - /services/odoo-support/
   - /faq/

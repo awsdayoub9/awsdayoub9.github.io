@@ -1,9 +1,11 @@
 /* Phase 2 — document pages (DocPage), work index, insights, chrome additions. Logical properties only. */
 
-/* ---------- header: six items must fit between 1000 and 1200px ---------- */
+/* ---------- header: seven items must fit between 1000 and 1200px ---------- */
+/* The decorative wordmark eyebrow (aria-hidden) gives way here so the CTA keeps to one line. */
 @media (min-width: 1000px) and (max-width: 1199px) {
   .site-nav a { padding-inline: .5rem; }
   .header-end { gap: var(--s-1); }
+  .wordmark .mono { display: none; }
 }
 
 /* ---------- engagement attribution (home summary + detail page) ---------- */

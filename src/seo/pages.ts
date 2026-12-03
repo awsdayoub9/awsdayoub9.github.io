@@ -69,15 +69,23 @@ export async function pageLink(locale: Locale, key: string): Promise<string> {
 
 export interface NavItem { key: NavKey; href: string; label: string }
 
-/** The six primary items (Services, Work, How I work, About, FAQ, Contact) with page-aware hrefs. */
+/**
+ * The primary items (Services, Work, How I work, Insights, About, FAQ, Contact) with page-aware hrefs.
+ * Insights appears only while the locale has at least one published article, so the item never
+ * points at the home-page fallback under an "Insights" label.
+ */
 export async function navItems(locale: Locale): Promise<NavItem[]> {
   const c = t(locale);
   const en = t('en');
   const label = (k: keyof typeof c.nav) => (c.nav[k] as string | undefined) ?? en.nav[k];
+  const insights: NavItem[] = (await hasInsights(locale))
+    ? [{ key: 'insights', href: localeUrl(locale, 'insights'), label: label('insights') }]
+    : [];
   return [
     { key: 'services', href: await pageHref(locale, 'services', 'services'), label: label('services') },
     { key: 'work', href: await pageHref(locale, 'work', 'work'), label: label('work') },
     { key: 'process', href: await pageHref(locale, 'how-i-work', 'process'), label: label('process') },
+    ...insights,
     { key: 'about', href: await pageHref(locale, 'about'), label: label('about') },
     { key: 'faq', href: await pageHref(locale, 'faq', 'faq'), label: label('faq') },
     { key: 'contact', href: anchorUrl(locale, 'contact'), label: label('contact') },

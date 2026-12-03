@@ -7,8 +7,8 @@ og_alt: "Configuration before customisation: how Aws Dayoub decides what to conf
 locale: en
 translationKey: insights/configuration-before-customisation
 kind: article
-updated: 2026-09-06
-pubDate: 2026-09-06
+updated: 2026-12-03
+pubDate: 2026-12-03
 tags:
   - configuration
   - customisation

@@ -7,8 +7,8 @@ og_alt: "Upgrading custom modules from Odoo 14 to 19: technical notes by Aws Day
 locale: en
 translationKey: insights/odoo-migration-14-to-19-lessons
 kind: article
-updated: 2026-09-06
-pubDate: 2026-09-06
+updated: 2026-12-03
+pubDate: 2026-12-03
 tags:
   - migration
   - upgrade

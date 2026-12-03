@@ -10,6 +10,7 @@ kind: service
 updated: 2026-09-06
 breadcrumb: Customisation
 related:
+  - /insights/configuration-before-customisation/
   - /work/portal-pos-tap-payments/
   - /work/hotel-management-system/
   - /work/construction-project-suite/

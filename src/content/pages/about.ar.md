@@ -10,6 +10,7 @@ kind: about
 updated: 2026-09-06
 breadcrumb: "نبذة عني"
 related:
+  - /insights/odoo-freelancer-or-partner/
   - /ar/how-i-work/
   - /ar/work/
   - /ar/faq/

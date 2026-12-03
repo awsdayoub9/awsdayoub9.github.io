@@ -7,8 +7,8 @@ og_alt: "ما يتعطل عند ترقية أودو من 14 إلى 19: ملاح�
 locale: ar
 translationKey: insights/odoo-migration-14-to-19-lessons
 kind: article
-updated: 2026-09-06
-pubDate: 2026-09-06
+updated: 2026-12-03
+pubDate: 2026-12-03
 tags:
   - الترقية
   - ترقية الإصدارات
