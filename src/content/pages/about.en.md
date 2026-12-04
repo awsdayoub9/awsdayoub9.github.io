@@ -10,6 +10,7 @@ kind: about
 updated: 2026-09-06
 breadcrumb: "About"
 related:
+  - /odoo-syria/
   - /insights/odoo-freelancer-or-partner/
   - /how-i-work/
   - /work/

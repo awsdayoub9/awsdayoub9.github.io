@@ -1,5 +1,5 @@
 ---
-/** Footer: wordmark + description, the primary items plus Privacy and Download CV, then the meta row. */
+/** Footer: wordmark + description, the primary items plus Odoo in Syria, Privacy and Download CV, then the meta row. */
 import { site, mailtoLink } from '../config/site';
 import { t, tk, localeUrl, fill, type Locale } from '../i18n';
 import { navItems, pageLink } from '../seo/pages';
@@ -11,6 +11,7 @@ const c = t(locale);
 const year = new Date().getFullYear();
 const items = await navItems(locale);
 const privacyHref = await pageLink(locale, 'privacy');
+const syriaHref = await pageLink(locale, 'odoo-syria');
 ---
 <footer class="site-footer">
   <div class="doc">
@@ -25,6 +26,7 @@ const privacyHref = await pageLink(locale, 'privacy');
       <nav class="footer__nav" aria-label={c.nav.footer_label}>
         <ul>
           {items.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {syriaHref && <li><a href={syriaHref}>{tk(locale, 'nav.odoo_syria')}</a></li>}
           {privacyHref && <li><a href={privacyHref}>{tk(locale, 'nav.privacy')}</a></li>}
           <li><a href={site.cvHref} download>{tk(locale, 'nav.cv')}</a></li>
         </ul>

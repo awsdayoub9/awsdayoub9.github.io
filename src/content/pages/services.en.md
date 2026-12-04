@@ -10,6 +10,7 @@ kind: hub
 updated: 2026-09-06
 breadcrumb: Services
 related:
+  - /odoo-syria/
   - /insights/
   - /services/odoo-implementation/
   - /services/odoo-customization/
