@@ -38,6 +38,7 @@
     "process": "How I work",
     "insights": "Insights",
     "odoo_syria": "Odoo in Syria",
+    "pos": "POS systems",
     "about": "About",
     "faq": "FAQ",
     "contact": "Contact",
@@ -217,6 +218,20 @@
         "apps_note": "",
         "href": "services/odoo-support",
         "more_aria": "Read more about post-go-live support and handover"
+      },
+      {
+        "index": "06",
+        "title": "Point of sale: hardware and Odoo, set up together",
+        "body": "A working till for restaurants, cafés and shops: touch terminals, receipt and kitchen printers, barcode scanners and cash drawers, set up on Odoo with your menu or products and Arabic receipts.",
+        "receive": "A tested till, trained cashiers and one person responsible for the hardware and the system.",
+        "apps": [
+          "Point of Sale",
+          "Inventory",
+          "Purchasing"
+        ],
+        "apps_note": "",
+        "href": "services/odoo-pos",
+        "more_aria": "Read more about point of sale with hardware"
       }
     ],
     "closing": "The scope is written after discovery, and the quote follows the scope.",
@@ -880,7 +895,8 @@
       "Odoo customization",
       "Odoo migration",
       "Odoo integration",
-      "Odoo support"
+      "Odoo support",
+      "Odoo point of sale with hardware"
     ],
     "knows_about": [
       "Odoo",

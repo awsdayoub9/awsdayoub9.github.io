@@ -40,6 +40,7 @@ const ALLOWED = [
   /awsdayoub1@gmail\.com/g,
   /awsdayoub9/g,
   /aws-dayoub-7bba83257/g,
+  /\b(58|80)\s?(mm|مم)/g,                  // thermal receipt paper widths on the POS pages (a product spec, not a claim)
 ];
 const FORBIDDEN_NUMERIC = [
   [/%/, 'percent sign'],

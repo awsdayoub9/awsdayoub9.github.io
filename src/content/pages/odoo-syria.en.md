@@ -11,6 +11,7 @@ updated: 2026-12-04
 breadcrumb: "Odoo in Syria"
 related:
   - /services/odoo-implementation/
+  - /services/odoo-pos/
   - /work/hotel-management-system/
   - /insights/configuration-before-customisation/
   - /how-i-work/
@@ -63,6 +64,7 @@ The interface, invoices and reports are in Arabic and read right to left, with b
 - [Odoo customisation](/services/odoo-customization/): when analysis proves the standard configuration is not enough.
 - [Odoo upgrades](/services/odoo-migration/): from version 14 to 19.
 - [Support after go-live](/services/odoo-support/): follow-up and changes after launch.
+- [Odoo POS with hardware](/services/odoo-pos/): for restaurants, cafés and shops, from the device to trained cashiers.
 
 ## Earlier work in Syria
 

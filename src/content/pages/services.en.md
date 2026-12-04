@@ -10,6 +10,7 @@ kind: hub
 updated: 2026-09-06
 breadcrumb: Services
 related:
+  - /services/odoo-pos/
   - /odoo-syria/
   - /insights/
   - /services/odoo-implementation/
@@ -28,7 +29,7 @@ draft: false
 sources: []
 ---
 
-Odoo work reaches me in four shapes: a company moving onto Odoo, a company whose standard Odoo almost fits, a company held on an old version, and a company that is live and wants a named person behind the system. I cover all four myself, as an Odoo developer and ERP functional consultant employed at iLines Solutions in Riyadh (remote) and available for freelance projects. Working techno-functionally means the person who wrote your specification is the person who builds it, so the gap between the functional and technical sides never opens.
+Odoo work reaches me in five shapes: a company moving onto Odoo, a company whose standard Odoo almost fits, a company held on an old version, a company that is live and wants a named person behind the system, and a restaurant or shop that needs a ready-to-run till with its hardware. I cover all five myself, as an Odoo developer and ERP functional consultant employed at iLines Solutions in Riyadh (remote) and available for freelance projects. Working techno-functionally means the person who wrote your specification is the person who builds it, so the gap between the functional and technical sides never opens.
 
 ## Implementation: you are moving onto Odoo
 
@@ -45,6 +46,10 @@ Choose this when you are on Odoo 14 to 17 and need 18 or 19, when custom modules
 ## Support: the system is live and needs a named person
 
 Choose this after go-live, when the first payroll run, the first invoice batch and the first stock count need someone watching them with your users, and when you want the documentation and repository to outlive the engagement. A retainer can be agreed once the system settles. Read about [Odoo support after go-live](/services/odoo-support/).
+
+## Point of sale: a till with its hardware, ready to run
+
+Choose this when a restaurant, café or shop needs a working till: the touch terminal, receipt and kitchen printers, barcode scanner and cash drawer, set up on Odoo with your menu or products, Arabic receipts and trained cashiers, with no monthly licence on the open-source edition. Read about the [Odoo POS system with hardware](/services/odoo-pos/), the [POS hardware](/services/pos-hardware/), and the versions for [restaurants and cafés](/services/pos-restaurants/) and [supermarkets and shops](/services/pos-retail/).
 
 ## What every engagement includes
 

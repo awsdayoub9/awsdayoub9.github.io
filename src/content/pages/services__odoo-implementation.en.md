@@ -11,6 +11,7 @@ updated: 2026-09-06
 breadcrumb: Implementation
 related:
   - /insights/configuration-before-customisation/
+  - /services/odoo-pos/
   - /work/hotel-management-system/
   - /work/construction-project-suite/
   - /services/odoo-customization/

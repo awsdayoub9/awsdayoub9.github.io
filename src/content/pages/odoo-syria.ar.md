@@ -11,6 +11,7 @@ updated: 2026-12-04
 breadcrumb: "أودو في سوريا"
 related:
   - /services/odoo-implementation/
+  - /services/odoo-pos/
   - /work/hotel-management-system/
   - /insights/configuration-before-customisation/
   - /how-i-work/
@@ -63,6 +64,7 @@ sources: []
 - [تخصيص أودو](/ar/services/odoo-customization/): حين يثبت التحليل أن الإعداد القياسي لا يكفي.
 - [ترقية أودو](/ar/services/odoo-migration/): من الإصدار 14 حتى 19.
 - [الدعم بعد التشغيل](/ar/services/odoo-support/): متابعة وتعديلات بعد الإطلاق.
+- [نظام كاشير ونقاط بيع مع الأجهزة](/ar/services/odoo-pos/): للمطاعم والمقاهي والمتاجر، من الجهاز حتى تدريب الكاشيرية.
 
 ## عمل سابق داخل سوريا
 
