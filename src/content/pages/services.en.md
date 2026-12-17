@@ -7,10 +7,11 @@ og_alt: "Odoo services by Aws Dayoub: implementation, customisation, migration a
 locale: en
 translationKey: services
 kind: hub
-updated: 2026-09-06
+updated: 2026-12-17
 breadcrumb: Services
 related:
   - /services/odoo-pos/
+  - /services/odoo-hotels/
   - /odoo-syria/
   - /insights/
   - /services/odoo-implementation/
@@ -50,6 +51,10 @@ Choose this after go-live, when the first payroll run, the first invoice batch a
 ## Point of sale: a till with its hardware, ready to run
 
 Choose this when a restaurant, café or shop needs a working till: the touch terminal, receipt and kitchen printers, barcode scanner and cash drawer, set up on Odoo with your menu or products, Arabic receipts and trained cashiers, with no monthly licence on the open-source edition. Read about the [Odoo POS system with hardware](/services/odoo-pos/), the [POS hardware](/services/pos-hardware/), and the versions for [restaurants and cafés](/services/pos-restaurants/) and [supermarkets and shops](/services/pos-retail/).
+
+## Hotels and hospitality: the front office inside the ERP
+
+A hotel is where implementation and customisation meet: the back office runs on standard Odoo, while reservations, rate plans, guest folios, outlet charges and the night audit are built as custom modules around how the front desk works. I have delivered that once, for a hotel where it runs in production. Read about [Odoo for hotels and hospitality](/services/odoo-hotels/).
 
 ## What every engagement includes
 
