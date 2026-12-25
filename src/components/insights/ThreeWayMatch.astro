@@ -1,0 +1,47 @@
+---
+/** Order, receipt and invoice side by side with the decision accounts should take. The first example is rendered on the server. */
+import { matchCases } from '../../data/document-cycle';
+import { matchInvoice, money, reasonText } from '../../scripts/three-way-match';
+import { td, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = td(locale).match;
+const first = matchCases[0];
+const r = matchInvoice(first.values);
+const [ordered, price, received, billed, billedPrice] = first.values;
+const papers = [
+  { name: x.order, inputs: [[x.ordered, ordered], [x.price, price]] },
+  { name: x.receipt, inputs: [[x.received, received]] },
+  { name: x.invoice, inputs: [[x.billed, billed], [x.billed_price, billedPrice]] },
+] as { name: string; inputs: [string, number][] }[];
+/** Reading order of the inputs = order of MatchValues. */
+const texts = Object.fromEntries(Object.entries(x).filter(([k]) => /^(r_|pay|hold)/.test(k)));
+---
+<section class="match" data-match data-texts={JSON.stringify(texts)} aria-labelledby="three-way-match">
+  <h2 id="three-way-match" class="cycle__title">{x.title}</h2>
+  <p class="cycle__lead">{x.lead}</p>
+  <div class="match__cases" role="group" aria-label={x.cases} hidden data-cases>
+    {matchCases.map((m, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-values={m.values.join(' ')}>{m.name[locale]}</button>)}
+  </div>
+  <div class="match__papers">
+    {papers.map((p) => (
+      <fieldset class="paper">
+        <legend class="paper__name">{p.name}</legend>
+        {p.inputs.map(([label, value]) => (
+          <label><span>{label}</span><input type="number" inputmode="decimal" min="0" step="any" value={value} dir="ltr" autocomplete="off" /></label>
+        ))}
+      </fieldset>
+    ))}
+  </div>
+  <div class="match__result" data-result data-verdict={r.hold ? 'hold' : 'pay'} role="status">
+    <p class="stamp" data-stamp>{r.hold ? x.hold : x.pay}</p>
+    <ul data-reasons>{r.reasons.map((q) => <li>{reasonText(x[q.key], q.key, q.n)}</li>)}</ul>
+    <dl>
+      <div><dt>{x.asked}</dt><dd data-asked>{money(r.asked)}</dd></div>
+      <div><dt>{x.supported}</dt><dd data-supported>{money(r.supported)}</dd></div>
+      <div><dt>{x.difference}</dt><dd data-difference>{money(r.asked - r.supported)}</dd></div>
+    </dl>
+    <p class="match__vat">{x.vat}</p>
+  </div>
+</section>

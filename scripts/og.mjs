@@ -1,10 +1,12 @@
 /**
  * Renders the share images (1200x630) from scripts/og-template.html with Playwright + system Chrome:
  *  - public/og/<locale>.png, the cover that every page without a picture of its own uses;
- *  - public/og/<translationKey with "/" as "__">.<locale>.png for the Odoo guides and their hub: the H1 beside
- *    the practice screen, photographed from dist/, so run `npm run build` first. src/seo/og.ts picks the file up.
+ *  - public/og/<translationKey with "/" as "__">.<locale>.png, which src/seo/og.ts picks up:
+ *    the Odoo guides and their hub show the H1 beside the practice screen, photographed from dist/, so run
+ *    `npm run build` first; the articles show the H1 and the topic on a sheet of paper.
  * Not part of `astro build`; the PNGs are committed.
- * Usage: node scripts/og.mjs [--guides] [--playwright <path to node_modules/playwright>]   (--guides leaves the covers alone)
+ * Usage: node scripts/og.mjs [--covers] [--guides] [--articles] [--playwright <path to node_modules/playwright>]
+ *        (no part named: all three)
  * Fonts are fetched from Google Fonts at generation time (network needed once).
  */
 import fs from 'node:fs';
@@ -51,12 +53,15 @@ const server = http.createServer((req, res) => {
     else res.writeHead(200, { 'Content-Type': TYPES[path.extname(route) || '.html'] ?? 'application/octet-stream' }).end(data);
   });
 });
-const guides = publishedPages(root).filter((p) => p.kind === 'guide' || p.kind === 'guides');
+const named = ['covers', 'guides', 'articles'].filter((part) => process.argv.includes(`--${part}`));
+const wanted = (part) => !named.length || named.includes(part);
+const pages = publishedPages(root).filter((p) => (wanted('guides') && (p.kind === 'guide' || p.kind === 'guides')) || (wanted('articles') && p.kind === 'article'));
+const json = (file) => JSON.parse(fs.readFileSync(path.join(root, 'src', 'i18n', file), 'utf8'));
 
 const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
 try {
-  for (const locale of process.argv.includes('--guides') ? [] : ['en', 'ar']) {
-    const copy = JSON.parse(fs.readFileSync(path.join(root, 'src', 'i18n', `${locale}.json`), 'utf8'));
+  for (const locale of wanted('covers') ? ['en', 'ar'] : []) {
+    const copy = json(`${locale}.json`);
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     await page.goto(template);
     await page.evaluate(({ locale, og, name }) => {
@@ -76,13 +81,13 @@ try {
     await page.close();
   }
 
-  if (guides.length && !fs.existsSync(path.join(dist, 'guides'))) throw new Error('og: dist/guides is missing, run `npm run build` first');
+  if (wanted('guides') && !fs.existsSync(path.join(dist, 'guides'))) throw new Error('og: dist/guides is missing, run `npm run build` first');
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const origin = `http://127.0.0.1:${server.address().port}`;
   /** Pages of one context share the font cache. */
   const cards = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   const screens = await browser.newContext({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
-  const draw = async (g) => {
+  const practiceScreen = async (g) => {
     const shown = g.kind === 'guides' ? 'guides/odoo-crm' : g.key;
     const steps = STEPS_DONE[shown];
     if (steps === undefined) throw new Error(`og: add ${shown} to STEPS_DONE`);
@@ -93,28 +98,32 @@ try {
     for (let i = 0; i < steps; i++) await screen.click('[data-act="next"]');
     const shot = (await screen.locator('.stage').screenshot({ type: 'png' })).toString('base64');
     await screen.close();
-
-    const { og, site } = JSON.parse(fs.readFileSync(path.join(root, 'src', 'i18n', `${g.locale}.json`), 'utf8'));
-    const doc = JSON.parse(fs.readFileSync(path.join(root, 'src', 'i18n', `doc.${g.locale}.json`), 'utf8'));
+    return `data:image/png;base64,${shot}`;
+  };
+  const draw = async (g) => {
+    const { og, site } = json(`${g.locale}.json`);
+    const doc = json(`doc.${g.locale}.json`);
+    const article = g.kind === 'article';
+    const shot = article ? '' : await practiceScreen(g);
     const card = await cards.newPage();
     await card.goto(template);
-    await card.evaluate(({ locale, index, name, eyebrow, url, shot }) => {
+    await card.evaluate(({ locale, look, index, name, eyebrow, url, shot }) => {
       document.documentElement.lang = locale;
       document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
-      document.body.className = 'guide';
+      document.body.className = look;
       document.getElementById('index').textContent = index;
       document.getElementById('name').textContent = name;
       document.getElementById('eyebrow-text').textContent = eyebrow;
       document.getElementById('url').textContent = url;
-      document.getElementById('shot').src = `data:image/png;base64,${shot}`;
-    }, { locale: g.locale, index: doc.guides.breadcrumb, name: g.data.h1, eyebrow: site.name, url: og.url, shot });
-    await card.evaluate(() => Promise.all([document.fonts.ready, document.getElementById('shot').decode()]));
+      if (shot) document.getElementById('shot').src = shot;
+    }, { locale: g.locale, look: article ? 'article' : 'guide', index: article ? doc.insights.topics[g.data.topic] : doc.guides.breadcrumb, name: g.data.h1, eyebrow: site.name, url: og.url, shot });
+    await card.evaluate((shot) => Promise.all([document.fonts.ready, shot && document.getElementById('shot').decode()]), shot);
     const file = path.join(outDir, `${g.key.replace(/\//g, '__')}.${g.locale}.png`);
     await card.screenshot({ path: file, type: 'png' });
     console.log(`og: wrote ${path.relative(root, file)} (${fs.statSync(file).size} bytes)`);
     await card.close();
   };
-  await Promise.all(Array.from({ length: 4 }, async () => { for (let g; (g = guides.shift()); ) await draw(g); }));
+  await Promise.all(Array.from({ length: 4 }, async () => { for (let g; (g = pages.shift()); ) await draw(g); }));
 } finally {
   server.close();
   await browser.close();

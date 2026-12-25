@@ -1,0 +1,25 @@
+---
+/** One article: DocRoute plus what only the articles use (their styles and script, the document cycle, the subscription cost, the tick list bar). */
+import DocRoute from './DocRoute.astro';
+import DocumentCycle from '../components/insights/DocumentCycle.astro';
+import SubscriptionCost from '../components/insights/SubscriptionCost.astro';
+import { td, type Locale } from '../i18n';
+import type { PageEntry } from '../seo/pages';
+import '../styles/insights.css';
+
+interface Props { locale: Locale; entry: PageEntry }
+const { locale, entry } = Astro.props;
+const x = td(locale).checklist;
+const hasCost = entry.data.translationKey === 'insights/odoo-community-vs-enterprise';
+const hasChecklist = /^\s*- \[[ x]\] /m.test(entry.body ?? '');
+---
+<DocRoute locale={locale} entry={entry} extraSections={hasCost ? [{ slug: 'subscription-cost', text: td(locale).cost.title }] : []}>
+  {entry.data.translationKey === 'insights/document-cycle' && <DocumentCycle slot="before-body" locale={locale} />}
+  {hasCost && <SubscriptionCost slot="after-body" locale={locale} />}
+  {hasChecklist && (
+    <p slot="after-body" class="ticks" data-checklist data-progress={x.progress} hidden>
+      <span data-count role="status"></span><button type="button">{x.clear}</button><span class="ticks__note">{x.note}</span>
+    </p>
+  )}
+</DocRoute>
+<script>import '../scripts/insights';</script>

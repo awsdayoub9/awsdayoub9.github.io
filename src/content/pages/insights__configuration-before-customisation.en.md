@@ -14,6 +14,7 @@ tags:
   - customisation
   - functional specification
   - upgrade-safe
+topic: upgrades
 breadcrumb: Configuration before customisation
 related:
   - /services/odoo-customization/

@@ -50,7 +50,7 @@ The scope is written after discovery and covers the apps your processes need: HR
 - A requirements workshop with your stakeholders and, where you have them, your consultants and accountant.
 - A functional specification and gap analysis, marking each requirement as configured or built.
 - Configuration on a staging database, demonstrated in short cycles before anything reaches production.
-- Data migration: cleanse, trial load, verification of opening balances, stock and open documents.
+- Data migration: cleanse, trial load, verification of [opening balances](/insights/odoo-opening-balances/), stock and open documents.
 - UAT with your key users against the specification, and training in Arabic or English.
 - Go-live and hypercare through the first weeks, described on the [support page](/services/odoo-support/).
 
@@ -84,7 +84,7 @@ Every requirement is mapped to standard Odoo before any code is considered, and 
 
 ## Saudi localisation and ZATCA e-invoicing
 
-For Saudi companies the scope includes the Saudi chart of accounts, VAT and ZATCA Phase 2 e-invoicing, set up through Odoo's standard Saudi localisation modules.
+For Saudi companies the scope includes the Saudi chart of accounts, VAT and ZATCA Phase 2 e-invoicing, set up through Odoo's standard Saudi localisation modules. [Connecting Odoo to ZATCA for Phase 2](/insights/odoo-zatca-phase-2/) shows the steps and what to have ready.
 
 Payroll filings such as GOSI and WPS, the Mudad platform and Hijri date handling are assessed with your accountant at discovery, so that the specification states what the standard modules cover and what does not belong in the first release. Broader questions about e-invoicing are answered on the [FAQ](/faq/).
 

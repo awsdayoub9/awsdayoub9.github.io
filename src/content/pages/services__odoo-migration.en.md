@@ -44,6 +44,8 @@ A version migration is more than running the upgrade. The engagement covers:
 
 Server moves and data migration from a legacy system are different jobs; they can be scoped alongside a version migration but are quoted as their own work.
 
+If you are deciding whether to move now or to wait, [what is new in Odoo 20](/insights/odoo-20-new-features/) sets out who gains and how long each version is still supported.
+
 ## Migrations on record
 
 - Odoo 14 to 18 at Hash Code IT Solutions, Dubai (remote, 01/2025 to 07/2025): deprecated APIs refactored in custom modules, views adapted to the target version, data integrity validated after the upgrade.

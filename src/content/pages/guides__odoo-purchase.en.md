@@ -54,7 +54,7 @@ The list of orders shows a second status, for the money. **Waiting Bills** means
 - **Control Policy**, on each product. **On received quantities** lets you record a bill only for what arrived, and it is the usual choice for goods. **On ordered quantities** accepts the bill as soon as the order is confirmed, which suits services and anything you pay for in advance.
 - **Purchase Order Approval** sends orders above an amount to a manager. Decide on the amount before people get used to approving themselves.
 - **Lock Confirmed Orders** stops changes to an order after it is confirmed. It is worth having when one person buys and another one pays.
-- **3-way matching** is part of the Enterprise edition. It compares the order, the receipt and the bill, and tells accounting which bills should be paid.
+- **3-way matching** is part of the Enterprise edition. It compares the order, the receipt and the bill, and tells accounting which bills should be paid. [The document cycle](/insights/document-cycle/#three-way-match) shows the same comparison by hand, with free forms for every step.
 - Prices from your vendors, in the **Purchase** tab of the product. Enter them once and every new request fills in the price by itself.
 
 ## Common mistakes

@@ -65,13 +65,13 @@ Colleagues, videos and older manuals often use the name of an earlier version. T
 | **To Approve** | "To Submit", then a click on "Confirm", in Odoo 16 and 17 | Time off request |
 | **My Preferences** | "Preferences" up to Odoo 18 | Menu under your name |
 
-In Odoo 20, **Check Availability** on a delivery became "Reserve", and **Print** on orders and invoices became "Download".
+In Odoo 20, **Check Availability** on a delivery became "Reserve", and **Print** on a quotation became "Download". [What is new in Odoo 20](/insights/odoo-20-new-features/) lists the changes that each department will notice.
 
 ## Community or Enterprise?
 
 The screens show the Community edition. The steps in these guides are the same in the Enterprise edition, which adds things around them, such as bank synchronisation, financial reports and the matching of vendor bills. It also opens on a page full of app icons.
 
-If your screen has a button that you do not find here, there are two usual reasons: your company has the Enterprise edition, or somebody has adapted Odoo for you. The person who looks after your system knows which one it is.
+If your screen has a button that you do not find here, there are two usual reasons: your company has the Enterprise edition, or somebody has adapted Odoo for you. The person who looks after your system knows which one it is. What each edition includes, and what Enterprise costs, is in [Odoo Community or Enterprise](/insights/odoo-community-vs-enterprise/).
 
 ## How these guides were made
 

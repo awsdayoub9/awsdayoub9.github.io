@@ -1,0 +1,75 @@
+---
+/**
+ * Interactive part of insights/document-cycle: the three document cycles and the three-way match.
+ * Without JavaScript every document is on the page, one under the other, and the chain is a list of links to them;
+ * src/scripts/insights.ts turns the chain into tabs. The inline script only picks the folded layout before the first
+ * paint, so the page does not jump when that file arrives. Data: src/data/document-cycle.ts.
+ */
+import ThreeWayMatch from './ThreeWayMatch.astro';
+import { cycles } from '../../data/document-cycle';
+import { td, bidi, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = td(locale).cycle;
+---
+<section class="cycle" data-cycle aria-labelledby="cycle-title">
+  <script is:inline>document.currentScript.parentElement.classList.add('is-live');</script>
+  <h2 id="cycle-title" class="cycle__title">{x.title}</h2>
+  <p class="cycle__lead">{x.lead}</p>
+  <div class="cycle__tabs" data-tabs="cycles" data-label={x.cycles} hidden>
+    {cycles.map((c) => <a class="cycle__tab" href={`#cycle-${c.id}`}>{c.name[locale]}</a>)}
+  </div>
+  {cycles.map((c) => (
+    <div class="cycle__track" id={`cycle-${c.id}`}>
+      <h3 class="cycle__name">{c.name[locale]}</h3>
+      <p class="cycle__line">{c.line[locale]}</p>
+      <div class="chain" data-tabs="documents" data-label={`${x.chain}: ${c.name[locale]}`}>
+        {c.documents.map((doc) => (
+          <a class="chain__doc" href={`#${doc.id}`}>
+            <svg class="chain__paper" viewBox="0 0 28 34" width="28" height="34" aria-hidden="true" focusable="false">
+              <path d="M1.5 1.5h17l8 8v23h-25z" /><path d="M18.5 1.5v8h8" /><path class="chain__rows" d="M6.5 16.5h15M6.5 21.5h15M6.5 26.5h9" />
+            </svg>
+            <span>{doc.name[locale]}</span>
+          </a>
+        ))}
+      </div>
+      <div class="cycle__docs">
+        {c.documents.map((doc, i) => (
+          <article class="sheet" id={doc.id} aria-labelledby={`${doc.id}-name`}>
+            <div class="sheet__paper paper">
+              <p class="paper__name">{doc.name[locale]}</p>
+              <p class="paper__cap">{x.fields}</p>
+              <ul>{doc.fields[locale].map((f) => <li>{bidi(f)}</li>)}</ul>
+              <span class="paper__signs" aria-hidden="true"><i></i><i></i></span>
+              {doc.form && (
+                <p class="paper__form">
+                  <span>{x.form}</span>
+                  <a href={`/downloads/${doc.form}-${locale}.xlsx`}>Excel<span class="sr-only">{`: ${doc.name[locale]}`}</span></a>
+                  <a href={`/downloads/${doc.form}-${locale}.pdf`}>PDF<span class="sr-only">{`: ${doc.name[locale]}`}</span></a>
+                </p>
+              )}
+            </div>
+            <div class="sheet__facts">
+              <h4 id={`${doc.id}-name`}>{doc.name[locale]}</h4>
+              <dl class="sheet__who">
+                <div><dt>{x.issuer}</dt><dd>{doc.issuer[locale]}</dd></div>
+                <div><dt>{x.approver}</dt><dd>{doc.approver[locale]}</dd></div>
+                <div><dt>{x.goes}</dt><dd>{doc.goes[locale]}</dd></div>
+              </dl>
+              <p class="sheet__proves"><strong>{x.proves}</strong> {doc.proves[locale]}</p>
+              <p class="sheet__without" data-without><strong>{x.without}</strong> {doc.without[locale]}</p>
+              <button class="sheet__remove" type="button" data-remove data-on={x.restore} data-off={x.remove} hidden>{x.remove}</button>
+              <p class="sheet__odoo"><strong>{x.odoo}</strong> {bidi(doc.odoo[locale])}</p>
+              <p class="sheet__steps" data-steps hidden>
+                <button type="button" data-step="-1" disabled={i === 0}>{x.prev}</button>
+                <button type="button" data-step="1" disabled={i === c.documents.length - 1}>{x.next}</button>
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+<ThreeWayMatch locale={locale} />

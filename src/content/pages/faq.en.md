@@ -7,7 +7,7 @@ og_alt: "Frequently asked questions before hiring Aws Dayoub for an Odoo project
 locale: en
 translationKey: faq
 kind: faq
-updated: 2026-09-06
+updated: 2026-12-25
 breadcrumb: "FAQ"
 related:
   - /insights/odoo-freelancer-or-partner/
@@ -79,7 +79,7 @@ Odoo 14 to 19. Migration work has taken databases and custom modules from 14 to 
 
 ### Do you work with Odoo Community or Enterprise?
 
-Whichever edition you hold or intend to buy; the edition is settled at discovery rather than assumed. It matters because the edition decides which apps are available out of the box, and therefore how much falls to configuration and how much to custom development, so the specification is written against the edition you will actually run. The method does not change with the edition: standard first, custom code only for recorded gaps.
+Whichever edition you hold or intend to buy; the edition is settled at discovery rather than assumed. It matters because the edition decides which apps are available out of the box, and therefore how much falls to configuration and how much to custom development, so the specification is written against the edition you will actually run. The method does not change with the edition: standard first, custom code only for recorded gaps. [Odoo Community or Enterprise](/insights/odoo-community-vs-enterprise/) sets out what each includes and what it costs.
 
 ## Saudi and Gulf specifics
 
@@ -93,7 +93,7 @@ Yes. The delivered example is the Tap payment gateway: connected through redirec
 
 ### Do you handle ZATCA e-invoicing?
 
-Through Odoo's standard Saudi localisation modules, yes. Odoo ships ZATCA Phase 2 e-invoicing as part of that localisation, and for a Saudi client it is set up and verified in the ZATCA simulation environment before go-live, alongside the chart of accounts and VAT configuration. It is scoped at discovery as part of the implementation, not sold as a separate product, and I present it as standard functionality configured and tested rather than as something I build from scratch.
+Through Odoo's standard Saudi localisation modules, yes. Odoo ships ZATCA Phase 2 e-invoicing as part of that localisation, and for a Saudi client it is set up and verified in the ZATCA simulation environment before go-live, alongside the chart of accounts and VAT configuration. It is scoped at discovery as part of the implementation, not sold as a separate product, and I present it as standard functionality configured and tested rather than as something I build from scratch. The steps, the checks and the usual mistakes are in [Connecting Odoo to ZATCA](/insights/odoo-zatca-phase-2/).
 
 ## Starting
 

@@ -36,7 +36,7 @@ sources: []
 
 The **Inventory** app knows where your goods are and how they got there. Its numbers change only through a validated movement: a receipt, a delivery, a transfer between two shelves, a return or a count.
 
-So a wrong number always has a movement behind it. Either somebody forgot to validate one, or somebody validated one that never happened. Finding that movement is worth more than correcting the number.
+So a wrong number always has a movement behind it. Either somebody forgot to validate one, or somebody validated one that never happened. Finding that movement is worth more than correcting the number. How the value of the stock reaches the accounts is part of [closing the month](/insights/odoo-month-end-closing/).
 
 ## Deliveries work the same way in the other direction
 
@@ -65,7 +65,7 @@ There is one difference. A delivery becomes **Ready** only when the goods are re
 
 - Correcting a number by counting while a receipt still waits to be validated. When someone validates it the next day, the stock is too high by the whole delivery. Look in **To Receive** first.
 - Leaving backorders open for goods that will never come. The overview fills with late work and people stop reading it. Open the old ones and click **Cancel**.
-- Counting while goods are moving. Validate the deliveries of the day, count, and only then let the next truck in.
+- Counting while goods are moving. Validate the deliveries of the day, count, and only then let the next truck in. There is a free count sheet in [the document cycle](/insights/document-cycle/#count-sheet).
 
 ## If your buttons have different names
 

@@ -13,7 +13,7 @@ breadcrumb: "المبيعات"
 related:
   - /services/odoo-implementation/
   - /services/odoo-support/
-  - /insights/configuration-before-customisation/
+  - /insights/document-cycle/
 questions:
   - q: "ما الفرق بين عرض السعر وأمر البيع في أودو؟"
     a: "هما مستند واحد في مرحلتين. عرض السعر يمكن تعديله بحرية، والضغط على زر التأكيد يحوله إلى أمر بيع، فينشأ أمر التوصيل ويصبح إصدار الفاتورة ممكنا."

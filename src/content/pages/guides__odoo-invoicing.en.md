@@ -36,7 +36,7 @@ sources: []
 
 The same work has two names in Odoo, depending on the edition. **Invoicing** comes with both. It holds customer invoices, vendor bills, payments, taxes and the journal entries behind them.
 
-**Accounting** belongs to the Enterprise edition. It adds the connection to your bank, the matching of bank statements and the financial reports. Every step in this guide works in both.
+**Accounting** belongs to the Enterprise edition. It adds the connection to your bank, the matching of bank statements and the financial reports. Every step in this guide works in both. The rest of the difference is in [Community or Enterprise](/insights/odoo-community-vs-enterprise/).
 
 ## What each status means
 
@@ -61,6 +61,15 @@ The same work has two names in Odoo, depending on the edition. **Invoicing** com
 - Resetting an invoice to draft after the customer has received it. Two versions with the same number are now in circulation. Use **Credit Note**, and both companies can explain what happened.
 - Entering a payment on its own, without opening the invoice. The money is in the books and the invoice still says that it is due. Start from the invoice and click **Pay**.
 - Leaving the **Invoice Date** empty at the end of a month. Odoo fills in the day on which you confirm. A December invoice confirmed in January lands in January, and so does its tax.
+
+## When the invoices are running
+
+Then the accountant's part begins. Each step has an article of its own:
+
+- [Opening balances](/insights/odoo-opening-balances/): bring in the old books without counting anything twice.
+- [Bank reconciliation](/insights/odoo-bank-reconciliation/): explain every line of the statement, on paper and then in Odoo.
+- [Month-end closing](/insights/odoo-month-end-closing/): what to post, what to check and how to lock the month.
+- In Saudi Arabia, [the VAT return](/insights/odoo-vat-return/) and [the connection to ZATCA](/insights/odoo-zatca-phase-2/).
 
 ## If your buttons have different names
 

@@ -7,7 +7,7 @@ og_alt: "Odoo for hotels by Aws Dayoub: reservations, rate plans, guest folios, 
 locale: en
 translationKey: services/odoo-hotels
 kind: service
-updated: 2026-12-17
+updated: 2026-12-25
 breadcrumb: "Hotels and hospitality"
 related:
   - /work/hotel-management-system/
@@ -59,7 +59,7 @@ Occupancy, revenue and daily operations reports, produced from the same data the
 
 ## The back office on standard Odoo
 
-Accounting, purchasing, inventory, HR and payroll stay on Odoo's standard apps and connect to the front office, so the hotel runs on one system rather than a property-management system beside a separate accounting package. For Saudi hotels this includes Saudi localisation and ZATCA e-invoicing through Odoo's standard modules.
+Accounting, purchasing, inventory, HR and payroll stay on Odoo's standard apps and connect to the front office, so the hotel runs on one system rather than a property-management system beside a separate accounting package. For Saudi hotels this includes Saudi localisation and [ZATCA e-invoicing](/insights/odoo-zatca-phase-2/) through Odoo's standard modules.
 
 ## Built once already, and running
 

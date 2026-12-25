@@ -14,6 +14,7 @@ tags:
   - التخصيص
   - المواصفات الوظيفية
   - تخصيص يصمد أمام الترقية
+topic: upgrades
 breadcrumb: الإعداد قبل التخصيص
 related:
   - /ar/services/odoo-customization/

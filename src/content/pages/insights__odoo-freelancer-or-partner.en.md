@@ -14,6 +14,7 @@ tags:
   - Odoo partner
   - choosing a vendor
   - engagement
+topic: choosing
 breadcrumb: Freelancer or partner
 related:
   - /services/odoo-support/

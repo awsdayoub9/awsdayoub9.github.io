@@ -5,17 +5,12 @@
 .docpage--guide .docpage__head { padding-block-end: var(--s-5); margin-block-end: var(--s-5); }
 .docpage--guide .docpage__head h1 { max-inline-size: 30ch; font-size: var(--fs-title); }
 .docpage--guide .doc-body, .docpage--guides .doc-body { margin-block-start: var(--s-8); }
-.docpage--guide .doc-body table, .docpage--guides .doc-body table { min-inline-size: 0; }
 .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) 0; font-size: var(--fs-small); }
 .flow li { display: flex; align-items: center; }
 .flow li + li::before { content: ""; inline-size: 1.25rem; block-size: 1px; margin-inline: .375rem; background: var(--border); }
 .flow a, .flow span { display: inline-flex; align-items: center; min-block-size: 2.25rem; padding-inline: .75rem; border: 1px solid var(--hairline); border-radius: var(--r-1); }
 .flow .is-here span { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .guide__story { margin-block: var(--s-4) 0; max-inline-size: var(--measure); font-family: var(--font-heading); font-size: var(--fs-statement); line-height: 1.4; }
-.toc { margin-block-start: var(--s-6); padding-block: var(--s-4); border-block: 1px solid var(--hairline); font-size: var(--fs-small); }
-.toc ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: 0 var(--s-5); }
-.toc a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--text); }
-@media (min-width: 640px) { .toc ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* official Odoo labels inside the copy */
 .ui { font-weight: 600; }

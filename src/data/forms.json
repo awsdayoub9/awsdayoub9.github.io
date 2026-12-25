@@ -1,0 +1,149 @@
+{
+  "purchase-request": {
+    "name": { "en": "Purchase request", "ar": "طلب شراء داخلي" },
+    "head": [
+      { "en": "Request no.", "ar": "رقم الطلب" }, { "en": "Date", "ar": "التاريخ" },
+      { "en": "Department", "ar": "القسم الطالب" }, { "en": "Date needed", "ar": "تاريخ الحاجة" },
+      { "en": "Reason or project", "ar": "السبب أو المشروع" }, { "en": "Budget line", "ar": "بند الميزانية" }
+    ],
+    "columns": [
+      { "en": "Item", "ar": "الصنف", "w": 26 }, { "en": "Specification", "ar": "المواصفات", "w": 30 }, { "en": "Unit", "ar": "الوحدة", "w": 10 },
+      { "en": "Quantity", "ar": "الكمية", "w": 12, "type": "number" }, { "en": "In stock now", "ar": "الموجود حاليا", "w": 14, "type": "number" }
+    ],
+    "rows": 14,
+    "signs": [{ "en": "Requested by", "ar": "مقدم الطلب" }, { "en": "Department manager", "ar": "مدير القسم" }, { "en": "Purchasing", "ar": "المشتريات" }]
+  },
+  "purchase-order": {
+    "name": { "en": "Purchase order", "ar": "أمر شراء" },
+    "head": [
+      { "en": "Order no.", "ar": "رقم الأمر" }, { "en": "Date", "ar": "التاريخ" },
+      { "en": "Supplier", "ar": "المورد" }, { "en": "Supplier's VAT no.", "ar": "الرقم الضريبي للمورد" },
+      { "en": "Delivery date", "ar": "تاريخ التسليم" }, { "en": "Delivery place", "ar": "مكان التسليم" },
+      { "en": "Payment terms", "ar": "شروط الدفع" }, { "en": "Purchase request no.", "ar": "رقم طلب الشراء" }
+    ],
+    "columns": [
+      { "en": "Item and specification", "ar": "الصنف والمواصفات", "w": 42 }, { "en": "Unit", "ar": "الوحدة", "w": 10 },
+      { "en": "Quantity", "ar": "الكمية", "w": 12, "type": "number", "id": "qty" }, { "en": "Unit price", "ar": "سعر الوحدة", "w": 14, "type": "money", "id": "price" },
+      { "en": "Total", "ar": "الإجمالي", "w": 16, "type": "money", "formula": "{qty}*{price}" }
+    ],
+    "rows": 12,
+    "totals": { "rate": 0.15, "subtotal": { "en": "Total before VAT", "ar": "الإجمالي قبل الضريبة" }, "vat": { "en": "VAT", "ar": "ضريبة القيمة المضافة" }, "total": { "en": "Total with VAT", "ar": "الإجمالي شاملا الضريبة" } },
+    "signs": [{ "en": "Prepared by", "ar": "أعده" }, { "en": "Approved by", "ar": "اعتمده" }, { "en": "Accepted by the supplier", "ar": "قبول المورد" }]
+  },
+  "goods-receipt": {
+    "name": { "en": "Goods receipt note", "ar": "إذن استلام بضاعة" },
+    "head": [
+      { "en": "Receipt no.", "ar": "رقم الإذن" }, { "en": "Date and time", "ar": "التاريخ والساعة" },
+      { "en": "Supplier", "ar": "المورد" }, { "en": "Supplier's delivery note", "ar": "رقم إذن تسليم المورد" },
+      { "en": "Purchase order no.", "ar": "رقم أمر الشراء" }, { "en": "Driver and vehicle", "ar": "السائق والمركبة" }
+    ],
+    "columns": [
+      { "en": "Item", "ar": "الصنف", "w": 28 }, { "en": "Unit", "ar": "الوحدة", "w": 9 },
+      { "en": "Ordered", "ar": "المطلوب", "w": 11, "type": "number" }, { "en": "Received", "ar": "المستلم", "w": 11, "type": "number", "id": "in" },
+      { "en": "Rejected", "ar": "المرفوض", "w": 11, "type": "number", "id": "bad" }, { "en": "Accepted", "ar": "المقبول", "w": 11, "type": "number", "formula": "{in}-{bad}" },
+      { "en": "Why rejected", "ar": "سبب الرفض", "w": 20 }
+    ],
+    "rows": 14,
+    "signs": [{ "en": "Storekeeper", "ar": "أمين المخزن" }, { "en": "Driver", "ar": "السائق" }, { "en": "Quality", "ar": "الجودة" }]
+  },
+  "stock-issue": {
+    "name": { "en": "Stock issue note", "ar": "إذن صرف مواد من المخزن" },
+    "head": [
+      { "en": "Issue no.", "ar": "رقم الإذن" }, { "en": "Date", "ar": "التاريخ" },
+      { "en": "Material request no.", "ar": "رقم طلب الصرف" }, { "en": "Warehouse", "ar": "المخزن" },
+      { "en": "Issued to", "ar": "الجهة المستلمة" }, { "en": "Project or cost centre", "ar": "المشروع أو مركز التكلفة" }
+    ],
+    "columns": [
+      { "en": "Item", "ar": "الصنف", "w": 32 }, { "en": "Unit", "ar": "الوحدة", "w": 10 },
+      { "en": "Requested", "ar": "المطلوب", "w": 12, "type": "number", "id": "ask" }, { "en": "Issued", "ar": "المصروف", "w": 12, "type": "number", "id": "out" },
+      { "en": "Still due", "ar": "المتبقي", "w": 12, "type": "number", "formula": "{ask}-{out}" }, { "en": "Remarks", "ar": "ملاحظات", "w": 20 }
+    ],
+    "rows": 14,
+    "signs": [{ "en": "Storekeeper", "ar": "أمين المخزن" }, { "en": "Received by", "ar": "المستلم" }, { "en": "Approved by", "ar": "المعتمد" }]
+  },
+  "stock-transfer": {
+    "name": { "en": "Stock transfer note", "ar": "إذن تحويل بين المخازن" },
+    "head": [
+      { "en": "Transfer no.", "ar": "رقم الإذن" }, { "en": "Date", "ar": "التاريخ" },
+      { "en": "From warehouse", "ar": "من مخزن" }, { "en": "To warehouse", "ar": "إلى مخزن" },
+      { "en": "Driver and vehicle", "ar": "السائق والمركبة" }, { "en": "Date received", "ar": "تاريخ الاستلام" }
+    ],
+    "columns": [
+      { "en": "Item", "ar": "الصنف", "w": 32 }, { "en": "Unit", "ar": "الوحدة", "w": 10 },
+      { "en": "Sent", "ar": "المرسل", "w": 12, "type": "number", "id": "out" }, { "en": "Received", "ar": "المستلم", "w": 12, "type": "number", "id": "in" },
+      { "en": "Difference", "ar": "الفرق", "w": 12, "type": "number", "formula": "{in}-{out}" }, { "en": "Condition", "ar": "الحالة", "w": 20 }
+    ],
+    "rows": 14,
+    "signs": [{ "en": "Sent by", "ar": "المرسل" }, { "en": "Driver", "ar": "السائق" }, { "en": "Received by", "ar": "المستلم" }]
+  },
+  "delivery-note": {
+    "name": { "en": "Delivery note", "ar": "إذن تسليم بضاعة" },
+    "head": [
+      { "en": "Delivery no.", "ar": "رقم الإذن" }, { "en": "Date and time", "ar": "التاريخ والساعة" },
+      { "en": "Customer", "ar": "العميل" }, { "en": "Phone", "ar": "رقم الهاتف" },
+      { "en": "Sales order no.", "ar": "رقم أمر البيع" }, { "en": "Delivery address", "ar": "عنوان التسليم" }
+    ],
+    "columns": [
+      { "en": "Item", "ar": "الصنف", "w": 36 }, { "en": "Unit", "ar": "الوحدة", "w": 10 },
+      { "en": "Ordered", "ar": "المطلوب", "w": 12, "type": "number", "id": "ask" }, { "en": "Delivered", "ar": "المسلم", "w": 12, "type": "number", "id": "out" },
+      { "en": "Still due", "ar": "المتبقي", "w": 12, "type": "number", "formula": "{ask}-{out}" }, { "en": "Remarks", "ar": "ملاحظات", "w": 18 }
+    ],
+    "rows": 14,
+    "signs": [{ "en": "Warehouse", "ar": "المخزن" }, { "en": "Driver", "ar": "السائق" }, { "en": "Received by the customer", "ar": "استلام العميل" }]
+  },
+  "stock-count": {
+    "name": { "en": "Stock count sheet", "ar": "محضر جرد المخزن" },
+    "head": [
+      { "en": "Count no.", "ar": "رقم المحضر" }, { "en": "Date and time", "ar": "التاريخ والساعة" },
+      { "en": "Warehouse", "ar": "المخزن" }, { "en": "Location or shelf", "ar": "الموقع أو الرف" }
+    ],
+    "columns": [
+      { "en": "Item code", "ar": "رمز الصنف", "w": 16, "id": "code" }, { "en": "Item", "ar": "الصنف", "w": 36, "id": "item" }, { "en": "Unit", "ar": "الوحدة", "w": 10, "id": "unit" },
+      { "en": "Quantity counted", "ar": "الكمية المعدودة", "w": 16, "type": "number", "id": "count" }, { "en": "Remarks", "ar": "ملاحظات", "w": 22 }
+    ],
+    "rows": 18,
+    "second": {
+      "name": { "en": "Differences", "ar": "الفروق" },
+      "columns": [
+        { "en": "Item code", "ar": "رمز الصنف", "w": 14, "from": "code" }, { "en": "Item", "ar": "الصنف", "w": 30, "from": "item" }, { "en": "Unit", "ar": "الوحدة", "w": 9, "from": "unit" },
+        { "en": "Book quantity", "ar": "الكمية الدفترية", "w": 14, "type": "number", "id": "book" }, { "en": "Counted", "ar": "المعدودة", "w": 12, "type": "number", "from": "count", "id": "seen" },
+        { "en": "Difference", "ar": "الفرق", "w": 12, "type": "number", "formula": "{seen}-{book}", "id": "diff" }, { "en": "Unit cost", "ar": "تكلفة الوحدة", "w": 13, "type": "money", "id": "cost" },
+        { "en": "Value", "ar": "القيمة", "w": 14, "type": "money", "formula": "{diff}*{cost}", "id": "value" }, { "en": "Cause", "ar": "السبب", "w": 24 }
+      ],
+      "total": { "column": "value", "en": "Net value of the differences", "ar": "صافي قيمة الفروق" }
+    },
+    "signs": [{ "en": "Counted by", "ar": "القائم بالعد" }, { "en": "Checked by", "ar": "المدقق" }, { "en": "Storekeeper", "ar": "أمين المخزن" }]
+  },
+  "bank-reconciliation": {
+    "name": { "en": "Bank reconciliation statement", "ar": "مذكرة تسوية البنك" },
+    "head": [
+      { "en": "Bank and account", "ar": "البنك ورقم الحساب" }, { "en": "Month ending", "ar": "عن شهر" }
+    ],
+    "columns": [
+      { "en": "Date", "ar": "التاريخ", "w": 16 }, { "en": "Reference", "ar": "المرجع", "w": 22 }, { "en": "Details", "ar": "البيان", "w": 34 }, { "en": "Amount", "ar": "المبلغ", "w": 18, "type": "money" }
+    ],
+    "sides": [
+      {
+        "start": { "en": "Balance on the bank statement", "ar": "الرصيد حسب كشف البنك" },
+        "plus": { "en": "Add: deposits not yet on the statement", "ar": "يضاف: إيداعات لم تظهر في الكشف", "rows": 4 },
+        "minus": { "en": "Less: cheques and transfers not yet cleared", "ar": "يطرح: شيكات وحوالات لم تصرف بعد", "rows": 5 },
+        "end": { "en": "Corrected bank balance", "ar": "رصيد البنك بعد التصحيح" }
+      },
+      {
+        "start": { "en": "Balance in the books", "ar": "الرصيد حسب الدفاتر" },
+        "plus": { "en": "Add: received by the bank, not in the books", "ar": "يضاف: مبالغ دخلت البنك ولم تقيد", "rows": 3 },
+        "minus": { "en": "Less: charges and deductions not in the books", "ar": "يطرح: رسوم وخصومات لم تقيد", "rows": 4 },
+        "end": { "en": "Corrected book balance", "ar": "رصيد الدفاتر بعد التصحيح" }
+      }
+    ],
+    "check": { "en": "Difference (must be zero)", "ar": "الفرق (يجب أن يكون صفرا)" },
+    "signs": [{ "en": "Prepared by", "ar": "أعدها" }, { "en": "Reviewed by", "ar": "راجعها" }]
+  },
+  "_ui": {
+    "company": { "en": "Company name", "ar": "اسم الشركة" },
+    "vat_no": { "en": "VAT number", "ar": "الرقم الضريبي" },
+    "notes": { "en": "Notes", "ar": "ملاحظات" },
+    "sign": { "en": "Name, signature, date", "ar": "الاسم والتوقيع والتاريخ" },
+    "credit": { "en": "Free form from awsdayoub9.github.io", "ar": "نموذج مجاني من awsdayoub9.github.io" }
+  }
+}

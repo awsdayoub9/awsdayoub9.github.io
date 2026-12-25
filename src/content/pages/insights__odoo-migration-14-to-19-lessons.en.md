@@ -7,13 +7,14 @@ og_alt: "Upgrading custom modules from Odoo 14 to 19: technical notes by Aws Day
 locale: en
 translationKey: insights/odoo-migration-14-to-19-lessons
 kind: article
-updated: 2026-12-03
+updated: 2026-12-25
 pubDate: 2026-12-03
 tags:
   - migration
   - upgrade
   - custom modules
   - migration scripts
+topic: upgrades
 breadcrumb: Migration lessons
 related:
   - /services/odoo-migration/
@@ -128,3 +129,5 @@ The howto's last piece of advice is the one most often skipped: a full rehearsal
 ## After: cut-over and the first weeks
 
 Cut-over is the rehearsal repeated on production, with developments frozen. Then the neutralisation is undone deliberately: outgoing mail, planned actions, payment providers and integrations come back one at a time, each watched. Users find what the tests did not, mostly in reports; what the first weeks cover is on the [support page](/services/odoo-support/). They also look for buttons under their old names, so the Odoo guide has a [table of the renamed ones](/guides/#buttons-that-changed-their-names).
+
+These notes stop at Odoo 19. Version 20 came out in September 2026, and [what is new in Odoo 20](/insights/odoo-20-new-features/) says when it is worth the move.

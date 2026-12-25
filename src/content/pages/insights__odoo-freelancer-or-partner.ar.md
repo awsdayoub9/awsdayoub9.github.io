@@ -14,6 +14,7 @@ tags:
   - شركة شريكة لأودو
   - اختيار المورد
   - التعاقد
+topic: choosing
 breadcrumb: مستقل أم شركة شريكة
 related:
   - /ar/services/odoo-support/

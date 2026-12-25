@@ -3,7 +3,8 @@
 Bilingual (English at `/`, Arabic RTL at `/ar/`) portfolio of Aws Dayoub, Odoo developer and ERP functional
 consultant. Static site built with Astro 7, deployed to GitHub Pages by GitHub Actions. No client-side
 framework: the only JavaScript is three inline scripts (theme init, theme/language/menu handler, 404 locale
-reorder), together under 1.5 KB, and one script of about 5 KB that only the Odoo guides load.
+reorder), together under 1.5 KB, and two scripts of about 5 KB each: one that only the Odoo guides load, one that
+only the articles load.
 
 ## Commands
 
@@ -16,7 +17,8 @@ reorder), together under 1.5 KB, and one script of about 5 KB that only the Odoo
 | `npm run check:seo` | SEO checks over `dist/` (set `DIST=<dir>` for another output folder). |
 | `npm run preview` | Serve `dist/` locally. |
 | `npm run sync` | Regenerate `src/content/engagements/*.md` from the `engagements` object of `src/i18n/*.json`. |
-| `npm run og` | Regenerate the OG images (not part of the build): the cover of each locale and one image per Odoo guide. The guide images are photographed from `dist/`, so build before it, and once more after it. `node scripts/og.mjs --guides` leaves the covers alone. |
+| `npm run og` | Regenerate the OG images (not part of the build): the cover of each locale, one image per Odoo guide and one per article. The guide images are photographed from `dist/`, so build before it, and once more after it. `node scripts/og.mjs` with `--covers`, `--guides` or `--articles` draws only the parts named. |
+| `python scripts/forms.py [form ...]` | Regenerate the free forms in `public/downloads/` (Excel and PDF, both languages) from `src/data/forms.json`. Not part of the build; needs `openpyxl` and Chrome. `--excel` leaves the PDFs alone. |
 | `node scripts/icons.mjs <SourceSerif4-600.ttf>` | Regenerate the favicon set (AD monogram as vector paths: favicon.svg, favicon.ico 16/32/48, icon-192/512.png, apple-touch-icon.png). Needs a static TTF of Source Serif 4 weight 600 only at generation time. |
 
 `--force` on the build clears Astro's content-layer cache. Markdown renders are cached by file digest, and the
@@ -37,6 +39,9 @@ src/
   data/guides/              the Odoo guides: one file per guide (story, steps, quiz), terms.json (official Odoo labels)
   components/guides/        practice screen, written steps, flow map, quiz; ui/ = Odoo widgets, scenes/ = the screens of each guide
   scripts/guides.ts, styles/guides.css   loaded by the guide pages only
+  components/insights/      interactive parts of the articles: the document cycle, the three-way match, the subscription cost
+  data/document-cycle.ts, forms.json, odoo-prices.ts   what those parts show, and the free forms
+  scripts/insights.ts, styles/insights.css   loaded by the articles only; three-way-match.ts and subscription.ts hold the arithmetic
   seo/graph.ts              the single source of every JSON-LD node
   seo/pages.ts, routes.ts, related.ts, rss.ts   page lookups, getStaticPaths helpers, related links, RSS
   seo/og.ts                 share image of a page: public/og/<translationKey with "/" as "__">.<locale>.png, else the cover
@@ -44,7 +49,8 @@ src/
   layouts/BaseLayout.astro  document shell (head, one JSON-LD graph, header, footer, sticky bar)
   layouts/DocPage.astro     the shared document layout used by every page kind
   layouts/DocRoute.astro    renders one `pages` entry through DocPage
-  layouts/InsightsIndex.astro, EngagementPage.astro, HomePage.astro
+  layouts/InsightRoute.astro, InsightsIndex.astro   one article, and the index that groups them by topic
+  layouts/EngagementPage.astro, HomePage.astro
   layouts/GuideRoute.astro, GuidesIndex.astro   one Odoo guide, and the hub that lists them
   pages/                    routes (EN) and pages/ar/ (AR twins)
 scripts/
@@ -53,7 +59,10 @@ scripts/
   report.mjs                post-build size and font report (never aborts)
   lib/frontmatter.mjs       YAML-subset frontmatter parser shared by the scripts and astro.config.mjs
   lib/content-index.mjs     reads the collections from disk: expected routes, lastmod map, drafts
-  sync-engagements.mjs, og.mjs, icons.mjs
+  sync-engagements.mjs, og.mjs, icons.mjs, forms.py
+public/
+  og/                       share images, written by og.mjs
+  downloads/                <form>-<locale>.xlsx and .pdf, written by forms.py
 ```
 
 ## Routes
@@ -91,6 +100,8 @@ One Markdown file per page per locale in `src/content/pages/`, named `<translati
 | `updated` | date | Last content revision. The only source of sitemap `lastmod` and JSON-LD `dateModified`. |
 | `pubDate` | date, optional | Articles: `datePublished`, RSS date. |
 | `tags` | string[], optional | Articles: rendered as chips, `Article.keywords`. |
+| `topic` | `accounting` \| `choosing` \| `operations` \| `upgrades` | Articles: the group on the insights index. An article without one stops the build. Labels and order: `insights.topics` in `doc.<locale>.json`. |
+| `figures` | boolean, default `false` | Articles built on public figures (deadlines, official prices, worked examples): lifts the number allowlist, and makes `sources` compulsory. |
 | `breadcrumb` | string | Short label in the breadcrumb trail and the running title in the margin. |
 | `related` | string[] | Locale-independent paths (`/services/odoo-support/`); rendered as a ruled row with each target's own H1; missing targets are skipped. |
 | `questions` | `{q, a}[]` | Rendered as independent `<details>`; on the `faq` kind they feed the FAQPage schema while the Markdown body's own `### question?` sections become the `<details>`. |
@@ -99,22 +110,37 @@ One Markdown file per page per locale in `src/content/pages/`, named `<translati
 | `sources` | `{label, url}[]` | Articles: numbered source list. |
 
 The body is Markdown rendered with document typography: H2s get a two-digit index in the margin, tables become
-ledgers (and scroll inside their own container), lists use hairline dashes, root-relative links are localised
-(`/services/…` becomes `/ar/services/…` in Arabic files) and given a trailing slash.
+ledgers (cells wrap on a phone; what still does not fit scrolls inside its own container), lists use hairline dashes,
+root-relative links are localised (`/services/…` becomes `/ar/services/…` in Arabic files) and given a trailing slash.
 
 ## Publishing an article
 
 1. Write `insights__<slug>.en.md` and `insights__<slug>.ar.md` in `src/content/pages/` with `kind: article`,
-   `pubDate`, `updated`, `tags`, `sources`, and `draft: true` while it is being reviewed.
+   `topic`, `pubDate`, `updated`, `tags`, `sources`, `figures: true` if it needs numbers, and `draft: true` while it
+   is being reviewed.
 2. Set `draft: false` in the locale(s) Aws has approved and run `npm run build`. Nothing else changes: the article
    route, the `/insights/` index, `/rss.xml` (per locale), the RSS autodiscovery link, the sitemap entries and any
    body links pointing at the article appear automatically. A locale with no published article has no insights
    index, no feed and no autodiscovery link.
-3. To preview drafts locally without publishing: `PUBLISH_DRAFTS=1 npm run build` (PowerShell:
+3. Draw its share image with `node scripts/og.mjs --articles` and build once more. Without one it uses the cover.
+4. To preview drafts locally without publishing: `PUBLISH_DRAFTS=1 npm run build` (PowerShell:
    `$env:PUBLISH_DRAFTS='1'; npm run build`). Never deploy that output.
 
 The insights index takes its copy from a `pages` entry with `translationKey: insights` if one exists, otherwise
 from `src/i18n/doc.<locale>.json`.
+
+What an article can hold besides text:
+
+- `- [ ] …` in the Markdown body is a box the reader can tick. The ticks are kept in the visitor's `localStorage`
+  (named on the privacy page) and are shared by the two languages, so both files need the same number of boxes in the
+  same order.
+- A free form: describe it in `src/data/forms.json`, run `python scripts/forms.py <form>`, and link to
+  `/downloads/<form>-<locale>.xlsx` and `.pdf`.
+- `InsightRoute.astro` adds the document cycle and the subscription cost to the one article each belongs to. Both show
+  a finished example without JavaScript.
+- Odoo's own subscription prices are written in three places that must change together, with their date:
+  `src/data/odoo-prices.ts`, `cost.lead` in `doc.<locale>.json`, and the table of
+  `insights__odoo-community-vs-enterprise.<locale>.md`.
 
 ## The Odoo guides
 
@@ -148,12 +174,14 @@ To add a guide:
 ## Checks
 
 `scripts/check.mjs` (before the build) fails on: any digit outside the allowlist (years, `MM/YYYY`, long dates,
-Odoo versions 14–19, the phone number, `UTC+3`, `C1`/`B1`, section indices, `Phase 1–6`, URLs), `%`, `N+`, `Nx`,
+Odoo versions 14–20, the phone number, `UTC+3`, `C1`/`B1`, section indices, `Phase 1–6`, URLs), `%`, `N+`, `Nx`,
 digit + clients/projects/companies/years; Odoo model identifiers outside the technical block, stack chips and
 schematic id lines; "Independent"/«مستقل» or "Freelance <role>"/«مطور أودو مستقل» as a status adjective outside
 SEO titles and descriptions (i18n JSON only — articles may discuss freelancers generically); SEO title > 60,
 description > 160, H1 > 80, `schematic_alt` > 60 words. The number rules do not apply to the Odoo guides, because a
-worked example needs figures; there, every bold run must be a label from `src/data/guides/terms.json`.
+worked example needs figures; there, every bold run must be a label from `src/data/guides/terms.json`. Nor do they
+apply to an article with `figures: true`, which must list its `sources` instead and still may not count Aws's own
+clients, projects or years.
 
 `scripts/check-seo.mjs` (after the build, on `dist/`) derives the expected page set from the content collections
 and fails on: a missing expected route or a built draft; any normalised question heading (`<summary>` text, or an
@@ -222,7 +250,9 @@ and every later submission is forwarded. No key, no dashboard, no tracking on th
 - All copy comes from `src/i18n/*.json`, `src/i18n/doc.*.json` or page frontmatter; components contain no strings.
   The Odoo guides are the exception: their steps live in `src/data/guides/` and the invented sample records of the
   practice screens in the scene files.
-- No numbers beyond the allowlist outside the guides, no client names other than Grand Hotel Tartus, no ratings or counts anywhere
-  (including JSON-LD).
+- No numbers beyond the allowlist outside the guides and the articles with `figures: true`, no client names other than
+  Grand Hotel Tartus, no ratings or counts anywhere (including JSON-LD).
 - Every case study and article carries its own `updated` date; nothing else emits `lastmod`.
+- An article says "I tried" only for what Aws tried himself. A trial run for the article is written impersonally
+  ("was tried on a test company").
 - Only CSS logical properties; RTL is a property of the grid (`dir="rtl"` on `<html>`).

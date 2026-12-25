@@ -91,6 +91,10 @@ const pages = defineCollection({
     updated: z.coerce.date(),
     pubDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /** Articles only: the group on the insights index (labels and order: insights.topics in src/i18n/doc.<locale>.json). */
+    topic: z.enum(['accounting', 'choosing', 'operations', 'upgrades']).optional(),
+    /** Articles built on public figures (deadlines, official prices, worked examples): lifts the number allowlist of scripts/check.mjs and makes `sources` compulsory. */
+    figures: z.boolean().default(false),
     breadcrumb: z.string(),
     /** Locale-independent paths ("/services/odoo-support/"); resolved per locale and dropped when the target is missing. */
     related: z.array(z.string()).default([]),

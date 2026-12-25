@@ -1,0 +1,35 @@
+---
+/** What an Odoo subscription adds up to over three years. The first example is rendered on the server. */
+import { plans, sarPerUsd } from '../../data/odoo-prices';
+import { subscription, whole } from '../../scripts/subscription';
+import { td, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = td(locale).cost;
+const users = 10;
+const [start] = plans;
+const r = subscription(users, start.first, start.list);
+const inputs = [[x.users, users, 1], [x.first, start.first, 'any'], [x.list, start.list, 'any']] as const;
+const texts = { usd: x.usd, sar: x.sar, rate: sarPerUsd };
+---
+<section class="match cost" data-cost={JSON.stringify(texts)} aria-labelledby="subscription-cost">
+  <h2 id="subscription-cost" class="cycle__title">{x.title}</h2>
+  <p class="cycle__lead">{x.lead}</p>
+  <div class="match__cases" role="group" aria-label={x.plans} hidden data-cases>
+    {plans.map((p, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-values={`${p.first} ${p.list}`}>{x[p.key]}</button>)}
+  </div>
+  <fieldset class="cost__inputs" disabled aria-labelledby="subscription-cost">
+    {inputs.map(([label, value, step]) => (
+      <label><span>{label}</span><input type="number" inputmode="decimal" min="0" step={step} value={value} dir="ltr" autocomplete="off" /></label>
+    ))}
+  </fieldset>
+  <div class="match__result" role="status">
+    <dl>
+      {(['year', 'after', 'three'] as const).map((k) => (
+        <div><dt>{x[k]}</dt><dd><span data-usd={k}>{x.usd.replace('{n}', whole(r[k]))}</span><small data-sar={k}>{x.sar.replace('{n}', whole(r[k] * sarPerUsd))}</small></dd></div>
+      ))}
+    </dl>
+    <p class="match__vat">{x.note.replace('{rate}', String(sarPerUsd))}</p>
+  </div>
+</section>

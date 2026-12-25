@@ -11,6 +11,8 @@
  *  3. Length caps: SEO title <= 60, description <= 160, H1 <= 80, schematic_alt <= 60 words.
  *  4. Odoo guides (kinds guide, guides): the number rules of 1 do not apply, because a worked example needs
  *     figures; instead every **bold** run must be an official label from src/data/guides/terms.json.
+ *  5. Articles with `figures: true` (deadlines, official prices, worked examples) skip the allowlist of 1 as well,
+ *     but must list `sources`, and still may not count Aws's own clients, projects or years.
  * Font budget is reported (not enforced) by scripts/report.mjs after the build.
  */
 import fs from 'node:fs';
@@ -25,13 +27,14 @@ const fail = (file, key, msg, value) => errors.push(`${file} › ${key}: ${msg}$
 const MONTHS_EN = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const MONTHS_AR = 'يناير|فبراير|مارس|أبريل|إبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين الأول|تشرين الثاني|كانون الأول';
 const ALLOWED = [
+  /\]\(\/[^)\s]*\)/g,                      // targets of Markdown links to other pages of the site
   /https?:\/\/\S+/g,                        // URLs (documentation paths, forum ids)
   /\+?963[ ]?983[ ]?354[ ]?124/g,          // phone (digits / spaced / tel:)
   new RegExp(`\\b\\d{1,2}[ \\u00a0](?:${MONTHS_EN}) 20\\d\\d\\b`, 'g'), // "6 September 2026"
   new RegExp(`\\b\\d{1,2}[ \\u00a0](?:${MONTHS_AR}) 20\\d\\d`, 'g'),    // Arabic long dates
   /\b(0[1-9]|1[0-2])\/20\d\d\b/g,           // MM/YYYY
   /\b20(19|2[0-6])(-\d\d-\d\d)?\b/g,        // years 2019-2026 and ISO dates
-  /\b1[4-9](\.0)?\b/g,                      // Odoo versions 14-19 (also "17.0")
+  /\b(1[4-9]|20)(\.0)?\b/g,                 // Odoo versions 14-20 (also "17.0")
   /UTC\+3/g,
   /\bC1\b/g, /\bB1\b/g, /B\.Sc\.?/g,
   /\b(0[0-9]|10)\b/g,                       // section / phase indices 00-10
@@ -50,6 +53,8 @@ const FORBIDDEN_NUMERIC = [
   [/\b\d+\s?x\b/i, '"Nx" multiplier'],
   [/\d+\s*(clients?|projects?|companies|years?|عملاء|مشاريع|شركات|سنوات)/i, 'count claim'],
 ];
+/** Counts that would read as a claim about Aws's own record; refused even where figures are allowed. */
+const OWN_RECORD = /\b(?:my|our)\s+\d+|\d+\s*\+?\s*(?:happy |satisfied )?(?:clients|customers served|projects|implementations)\b|\d+\s*\+?\s*(?:عميل راض|عملاء|مشروعا|مشاريع|سنة خبرة|سنوات خبرة)/i;
 const MODEL_ID = /\b(hr|account|sale|purchase|stock|project|pos|res|mail|product|crm|hotel|payment|website|portal)\.[a-z_]+\b/;
 const INDEPENDENT_EN = /\bIndependent\b|\bindependent (odoo|developer|consultant)/i;
 const INDEPENDENT_AR = /مستقل(?!ة)/;
@@ -62,7 +67,7 @@ const CLIENT_NAME_BLOCKLIST = [];
 
 const stripUrls = (value) => value.replace(/https?:\/\/\S+/g, ' ');
 
-function checkString(file, key, value, { statusRules = true, numberRules = true } = {}) {
+function checkString(file, key, value, { statusRules = true, numberRules = true, ownRecord = false } = {}) {
   const isTechnical = /^technical\./.test(key) || /(^|\.)stack(\[|$)/.test(key) || /idLine$/.test(key) || /^contact_values\./.test(key) || /(^|\.)sources\[/.test(key);
   const text = stripUrls(value);
   if (numberRules) {
@@ -71,6 +76,7 @@ function checkString(file, key, value, { statusRules = true, numberRules = true 
     for (const re of ALLOWED) residual = residual.replace(re, ' ');
     if (/\d/.test(residual)) fail(file, key, 'digit outside the allowlist', residual.match(/.{0,40}\d.{0,40}/)?.[0] ?? value);
   }
+  if (ownRecord && OWN_RECORD.test(text)) fail(file, key, 'count of clients, projects or years', text.match(OWN_RECORD)?.[0]);
   if (!isTechnical && MODEL_ID.test(text)) fail(file, key, 'Odoo model identifier outside technical.* / stack / idLine', text.match(MODEL_ID)?.[0]);
   if (statusRules && INDEPENDENT_EN.test(text)) fail(file, key, '"Independent" used as a status adjective', value);
   if (statusRules && !SEO_HEAD_KEY.test(key) && FREELANCE_EN.test(text)) fail(file, key, '"Freelance" used as a status adjective outside SEO title/description', value);
@@ -133,7 +139,9 @@ for (const abs of listFiles(path.join(root, 'src', 'content'))) {
   try { ({ data: fm, body } = parseFrontmatter(text)); } catch (e) { fail(file, 'frontmatter', e.message); continue; }
   const isPage = file.startsWith('src/content/pages/');
   const isGuide = isPage && (fm.kind === 'guide' || fm.kind === 'guides');
-  const rules = { statusRules: !isPage, numberRules: !isGuide };
+  const figures = isPage && fm.kind === 'article' && fm.figures === true;
+  const rules = { statusRules: !isPage, numberRules: !isGuide && !figures, ownRecord: figures };
+  if (figures && !fm.sources?.length) fail(file, 'sources', 'an article with `figures: true` must name its sources');
   walk(fm, '', file, rules);
   if (typeof fm.title === 'string' && fm.title.length > 60) fail(file, 'title', `title is ${fm.title.length} chars (max 60)`);
   if (typeof fm.description === 'string' && fm.description.length > 160) fail(file, 'description', `description is ${fm.description.length} chars (max 160)`);

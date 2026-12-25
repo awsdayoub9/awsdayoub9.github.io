@@ -32,7 +32,7 @@ The pages are static files served by GitHub Pages. GitHub may keep standard serv
 
 ## What stays in your browser
 
-Two preferences are saved in your browser's local storage: the theme you choose, light or dark, and the language you last read the site in. The [Odoo guides](/guides/) save two more things in the same place: which guides you have finished, and the language of the practice screen. None of this leaves your device. It is not sent to me or to anyone else, and clearing your browser's site data removes it.
+Two preferences are saved in your browser's local storage: the theme you choose, light or dark, and the language you last read the site in. The [Odoo guides](/guides/) save two more things in the same place: which guides you have finished, and the language of the practice screen. The checklists in some [articles](/insights/) save the boxes you tick. None of this leaves your device. It is not sent to me or to anyone else, and clearing your browser's site data removes it.
 
 ## The contact form
 

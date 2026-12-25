@@ -1,5 +1,5 @@
 ---
-import DocRoute from '../../../layouts/DocRoute.astro';
+import InsightRoute from '../../../layouts/InsightRoute.astro';
 import InsightsIndex from '../../../layouts/InsightsIndex.astro';
 import { insightPaths } from '../../../seo/routes';
 
@@ -8,4 +8,4 @@ export async function getStaticPaths() {
 }
 const { index, entry } = Astro.props;
 ---
-{index || !entry ? <InsightsIndex locale="ar" /> : <DocRoute locale="ar" entry={entry} />}
+{index || !entry ? <InsightsIndex locale="ar" /> : <InsightRoute locale="ar" entry={entry} />}

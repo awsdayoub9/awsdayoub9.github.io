@@ -13,7 +13,7 @@ breadcrumb: "Sales"
 related:
   - /services/odoo-implementation/
   - /services/odoo-support/
-  - /insights/configuration-before-customisation/
+  - /insights/document-cycle/
 questions:
   - q: "What is the difference between a quotation and a sales order in Odoo?"
     a: "They are the same document at two stages. A quotation is an offer you can change freely. Clicking Confirm turns it into a sales order, which creates the delivery and can be invoiced."

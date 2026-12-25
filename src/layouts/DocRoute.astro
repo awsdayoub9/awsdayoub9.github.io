@@ -1,18 +1,24 @@
 ---
-/** Renders one `pages` entry through DocPage: Markdown body, plus the engagement index on the work page. */
+/**
+ * Renders one `pages` entry through DocPage: Markdown body, plus the engagement index on the work page and a table of
+ * contents on long articles. The `before-body` and `after-body` slots go straight to DocPage.
+ */
 import { render } from 'astro:content';
 import DocPage from './DocPage.astro';
 import WorkIndex from '../components/WorkIndex.astro';
-import type { Locale } from '../i18n';
+import { td, type Locale } from '../i18n';
 import type { PageEntry } from '../seo/pages';
 
-interface Props { locale: Locale; entry: PageEntry }
-const { locale, entry } = Astro.props;
+/** `extraSections`: headings of the components in the `after-body` slot, for the table of contents. */
+interface Props { locale: Locale; entry: PageEntry; extraSections?: { slug: string; text: string }[] }
+const { locale, entry, extraSections = [] } = Astro.props;
 const { Content, headings } = await render(entry);
 const dd = entry.data;
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const qs = new Set(dd.questions.map((q) => norm(q.q)));
 const questionsInBody = headings.some((h) => qs.has(norm(h.text)));
+const sections = headings.filter((h) => h.depth === 2);
+const toc = dd.kind === 'article' && sections.length >= 5 ? [...sections, ...extraSections] : [];
 ---
 <DocPage
   locale={locale} key={dd.translationKey} kind={dd.kind}
@@ -22,5 +28,13 @@ const questionsInBody = headings.some((h) => qs.has(norm(h.text)));
   profile={dd.kind === 'about'}
 >
   {dd.kind === 'index' && dd.translationKey === 'work' && <WorkIndex slot="before-body" locale={locale} />}
+  <slot name="before-body" slot="before-body" />
+  {toc.length > 0 && (
+    <nav class="toc" slot="before-body" aria-label={td(locale).guides.toc}>
+      <span class="mono muted" aria-hidden="true">{td(locale).guides.toc}</span>
+      <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </nav>
+  )}
   <Content />
+  <slot name="after-body" slot="after-body" />
 </DocPage>
