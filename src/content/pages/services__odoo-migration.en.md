@@ -7,7 +7,7 @@ og_alt: "Odoo migration by Aws Dayoub: versions 14 to 19, custom modules refacto
 locale: en
 translationKey: services/odoo-migration
 kind: service
-updated: 2026-09-06
+updated: 2026-12-25
 breadcrumb: Migration
 related:
   - /insights/odoo-migration-14-to-19-lessons/
@@ -84,6 +84,8 @@ This is what the test database is checked against, after each trial run and agai
 | Users and access | Every user logs in, sees the right companies and menus, and the record rules hold | Your administrator, with me |
 | Integrations | Each external connection tested end to end against the counterpart's test environment | The owner of each integration |
 | Custom modules | Each custom feature exercised on real records by the user who depends on it | Key users |
+
+Buttons change their names between versions as well. The Odoo guide has a [table of the renamed buttons](/guides/#buttons-that-changed-their-names), from Odoo 16 to 19, to hand to your users before they return to the system.
 
 ## Hosting changes who runs the upgrade
 

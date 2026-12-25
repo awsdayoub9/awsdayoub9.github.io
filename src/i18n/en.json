@@ -36,6 +36,7 @@
     "services": "Services",
     "work": "Work",
     "process": "How I work",
+    "guides": "Odoo guide",
     "insights": "Insights",
     "odoo_syria": "Odoo in Syria",
     "pos": "POS systems",
@@ -235,7 +236,9 @@
       }
     ],
     "closing": "The scope is written after discovery, and the quote follows the scope.",
-    "cta": "Plan your Odoo rollout"
+    "cta": "Plan your Odoo rollout",
+    "guide_note": "New to Odoo, or starting a colleague on it? Practise on screens with the same buttons.",
+    "guide_cta": "Interactive Odoo guide"
   },
   "process": {
     "index": "§ 03",

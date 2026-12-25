@@ -3,7 +3,7 @@
 Bilingual (English at `/`, Arabic RTL at `/ar/`) portfolio of Aws Dayoub, Odoo developer and ERP functional
 consultant. Static site built with Astro 7, deployed to GitHub Pages by GitHub Actions. No client-side
 framework: the only JavaScript is three inline scripts (theme init, theme/language/menu handler, 404 locale
-reorder), together under 1.5 KB.
+reorder), together under 1.5 KB, and one script of about 5 KB that only the Odoo guides load.
 
 ## Commands
 
@@ -12,11 +12,11 @@ reorder), together under 1.5 KB.
 | `npm install` | Install dependencies (Node ≥ 22.12, see `.nvmrc`). |
 | `npm run dev` | Dev server at `localhost:4321` (use `astro dev --background` from agents). |
 | `npm run build` | `check.mjs` (copy rules) → `astro build --force` → `check-seo.mjs` (built HTML) → `report.mjs` (size/font budgets). Any failing check aborts. |
-| `npm run check` | Copy checks only (number allowlist, forbidden terms, length caps) over `src/i18n/*.json`, `src/content/**`, `src/data/schematics/*.json`. |
+| `npm run check` | Copy checks only (number allowlist, forbidden terms, length caps, Odoo labels in the guides) over `src/i18n/*.json`, `src/content/**`, `src/data/schematics/*.json`. |
 | `npm run check:seo` | SEO checks over `dist/` (set `DIST=<dir>` for another output folder). |
 | `npm run preview` | Serve `dist/` locally. |
 | `npm run sync` | Regenerate `src/content/engagements/*.md` from the `engagements` object of `src/i18n/*.json`. |
-| `npm run og` | Regenerate the OG images (not part of the build). |
+| `npm run og` | Regenerate the OG images (not part of the build): the cover of each locale and one image per Odoo guide. The guide images are photographed from `dist/`, so build before it, and once more after it. `node scripts/og.mjs --guides` leaves the covers alone. |
 | `node scripts/icons.mjs <SourceSerif4-600.ttf>` | Regenerate the favicon set (AD monogram as vector paths: favicon.svg, favicon.ico 16/32/48, icon-192/512.png, apple-touch-icon.png). Needs a static TTF of Source Serif 4 weight 600 only at generation time. |
 
 `--force` on the build clears Astro's content-layer cache. Markdown renders are cached by file digest, and the
@@ -34,13 +34,18 @@ src/
   content/pages/            <translationKey with "/" as "__">.<locale>.md — every document page (see below)
   content.config.ts         collection schemas
   data/schematics/          node geometry + labels of the three system schematics
+  data/guides/              the Odoo guides: one file per guide (story, steps, quiz), terms.json (official Odoo labels)
+  components/guides/        practice screen, written steps, flow map, quiz; ui/ = Odoo widgets, scenes/ = the screens of each guide
+  scripts/guides.ts, styles/guides.css   loaded by the guide pages only
   seo/graph.ts              the single source of every JSON-LD node
   seo/pages.ts, routes.ts, related.ts, rss.ts   page lookups, getStaticPaths helpers, related links, RSS
+  seo/og.ts                 share image of a page: public/og/<translationKey with "/" as "__">.<locale>.png, else the cover
   markdown/satteri-doc.mjs  Markdown plugin: locale-aware links, ledger tables, FAQ <details>, draft-link unwrapping
   layouts/BaseLayout.astro  document shell (head, one JSON-LD graph, header, footer, sticky bar)
   layouts/DocPage.astro     the shared document layout used by every page kind
   layouts/DocRoute.astro    renders one `pages` entry through DocPage
   layouts/InsightsIndex.astro, EngagementPage.astro, HomePage.astro
+  layouts/GuideRoute.astro, GuidesIndex.astro   one Odoo guide, and the hub that lists them
   pages/                    routes (EN) and pages/ar/ (AR twins)
 scripts/
   check.mjs                 pre-build copy checks
@@ -61,6 +66,7 @@ scripts/
 | `/work/<slug>/` | `/ar/work/<slug>/` | engagements collection |
 | `/how-i-work/`, `/about/`, `/faq/`, `/privacy/` | `/ar/…` | `pages` kinds `method`, `about` (ProfilePage schema), `faq`, `privacy` |
 | `/insights/`, `/insights/<slug>/`, `/rss.xml` | `/ar/…` | `pages` kind `article` — generated only when at least one non-draft article exists in that locale |
+| `/guides/`, `/guides/<slug>/` | `/ar/guides/…` | `pages` kinds `guides` and `guide` + `src/data/guides/` |
 | `/thanks/` (noindex) | `/ar/thanks/` | i18n JSON |
 | `/404.html` | — | bilingual, no canonical / hreflang / JSON-LD |
 | `/llms.txt`, `/sitemap-index.xml`, `/robots.txt` | | generated / static |
@@ -81,7 +87,7 @@ One Markdown file per page per locale in `src/content/pages/`, named `<translati
 | `og_alt` | string | `og:image:alt`. |
 | `locale` | `en` \| `ar` | |
 | `translationKey` | string | The page slug shared by both locales: `services/odoo-migration`, `faq`, `insights/<slug>`. Drives the route, the hreflang pair and the language switcher. |
-| `kind` | `hub` \| `service` \| `index` \| `method` \| `about` \| `faq` \| `privacy` \| `article` | Same layout for all; `faq` adds FAQPage schema, `article` adds author line, dates, sources, Article schema and RSS. |
+| `kind` | `hub` \| `service` \| `index` \| `method` \| `about` \| `faq` \| `privacy` \| `article` \| `guides` \| `guide` | Same layout for all; `faq` adds FAQPage schema, `article` adds author line, dates, sources, Article schema and RSS, `guide` adds the practice screen, Article and HowTo schema. |
 | `updated` | date | Last content revision. The only source of sitemap `lastmod` and JSON-LD `dateModified`. |
 | `pubDate` | date, optional | Articles: `datePublished`, RSS date. |
 | `tags` | string[], optional | Articles: rendered as chips, `Article.keywords`. |
@@ -110,6 +116,35 @@ ledgers (and scroll inside their own container), lists use hairline dashes, root
 The insights index takes its copy from a `pages` entry with `translationKey: insights` if one exists, otherwise
 from `src/i18n/doc.<locale>.json`.
 
+## The Odoo guides
+
+A guide is a practice screen that behaves like Odoo 19, the same steps in writing, a few paragraphs and a short quiz.
+Its parts:
+
+| File | Holds |
+| --- | --- |
+| `src/data/guides/<key>.ts` | Story, flow map, steps (`who`, `do`, `why`, `then`) and quiz, with both languages side by side. |
+| `src/components/guides/scenes/<Key>.astro` | The screens, built from the widgets in `../ui/`. |
+| `src/content/pages/guides__<key>.<locale>.md` | Title, description, H1, body and questions, like any other page. |
+| `src/data/guides/terms.json` | Every Odoo label as `[English, Arabic]`, copied from Odoo 19 Community and its Arabic translation files. |
+
+- `[[confirm]]` in a step prints the label from `terms.json`: "Confirm" on English pages, "تأكيد (Confirm)" on Arabic
+  ones. An unknown key stops the build. In the Markdown body the label is written out in bold.
+- State n is the screen after n steps. `data-on="2-5"` shows an element in states 2 to 5, `"4-"` from 4 on, `"0,6-"` in
+  several ranges; the widgets take the same range as `r`. `data-step="3"` marks what to click for step 3, and
+  `data-drag="5"` the card that is dragged there for step 5.
+- The class `nar` leaves an element out on narrow screens. Never put it on the target of a step.
+- Finished guides and the chosen screen language are kept in the visitor's `localStorage` (named on the privacy page).
+- Without JavaScript the first screen, the written steps, the body and the questions are all still there.
+
+To add a guide:
+
+1. Run the story in a real Odoo first and copy the labels it needs into `terms.json`.
+2. Add the key to `GuideKey` in `types.ts`, write the data file and the scene, and register them in
+   `data/guides/index.ts` (the order there is the order on the site) and `scenes/index.ts`.
+3. Write the two Markdown pages. The hub card, previous/next links, sitemap, JSON-LD and `/llms.txt` follow from them.
+4. Add the key to `STEPS_DONE` in `scripts/og.mjs`, then `npm run build`, `node scripts/og.mjs --guides`, `npm run build`.
+
 ## Checks
 
 `scripts/check.mjs` (before the build) fails on: any digit outside the allowlist (years, `MM/YYYY`, long dates,
@@ -117,7 +152,8 @@ Odoo versions 14–19, the phone number, `UTC+3`, `C1`/`B1`, section indices, `P
 digit + clients/projects/companies/years; Odoo model identifiers outside the technical block, stack chips and
 schematic id lines; "Independent"/«مستقل» or "Freelance <role>"/«مطور أودو مستقل» as a status adjective outside
 SEO titles and descriptions (i18n JSON only — articles may discuss freelancers generically); SEO title > 60,
-description > 160, H1 > 80, `schematic_alt` > 60 words.
+description > 160, H1 > 80, `schematic_alt` > 60 words. The number rules do not apply to the Odoo guides, because a
+worked example needs figures; there, every bold run must be a label from `src/data/guides/terms.json`.
 
 `scripts/check-seo.mjs` (after the build, on `dist/`) derives the expected page set from the content collections
 and fails on: a missing expected route or a built draft; any normalised question heading (`<summary>` text, or an
@@ -126,15 +162,16 @@ not exactly one per page; a description over 160 chars; an indexable page withou
 pair whose hreflang sets are not identical and reciprocal, or an hreflang pointing at a locale where the page
 does not exist; a 404 with canonical/hreflang/JSON-LD or without noindex; a thanks page without noindex; invalid,
 missing or duplicated JSON-LD, FAQPage outside `/faq/`, ZATCA inside the Person/ProfessionalService nodes,
-BreadcrumbList not matching the visible trail; sitemap listing a noindex page, missing an indexable one, lacking
-`x-default`, or carrying `lastmod` for a page whose file has no `updated`; internal links that do not resolve.
+BreadcrumbList not matching the visible trail; a guide whose HowTo does not match its written steps; sitemap
+listing a noindex page, missing an indexable one, lacking `x-default`, or carrying `lastmod` for a page whose
+file has no `updated`; internal links that do not resolve.
 
 ## SEO plumbing
 
 - `src/seo/graph.ts` is the only place JSON-LD nodes are built: WebSite, Person (`worksFor` iLines Solutions, no
   ZATCA), ProfessionalService (address, five service types) on every page; WebPage (ProfilePage on About) and
-  BreadcrumbList on every non-home page; Article on case studies and insights (image = the locale's OG PNG);
-  FAQPage only on `/faq/`. `BaseLayout` merges them into one `<script type="application/ld+json">`.
+  BreadcrumbList on every non-home page; Article on case studies, insights and guides (image = the page's share
+  image); HowTo on guides; FAQPage only on `/faq/`. `BaseLayout` merges them into one `<script type="application/ld+json">`.
 - `Seo.astro`: self-canonical; `hreflang` en/ar/x-default only for true twins (a page without a twin lists itself
   + x-default); `noindex` on thanks; the 404 page emits neither canonical nor hreflang; RSS autodiscovery only
   when the feed exists.
@@ -183,7 +220,9 @@ and every later submission is forwarded. No key, no dashboard, no tracking on th
 ## Copy rules that the code assumes
 
 - All copy comes from `src/i18n/*.json`, `src/i18n/doc.*.json` or page frontmatter; components contain no strings.
-- No numbers beyond the allowlist, no client names other than Grand Hotel Tartus, no ratings or counts anywhere
+  The Odoo guides are the exception: their steps live in `src/data/guides/` and the invented sample records of the
+  practice screens in the scene files.
+- No numbers beyond the allowlist outside the guides, no client names other than Grand Hotel Tartus, no ratings or counts anywhere
   (including JSON-LD).
 - Every case study and article carries its own `updated` date; nothing else emits `lastmod`.
 - Only CSS logical properties; RTL is a property of the grid (`dir="rtl"` on `<html>`).

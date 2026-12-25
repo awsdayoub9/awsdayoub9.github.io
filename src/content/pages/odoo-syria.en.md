@@ -7,7 +7,7 @@ og_alt: "Aws Dayoub, Odoo consultant in Syria based in Latakia: implementation, 
 locale: en
 translationKey: odoo-syria
 kind: hub
-updated: 2026-12-04
+updated: 2026-12-25
 breadcrumb: "Odoo in Syria"
 related:
   - /services/odoo-implementation/
@@ -16,6 +16,7 @@ related:
   - /insights/configuration-before-customisation/
   - /how-i-work/
   - /services/odoo-support/
+  - /guides/
 questions:
   - q: "Can Odoo be used in Syria?"
     a: "Yes. The open-source edition runs on a server inside your company, with no subscription and no permanent connection to an outside service, and it covers most of what a small or mid-sized company needs. The paid edition is also possible whenever paying for its subscription is."
@@ -65,6 +66,8 @@ The interface, invoices and reports are in Arabic and read right to left, with b
 - [Odoo upgrades](/services/odoo-migration/): from version 14 to 19.
 - [Support after go-live](/services/odoo-support/): follow-up and changes after launch.
 - [Odoo POS with hardware](/services/odoo-pos/): for restaurants, cafés and shops, from the device to trained cashiers.
+
+If you would like to see the system before you decide, the free [interactive Odoo guide](/guides/) has practice screens in Arabic and English for sales, purchasing, inventory, invoicing and the till.
 
 ## Earlier work in Syria
 

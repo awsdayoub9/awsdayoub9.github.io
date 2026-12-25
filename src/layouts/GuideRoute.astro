@@ -1,0 +1,71 @@
+---
+/**
+ * One interactive Odoo guide (`kind: guide`): DocPage frame, then flow map, simulator and written steps from
+ * src/data/guides, the Markdown body, the quiz and the previous/next guide. Kept apart from DocRoute so the
+ * guide styles and script load on guide pages only.
+ */
+import '../styles/guides.css';
+import { render } from 'astro:content';
+import DocPage from './DocPage.astro';
+import FlowMap from '../components/guides/FlowMap.astro';
+import Quiz from '../components/guides/Quiz.astro';
+import Simulator from '../components/guides/Simulator.astro';
+import Steps from '../components/guides/Steps.astro';
+import { scenes } from '../components/guides/scenes';
+import { guideByKey, publishedGuides } from '../data/guides';
+import { plain } from '../data/guides/rich';
+import { localeUrl, td, type Locale } from '../i18n';
+import { howTo } from '../seo/graph';
+import type { PageEntry } from '../seo/pages';
+
+interface Props { locale: Locale; entry: PageEntry }
+const { locale, entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = td(locale);
+const page = entry.data;
+const guide = guideByKey(page.translationKey.replace(/^guides\//, ''));
+const Scene = scenes[guide.key];
+
+const list = await publishedGuides(locale);
+const at = list.findIndex((c) => c.guide.key === guide.key);
+const neighbour = (i: number) => list[i] && { href: localeUrl(locale, list[i].page.data.translationKey), title: list[i].page.data.breadcrumb };
+const prev = neighbour(at - 1);
+const next = neighbour(at + 1);
+
+const toc = [
+  { id: 'steps', text: guide.heads.steps[locale] },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  { id: 'quiz', text: d.guides.quiz },
+  ...(page.questions.length ? [{ id: 'doc-questions', text: d.questions }] : []),
+];
+const graph = [howTo({
+  locale, path: page.translationKey, name: guide.heads.steps[locale],
+  steps: guide.steps.map((s) => ({ name: plain(s.do[locale], locale), text: plain(s.then[locale], locale) })),
+})];
+---
+<DocPage
+  locale={locale} key={page.translationKey} kind={page.kind}
+  title={page.title} description={page.description} h1={page.h1} lead={page.lead} ogAlt={page.og_alt}
+  breadcrumb={page.breadcrumb} updated={page.updated} pubDate={page.pubDate}
+  questions={page.questions} related={page.related} cta={page.cta} extraGraph={graph}
+>
+  <Fragment slot="before-body">
+    <FlowMap guide={guide} locale={locale} />
+    <p class="guide__story">{guide.story[locale]}</p>
+    <Simulator guide={guide} locale={locale} next={next}><Scene /></Simulator>
+    <nav class="toc" aria-label={d.guides.toc}>
+      <span class="mono muted" aria-hidden="true">{d.guides.toc}</span>
+      <ul>{toc.map((x) => <li><a href={`#${x.id}`}>{x.text}</a></li>)}</ul>
+    </nav>
+    <Steps guide={guide} locale={locale} />
+  </Fragment>
+  <Content />
+  <Quiz slot="after-body" guide={guide} locale={locale} />
+  <nav slot="after-questions" class="gnav" aria-label={d.guides.hub.list}>
+    {prev && <a href={prev.href} rel="prev"><span class="mono muted">{d.guides.prev_guide}</span><span>{prev.title}</span></a>}
+    {next && <a href={next.href} rel="next" class="gnav__next"><span class="mono muted">{d.guides.next_guide}</span><span>{next.title}</span></a>}
+  </nav>
+</DocPage>
+<script>
+  import '../scripts/guides';
+</script>

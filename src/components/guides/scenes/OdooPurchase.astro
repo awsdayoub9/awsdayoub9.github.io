@@ -1,0 +1,126 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import Status from '../ui/Status.astro';
+import T from '../ui/T.astro';
+import type { TermKey } from '../../../data/guides/types';
+
+const menu: TermKey[] = ['orders', 'purchase_products_tab', 'reporting', 'configuration'];
+const factory = { en: 'Gulf Furniture Factory', ar: 'مصنع الخليج للأثاث' };
+const chair = { en: 'Office chair', ar: 'كرسي مكتب' };
+const rows = [
+  ['P00011', 'Paper House', 'دار الورق', '410.00', 'rfq'],
+  ['P00010', 'Gulf Furniture Factory', 'مصنع الخليج للأثاث', '6,900.00', 'purchase_order'],
+  ['P00009', 'Noor Lighting', 'نور للإضاءة', '1,150.00', 'purchase_order'],
+] as const;
+---
+<Screen r="0" app="app_purchase" menu={menu}>
+  <Bar title="rfqs" newStep={1} />
+  <table class="m-list">
+    <thead><tr><th><T k="stock_reference" /></th><th><T k="vendor" /></th><th class="num"><T k="total" /></th><th class="nar"><T en="Status" ar="الحالة" /></th></tr></thead>
+    <tbody>
+      {rows.map(([n, en, ar, total, st]) => (
+        <tr><td><b>{n}</b></td><td><T en={en} ar={ar} /></td><td class="num">{total}</td><td class="nar"><span class:list={['m-tag', st === 'purchase_order' && 'm-tag--ok']}><T k={st} /></span></td></tr>
+      ))}
+    </tbody>
+  </table>
+</Screen>
+
+<Screen r="1-6,8" app="app_purchase" menu={menu}>
+  <Bar parent="rfqs">
+    <On r="1"><T k="new" /></On><On r="2-6,8">P00012</On>
+    <On r="6,8" slot="smart" class="m-stat"><b>1</b><T k="receipt" /></On>
+  </Bar>
+  <div class="m-acts">
+    <On r="1-5" class="m-acts__b"><Btn k="send_rfq" step={4} primary /><Btn k="confirm_order" step={6} /><Btn k="print" class="nar" /><Btn k="cancel" class="nar" /></On>
+    <On r="6" class="m-acts__b"><Btn k="receive" step={7} primary /><Btn k="upload_bill" /><Btn k="send_po" class="nar" /><Btn k="cancel" class="nar" /></On>
+    <On r="8" class="m-acts__b"><Btn k="upload_bill" step={9} primary /><Btn k="send_po" class="nar" /><Btn k="print" class="nar" /></On>
+    <Status items={['rfq', 'rfq_sent', 'purchase_order']} at={['1-4', '5', '6-8']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-title"><On r="1"><T k="new" /></On><On r="2-6,8">P00012</On></p>
+    <div class="m-fields">
+      <Field k="vendor" step={2} ph={{ en: 'Type to find a vendor…', ar: 'اكتبوا للبحث عن مورد…' }}><T {...factory} /></Field>
+      <Field k="order_deadline"><T en="Today" ar="اليوم" /></Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="purchase_products_tab" /></span><span><T k="other_info" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="product" /></th><th class="num"><T k="quantity" /></th><On r="6-8" as="th" class="num"><T k="received" /></On><On r="6-8" as="th" class="num nar"><T k="billed" /></On><th class="num nar"><T k="unit_price" /></th><th class="num"><T k="amount" /></th></tr></thead>
+      <tbody>
+        <On r="3-8" as="tr">
+          <td><T {...chair} /></td><td class="num">10.00</td>
+          <On r="6-8" as="td" class="num"><On r="6">0.00</On><On r="8"><b>10.00</b></On></On><On r="6-8" as="td" class="num nar">0.00</On>
+          <td class="num nar">200.00</td><td class="num">2,000.00</td>
+        </On>
+        <On r="1-5" as="tr" class="m-add"><td colspan="6"><button type="button" class="m-link" data-step="3"><T k="add_product" /></button></td></On>
+      </tbody>
+    </table>
+    <dl class="m-sum">
+      <div><dt><T k="untaxed_amount" /></dt><dd><On r="1-2">0.00</On><On r="3-">2,000.00</On></dd></div>
+      <div><dt><T k="taxes" /> 15%</dt><dd><On r="1-2">0.00</On><On r="3-">300.00</On></dd></div>
+      <div class="m-sum__t"><dt><T k="total" /></dt><dd><On r="1-2">0.00</On><On r="3-">2,300.00</On></dd></div>
+    </dl>
+  </div>
+
+  <Dialog r="4" k="send_rfq">
+    <div class="m-fields m-fields--1">
+      <Field k="mail_to"><span class="m-chip"><T {...factory} /></span></Field>
+      <Field k="mail_subject"><T en="Request for quotation P00012" ar="طلب عرض سعر P00012" /></Field>
+    </div>
+    <p class="m-mail"><T en="Hello, please send us your price and delivery date for ten office chairs." ar="مرحبا، نرجو إفادتنا بالسعر وموعد التسليم لعشرة كراسي مكتب." /></p>
+    <span class="m-file">P00012.pdf</span>
+    <Fragment slot="foot"><Btn k="send" step={5} primary /><Btn k="discard" /></Fragment>
+  </Dialog>
+</Screen>
+
+<Screen r="7" app="app_purchase" menu={menu}>
+  <Bar noNew><Fragment slot="parent">P00012</Fragment>WH/IN/00012</Bar>
+  <div class="m-acts">
+    <span class="m-acts__b"><Btn k="validate" step={8} primary /><Btn k="print" class="nar" /><Btn k="cancel" /></span>
+    <Status items={['st_draft', 'st_ready', 'st_done']} at={['', '7', '']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-title">WH/IN/00012</p>
+    <div class="m-fields">
+      <Field k="receive_from"><T {...factory} /></Field>
+      <Field k="source_document">P00012</Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="operations" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="stock_product" /></th><th class="num"><T k="demand" /></th><th class="num"><T k="stock_quantity" /></th></tr></thead>
+      <tbody><tr><td><T {...chair} /></td><td class="num">10.00</td><td class="num">10.00</td></tr></tbody>
+    </table>
+  </div>
+</Screen>
+
+<Screen r="9-" app="app_purchase" menu={menu}>
+  <Bar noNew>
+    <Fragment slot="parent">P00012</Fragment>
+    <On r="9-10"><T k="draft_bill" /></On><On r="11-">BILL/2026/12/0001</On>
+    <span slot="smart" class="m-file">INV-4471.pdf</span>
+  </Bar>
+  <div class="m-acts">
+    <On r="9-10" class="m-acts__b"><Btn k="confirm" step={11} primary /><Btn k="cancel" /></On>
+    <On r="11-" class="m-acts__b"><Btn k="pay" primary /><Btn k="credit_note" /></On>
+    <Status items={['draft', 'posted']} at={['9-10', '11-']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-over"><T k="vendor_bill" /></p>
+    <p class="m-title"><On r="9-10"><T k="draft" /></On><On r="11-">BILL/2026/12/0001</On></p>
+    <div class="m-fields">
+      <Field k="vendor"><T {...factory} /></Field>
+      <Field k="bill_date" step={10} ph={{ en: 'Choose the date…', ar: 'اختاروا التاريخ…' }}><T en="20 December 2026" ar="20 ديسمبر 2026" /></Field>
+      <Field k="bill_reference">INV-4471</Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="invoice_lines" /></span><span><T k="other_info" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="product" /></th><th class="num"><T k="quantity" /></th><th class="num nar"><T k="price" /></th><th class="nar"><T k="taxes" /></th><th class="num"><T k="amount" /></th></tr></thead>
+      <tbody><tr><td><T {...chair} /></td><td class="num">10.00</td><td class="num nar">200.00</td><td class="nar">15%</td><td class="num">2,000.00</td></tr></tbody>
+    </table>
+    <dl class="m-sum"><div class="m-sum__t"><dt><T k="total" /></dt><dd>2,300.00</dd></div></dl>
+  </div>
+</Screen>

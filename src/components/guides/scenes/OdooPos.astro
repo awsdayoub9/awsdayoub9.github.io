@@ -1,0 +1,120 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import Ico from '../ui/Ico.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import T from '../ui/T.astro';
+import { term } from '../../../data/guides/rich';
+import type { Locale } from '../../../i18n';
+import type { TermKey } from '../../../data/guides/types';
+
+const locale = Astro.currentLocale as Locale;
+const menu: TermKey[] = ['pos_dashboard', 'pos_orders', 'products', 'reporting', 'configuration'];
+const lamp = { en: 'Desk lamp', ar: 'مصباح مكتب' };
+const shop = { en: 'Showroom', ar: 'المعرض' };
+const goods = [
+  ['chair', 'Office chair', 'كرسي مكتب', '345.00'],
+  ['desk', 'Office desk', 'مكتب', '1,265.00'],
+  ['cabinet', 'Filing cabinet', 'خزانة ملفات', '690.00'],
+  ['shelf', 'Bookshelf', 'رف كتب', '460.00'],
+  ['board', 'Whiteboard', 'سبورة بيضاء', '299.00'],
+] as const;
+const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+---
+<Screen r="0,13-" app="app_pos" menu={menu}>
+  <Bar title="app_pos" noNew />
+  <div class="m-cards">
+    <div class="m-card"><b><T {...shop} /></b><Btn k="open_register" step={1} primary /><On r="0" as="small"><T en="Closed yesterday" ar="أغلق أمس" /></On><On r="13-" as="small"><T en="Closed today, cash 430.00" ar="أغلق اليوم، النقد 430.00" /></On></div>
+    <div class="m-card nar"><b><T en="Exhibition stand" ar="جناح المعارض" /></b><Btn k="open_register" /></div>
+  </div>
+</Screen>
+
+<On r="1-4,9-12" as="div" class="scr m-pos">
+  <div class="m-pos__bar"><span class="is-cur"><T k="pos_register" /></span><span><T k="pos_orders" /></span><span class="m-pos__no"><On r="1-4">1001</On><On r="9-12">1002</On></span>
+    <span class="m-pos__end"><span class="nar m-ph"><T k="search_products" /></span><button type="button" class="m-icon" data-step="10" aria-label={locale === 'ar' ? 'القائمة' : 'Menu'}><Ico name="menu" /></button></span>
+  </div>
+  <div class="m-pos__body">
+    <div class="m-pos__order">
+      <On r="4" as="div" class="m-pos__line"><b>1</b><span><T {...lamp} /></span><span>230.00</span></On>
+      <On r="1-3,9-12" as="p" class="m-pos__none"><T en="The order is empty" ar="الطلب فارغ" /></On>
+      <On r="4" as="dl" class="m-sum"><div><dt><T k="pos_taxes" /></dt><dd>30.00</dd></div><div class="m-sum__t"><dt><T k="pos_total" /></dt><dd>230.00</dd></div></On>
+      <span class="m-acts__b"><Btn k="pos_customer" /><Btn k="pos_note" /></span>
+      <On r="4" as="div"><button type="button" class="m-btn m-btn--p m-btn--wide" data-step="5"><T k="pos_payment" /></button></On>
+    </div>
+    <div class="m-pos__goods">
+      <button type="button" class="m-good" data-step="4"><Ico name="lamp" /><b><T {...lamp} /></b><small>230.00</small></button>
+      {goods.map(([ico, en, ar, price]) => <span class="m-good"><Ico name={ico} /><b><T en={en} ar={ar} /></b><small>{price}</small></span>)}
+    </div>
+  </div>
+  <On r="10" as="div" class="m-drop m-drop--end">
+    <span><T k="cash_in_out" /></span><span><T k="pos_reload" /></span><span><T k="pos_backend" /></span>
+    <button type="button" class="m-link" data-step="11"><T k="close_register" /></button>
+  </On>
+  <Dialog r="1-2" k="opening_control">
+    <div class="m-fields m-fields--1">
+      <Field k="opening_cash" step={2} ph={{ en: '0.00', ar: '0.00' }}>200.00</Field>
+      <Field k="opening_note"><span class="m-ph">…</span></Field>
+    </div>
+    <Fragment slot="foot"><Btn k="open_register" step={3} primary /><Btn k="discard" /></Fragment>
+  </Dialog>
+  <Dialog r="11-12" k="closing_register">
+    <dl class="m-sum m-sum--full">
+      <div><dt><b><T k="cash" /></b></dt><dd><b>430.00</b></dd></div>
+      <div><dt><T k="pos_opening" /></dt><dd>200.00</dd></div>
+      <div><dt><T en="Payments in cash" ar="المدفوعات النقدية" /></dt><dd>230.00</dd></div>
+      <div><dt><T k="pos_counted" /></dt><dd><On r="11">0.00</On><On r="12">430.00</On></dd></div>
+      <div><dt><T k="pos_difference" /></dt><dd><On r="11"><b class="m-neg">-430.00</b></On><On r="12"><b class="m-pos-ok">0.00</b></On></dd></div>
+    </dl>
+    <div class="m-fields m-fields--1">
+      <Field k="cash_count" step={12} ph={{ en: '0.00', ar: '0.00' }}>430.00</Field>
+      <Field k="closing_note"><span class="m-ph">…</span></Field>
+    </div>
+    <Fragment slot="foot"><Btn k="close_register" step={13} primary /><Btn k="discard" /><Btn k="daily_sale" class="nar" /></Fragment>
+  </Dialog>
+</On>
+
+<On r="5-7" as="div" class="scr m-pos">
+  <div class="m-pos__bar"><span class="is-cur"><T k="pos_register" /></span><span><T k="pos_orders" /></span><span class="m-pos__no">1001</span></div>
+  <div class="m-pos__body m-pos__body--pay">
+    <div class="m-pos__pay">
+      <button type="button" class="m-way" data-step="6"><T k="cash" /></button>
+      <span class="m-way"><T k="pos_card" /></span>
+      <span class="m-way nar"><T k="pos_customer_account" /></span>
+      <div class="m-keys" dir="ltr">
+        {[0, 1, 2].map((row) => <>
+          {keys.slice(row * 3, row * 3 + 3).map((k) => <span>{k}</span>)}
+          {row === 1 ? <button type="button" class="m-keys__plus" data-step="7">+20</button> : <span class="m-keys__plus">{row === 0 ? '+10' : '+50'}</span>}
+        </>)}
+        <span>+/-</span><span>0</span><span>.</span><span>⌫</span>
+      </div>
+      <span class="m-pos__go"><Btn k="pos_back" /><Btn k="pos_validate" step={8} primary /></span>
+    </div>
+    <div class="m-pos__sum">
+      <p class="m-pos__big">230.00</p>
+      <On r="6-7" as="div" class="m-pos__line"><b><T k="cash" /></b><span></span><span><On r="6">230.00</On><On r="7">250.00</On></span></On>
+      <On r="6-7" as="div" class="m-pos__change"><span><T k="pos_change" /></span><b><On r="6">0.00</On><On r="7">20.00</On></b></On>
+    </div>
+  </div>
+</On>
+
+<On r="8" as="div" class="scr m-pos">
+  <div class="m-pos__bar"><span class="is-cur"><T k="pos_register" /></span><span><T k="pos_orders" /></span></div>
+  <div class="m-pos__body m-pos__body--pay">
+    <div class="m-pos__pay">
+      <div class="m-okbox"><Ico name="check" /><b><T k="pos_success" /></b><span>230.00</span></div>
+      <Btn k="pos_print" />
+      <button type="button" class="m-btn m-btn--p m-btn--wide" data-step="9"><T k="new_order" /></button>
+    </div>
+    <div class="m-slip">
+      <p><b><T {...shop} /></b></p>
+      <p><span><T {...lamp} /></span><span>200.00</span></p>
+      <p><span><T k="pos_taxes" /> 15%</span><span>30.00</span></p>
+      <p><b><T k="pos_total" /></b><b>230.00</b></p>
+      <p><span><T k="cash" /></span><span>250.00</span></p>
+      <p><span><T k="pos_change" /></span><span>20.00</span></p>
+    </div>
+  </div>
+</On>

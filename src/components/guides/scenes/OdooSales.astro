@@ -1,0 +1,121 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import Fill from '../ui/Fill.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import Status from '../ui/Status.astro';
+import T from '../ui/T.astro';
+import type { TermKey } from '../../../data/guides/types';
+
+const menu: TermKey[] = ['orders', 'to_invoice', 'products', 'reporting', 'configuration'];
+const school = { en: 'Al Amal School', ar: 'مدرسة الأمل' };
+const chair = { en: 'Office chair', ar: 'كرسي مكتب' };
+const rows = [
+  ['S00030', 'Nada Clinic', 'عيادة ندى', '1,840.00', 'sales_order'],
+  ['S00029', 'Rimal Café', 'مقهى رمال', '690.00', 'quotation_sent'],
+  ['S00028', 'Saad Trading', 'مؤسسة سعد التجارية', '5,175.00', 'sales_order'],
+] as const;
+---
+<Screen r="0" app="app_sales" menu={menu}>
+  <Bar title="quotations" newStep={1} />
+  <table class="m-list">
+    <thead><tr><th><T en="Number" ar="الرقم" /></th><th><T k="customer" /></th><th class="num"><T k="total" /></th><th class="nar"><T en="Status" ar="الحالة" /></th></tr></thead>
+    <tbody>
+      {rows.map(([n, en, ar, total, st]) => (
+        <tr><td><b>{n}</b></td><td><T en={en} ar={ar} /></td><td class="num">{total}</td><td class="nar"><span class:list={['m-tag', st === 'sales_order' && 'm-tag--ok']}><T k={st} /></span></td></tr>
+      ))}
+    </tbody>
+  </table>
+</Screen>
+
+<Screen r="1-8" app="app_sales" menu={menu}>
+  <Bar parent="quotations">
+    <On r="1"><T k="new" /></On><On r="2-8">S00031</On>
+    <On r="7-8" slot="smart" class="m-stat"><b>1</b><T k="delivery" /></On>
+  </Bar>
+  <div class="m-acts">
+    <On r="1-6" class="m-acts__b">
+      <Btn k="send" step={5} primary /><Btn k="print" class="nar" /><Btn k="confirm" step={7} /><Btn k="preview" class="nar" />
+    </On>
+    <On r="7-8" class="m-acts__b">
+      <Btn k="create_invoice" step={8} primary /><Btn k="send" /><Btn k="preview" class="nar" /><Btn k="cancel" class="nar" />
+    </On>
+    <Status items={['quotation', 'quotation_sent', 'sales_order']} at={['1-5', '6', '7-']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-title"><On r="1"><T k="new" /></On><On r="2-8">S00031</On></p>
+    <div class="m-fields">
+      <Field k="customer" step={2} ph={{ en: 'Type to find a customer…', ar: 'اكتبوا للبحث عن عميل…' }}><T {...school} /><small><T en="Riyadh, Saudi Arabia" ar="الرياض، السعودية" /></small></Field>
+      <Field k="payment_terms"><On r="2-8"><T en="30 Days" ar="30 يوما" /></On></Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="order_lines" /></span><span><T k="other_info" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="product" /></th><th class="num"><T k="quantity" /></th><th class="num nar"><T k="unit_price" /></th><th class="nar"><T k="taxes" /></th><th class="num"><T k="amount" /></th></tr></thead>
+      <tbody>
+        <On r="3-8" as="tr">
+          <td><T {...chair} /></td>
+          <td class="num"><button type="button" class="m-in m-in--num" data-step="4"><On r="0-3">1.00</On><On r="4-">10.00</On></button></td>
+          <td class="num nar">300.00</td><td class="nar">15%</td>
+          <td class="num"><On r="0-3">300.00</On><On r="4-">3,000.00</On></td>
+        </On>
+        <tr class="m-add"><td colspan="5"><button type="button" class="m-link" data-step="3"><T k="add_product" /></button></td></tr>
+      </tbody>
+    </table>
+    <dl class="m-sum">
+      <div><dt><T k="untaxed_amount" /></dt><dd><On r="0-2">0.00</On><On r="3">300.00</On><On r="4-">3,000.00</On></dd></div>
+      <div><dt><T k="taxes" /> 15%</dt><dd><On r="0-2">0.00</On><On r="3">45.00</On><On r="4-">450.00</On></dd></div>
+      <div class="m-sum__t"><dt><T k="total" /></dt><dd><On r="0-2">0.00</On><On r="3">345.00</On><On r="4-">3,450.00</On></dd></div>
+    </dl>
+  </div>
+
+  <Dialog r="5" k="send">
+    <div class="m-fields m-fields--1">
+      <Field k="mail_to"><span class="m-chip"><T {...school} /></span></Field>
+      <Field k="mail_subject"><T en="Quotation S00031" ar="عرض السعر S00031" /></Field>
+    </div>
+    <p class="m-mail"><T en="Hello, your quotation S00031 for 3,450.00 is ready for review." ar="مرحبا، عرض السعر S00031 بقيمة 3,450.00 جاهز للمراجعة." /></p>
+    <span class="m-file">S00031.pdf</span>
+    <Fragment slot="foot"><Btn k="send" step={6} primary /><Btn k="discard" /></Fragment>
+  </Dialog>
+
+  <Dialog r="8" k="create_invoice">
+    <ul class="m-radio">
+      <li class="is-cur"><T k="regular_invoice" /></li><li><T k="down_percentage" /></li><li><T k="down_fixed" /></li>
+    </ul>
+    <Fragment slot="foot"><Btn k="create_draft" step={9} primary /><Btn k="cancel" /></Fragment>
+  </Dialog>
+</Screen>
+
+<Screen r="9-" app="app_sales" menu={menu}>
+  <Bar noNew>
+    <Fragment slot="parent">S00031</Fragment>
+    <On r="9"><T k="draft_invoice" /></On><On r="10-">INV/2026/00001</On>
+    <span slot="smart" class="m-stat"><T k="journal_items" /></span>
+  </Bar>
+  <div class="m-acts">
+    <On r="9" class="m-acts__b"><Btn k="confirm" step={10} primary /><Btn k="cancel" /></On>
+    <On r="10-" class="m-acts__b"><Btn k="send" primary /><Btn k="print" class="nar" /><Btn k="pay" /><Btn k="credit_note" class="nar" /></On>
+    <Status items={['draft', 'posted']} at={['9', '10-']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-over"><T k="customer_invoice" /></p>
+    <p class="m-title"><On r="9"><T k="draft" /></On><On r="10-">INV/2026/00001</On></p>
+    <div class="m-fields">
+      <Field k="customer"><T {...school} /></Field>
+      <Field k="inv_payment_terms"><T en="30 Days" ar="30 يوما" /></Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="invoice_lines" /></span><span><T k="other_info" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="product" /></th><th class="num"><T k="quantity" /></th><th class="num nar"><T k="price" /></th><th class="nar"><T k="taxes" /></th><th class="num"><T k="amount" /></th></tr></thead>
+      <tbody><tr><td><T {...chair} /></td><td class="num">10.00</td><td class="num nar">300.00</td><td class="nar">15%</td><td class="num">3,000.00</td></tr></tbody>
+    </table>
+    <dl class="m-sum">
+      <div><dt><T k="untaxed_amount" /></dt><dd>3,000.00</dd></div>
+      <div><dt><T k="taxes" /> 15%</dt><dd>450.00</dd></div>
+      <div class="m-sum__t"><dt><T k="total" /></dt><dd>3,450.00</dd></div>
+    </dl>
+  </div>
+</Screen>

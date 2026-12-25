@@ -1,0 +1,56 @@
+---
+/** Hub of the Odoo guides: role filter, the guides in story order, then the Markdown body (reference tables). */
+import '../styles/guides.css';
+import { render } from 'astro:content';
+import DocPage from './DocPage.astro';
+import AppIcon from '../components/guides/AppIcon.astro';
+import { publishedGuides } from '../data/guides';
+import type { Role } from '../data/guides/types';
+import { absoluteUrl, fill, localeUrl, td, type Locale } from '../i18n';
+import type { Node } from '../seo/graph';
+import type { PageEntry } from '../seo/pages';
+
+interface Props { locale: Locale; entry: PageEntry }
+const { locale, entry } = Astro.props;
+const { Content } = await render(entry);
+const page = entry.data;
+const g = td(locale).guides;
+const cards = await publishedGuides(locale);
+const roles = (['sales', 'buyer', 'store', 'accounts', 'cashier', 'hr', 'manager', 'employee'] as Role[]).filter((r) => cards.some((c) => c.guide.roles.includes(r)));
+const itemList: Node = {
+  '@type': 'ItemList',
+  '@id': `${absoluteUrl(locale, page.translationKey)}#guides`,
+  itemListElement: cards.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.page.data.h1, url: absoluteUrl(locale, c.page.data.translationKey) })),
+};
+---
+<DocPage
+  locale={locale} key={page.translationKey} kind={page.kind}
+  title={page.title} description={page.description} h1={page.h1} lead={page.lead} ogAlt={page.og_alt}
+  breadcrumb={page.breadcrumb} updated={page.updated} questions={page.questions} related={page.related} cta={page.cta}
+  extraGraph={[itemList]}
+>
+  <section slot="before-body" class="hub" aria-labelledby="hub-list">
+    <h2 id="hub-list" class="doc-h2">{g.hub.list}</h2>
+    <div class="hub__roles" role="group" aria-labelledby="hub-pick" hidden>
+      <span id="hub-pick">{g.hub.pick}</span>
+      <button type="button" class="gbtn" data-role="all" aria-pressed="true">{g.hub.all}</button>
+      {roles.map((r) => <button type="button" class="gbtn" data-role={r} aria-pressed="false">{g.roles[r]}</button>)}
+    </div>
+    <ol class="hub__list">
+      {cards.map(({ guide, page: p }) => (
+        <li data-guide={guide.key} data-roles={guide.roles.join(' ')}>
+          <a href={localeUrl(locale, p.data.translationKey)}>
+            <AppIcon name={guide.key} />
+            <h3>{p.data.h1}</h3>
+            <p>{guide.story[locale]}</p>
+            <span class="hub__meta mono">{fill(g.hub.steps, { n: guide.steps.length })}<b data-done hidden>{g.hub.done}</b></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Content />
+</DocPage>
+<script>
+  import '../scripts/guides';
+</script>

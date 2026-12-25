@@ -14,6 +14,7 @@ related:
   - /services/pos-hardware/
   - /services/pos-retail/
   - /odoo-syria/
+  - /guides/odoo-pos/
 questions:
   - q: "Does Odoo handle table management in a restaurant?"
     a: "Yes. Floors and tables are laid out in the point of sale, the cashier sees each table's status and orders, moves an order between tables, and splits the bill between guests at payment."

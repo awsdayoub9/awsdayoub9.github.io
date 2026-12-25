@@ -1,0 +1,13 @@
+---
+/** A button of the simulated screen. With `step` it is what the learner clicks for that step; without, it is scenery. */
+import { covers } from '../../../data/guides/range';
+import type { TermKey } from '../../../data/guides/types';
+import T from './T.astro';
+interface Props { k?: TermKey; en?: string; ar?: string; step?: number; r?: string; primary?: boolean; class?: string; label?: string }
+const { k, en, ar, step, r, primary, class: cls, label } = Astro.props;
+const classes = ['m-btn', primary && 'm-btn--p', cls];
+const on = r ? { 'data-on': r, hidden: !covers(r, 0) } : {};
+---
+{step
+  ? <button type="button" class:list={classes} data-step={step} aria-label={label} {...on}><slot><T k={k} en={en} ar={ar} /></slot></button>
+  : <span class:list={classes} {...on}><slot><T k={k} en={en} ar={ar} /></slot></span>}

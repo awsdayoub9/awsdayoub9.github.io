@@ -9,6 +9,8 @@
  *     Grand Hotel Tartus. The status-adjective rules cover Aws's own positioning copy (i18n JSON, engagements),
  *     not src/content/pages, whose articles discuss freelancers and partners generically (coordinator note).
  *  3. Length caps: SEO title <= 60, description <= 160, H1 <= 80, schematic_alt <= 60 words.
+ *  4. Odoo guides (kinds guide, guides): the number rules of 1 do not apply, because a worked example needs
+ *     figures; instead every **bold** run must be an official label from src/data/guides/terms.json.
  * Font budget is reported (not enforced) by scripts/report.mjs after the build.
  */
 import fs from 'node:fs';
@@ -60,13 +62,15 @@ const CLIENT_NAME_BLOCKLIST = [];
 
 const stripUrls = (value) => value.replace(/https?:\/\/\S+/g, ' ');
 
-function checkString(file, key, value, { statusRules = true } = {}) {
+function checkString(file, key, value, { statusRules = true, numberRules = true } = {}) {
   const isTechnical = /^technical\./.test(key) || /(^|\.)stack(\[|$)/.test(key) || /idLine$/.test(key) || /^contact_values\./.test(key) || /(^|\.)sources\[/.test(key);
   const text = stripUrls(value);
-  for (const [re, why] of FORBIDDEN_NUMERIC) if (re.test(text)) fail(file, key, `forbidden numeric pattern (${why})`, value);
-  let residual = value;
-  for (const re of ALLOWED) residual = residual.replace(re, ' ');
-  if (/\d/.test(residual)) fail(file, key, 'digit outside the allowlist', residual.match(/.{0,40}\d.{0,40}/)?.[0] ?? value);
+  if (numberRules) {
+    for (const [re, why] of FORBIDDEN_NUMERIC) if (re.test(text)) fail(file, key, `forbidden numeric pattern (${why})`, value);
+    let residual = value;
+    for (const re of ALLOWED) residual = residual.replace(re, ' ');
+    if (/\d/.test(residual)) fail(file, key, 'digit outside the allowlist', residual.match(/.{0,40}\d.{0,40}/)?.[0] ?? value);
+  }
   if (!isTechnical && MODEL_ID.test(text)) fail(file, key, 'Odoo model identifier outside technical.* / stack / idLine', text.match(MODEL_ID)?.[0]);
   if (statusRules && INDEPENDENT_EN.test(text)) fail(file, key, '"Independent" used as a status adjective', value);
   if (statusRules && !SEO_HEAD_KEY.test(key) && FREELANCE_EN.test(text)) fail(file, key, '"Freelance" used as a status adjective outside SEO title/description', value);
@@ -116,13 +120,21 @@ function listFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => d.isDirectory() ? listFiles(path.join(dir, d.name)) : d.name.endsWith('.md') ? [path.join(dir, d.name)] : []);
 }
+/** Official Odoo labels as the guide pages print them: "Confirm" in English, "تأكيد (Confirm)" in Arabic. */
+const terms = Object.values(JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'guides', 'terms.json'), 'utf8')));
+const labels = {
+  en: new Set(terms.map(([en]) => en)),
+  ar: new Set(terms.map(([en, ar]) => (en === ar ? en : `${ar} (${en})`))),
+};
 for (const abs of listFiles(path.join(root, 'src', 'content'))) {
   const file = path.relative(root, abs).replace(/\\/g, '/');
   const text = fs.readFileSync(abs, 'utf8');
   let fm, body;
   try { ({ data: fm, body } = parseFrontmatter(text)); } catch (e) { fail(file, 'frontmatter', e.message); continue; }
   const isPage = file.startsWith('src/content/pages/');
-  walk(fm, '', file, { statusRules: !isPage });
+  const isGuide = isPage && (fm.kind === 'guide' || fm.kind === 'guides');
+  const rules = { statusRules: !isPage, numberRules: !isGuide };
+  walk(fm, '', file, rules);
   if (typeof fm.title === 'string' && fm.title.length > 60) fail(file, 'title', `title is ${fm.title.length} chars (max 60)`);
   if (typeof fm.description === 'string' && fm.description.length > 160) fail(file, 'description', `description is ${fm.description.length} chars (max 160)`);
   if (typeof fm.h1 === 'string' && fm.h1.length > 80) fail(file, 'h1', `h1 is ${fm.h1.length} chars (max 80)`);
@@ -130,7 +142,8 @@ for (const abs of listFiles(path.join(root, 'src', 'content'))) {
     const words = fm.schematic_alt.trim().split(/\s+/).length;
     if (words > 60) fail(file, 'schematic_alt', `${words} words (max 60)`);
   }
-  if (body.trim()) checkString(file, 'body', body.trim(), { statusRules: !isPage });
+  if (body.trim()) checkString(file, 'body', body.trim(), rules);
+  if (isGuide) for (const [, bold] of body.matchAll(/\*\*([^*]+)\*\*/g)) if (!labels[fm.locale]?.has(bold)) fail(file, 'body', 'bold text that is not an official Odoo label', bold);
 }
 
 if (errors.length) {

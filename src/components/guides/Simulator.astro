@@ -1,0 +1,50 @@
+---
+/**
+ * The practice screen: a coach (instruction, reason, progress) above a stage that holds the scene of the guide.
+ * State n = "n steps done". Server HTML shows state 0; src/scripts/guides.ts moves it. The coach takes its texts
+ * from the written steps further down the page, so no copy exists twice.
+ */
+import { rich } from '../../data/guides/rich';
+import type { Guide } from '../../data/guides/types';
+import { dirOf, fill, td, type Locale } from '../../i18n';
+interface Props { guide: Guide; locale: Locale; next?: { href: string; title: string } }
+const { guide, locale, next } = Astro.props;
+const g = td(locale).guides;
+const first = guide.steps[0];
+const msg = { step_of: g.step_of, miss: g.miss, miss_practice: g.miss_practice, goal: g.goal, finished: g.finished, finished_practice: g.finished_practice };
+---
+<section class="sim" data-sim={guide.key} data-n={guide.steps.length} data-msg={JSON.stringify(msg)} aria-labelledby="try">
+  <h2 id="try" class="doc-h2">{guide.heads.try[locale]}</h2>
+  <p class="sim__lead">{g.try_lead}</p>
+  <noscript><p class="sim__lead"><strong>{g.noscript}</strong></p></noscript>
+  <div class="sim__frame">
+    <div class="coach">
+      <div class="coach__top">
+        <span class="mono" data-count>{fill(g.step_of, { n: 1, total: guide.steps.length })}</span>
+        <span class="coach__who" data-who>{g.roles[first.who]}</span>
+        <span class="coach__track" aria-hidden="true"><i data-track></i></span>
+      </div>
+      <div aria-live="polite">
+        <p class="coach__do" data-do set:html={rich(first.do[locale], locale)} />
+        <p class="coach__miss" data-miss hidden></p>
+      </div>
+      <div class="coach__nav">
+        <button type="button" class="gbtn" data-act="back" disabled>{g.back}</button>
+        <button type="button" class="gbtn" data-act="next">{g.next}</button>
+        <button type="button" class="gbtn" data-act="hint" hidden>{g.hint}</button>
+        <button type="button" class="gbtn gbtn--p" data-act="practice" hidden>{g.practice}</button>
+        <button type="button" class="gbtn" data-act="restart" hidden>{g.restart}</button>
+        <span class="coach__lang" role="group" aria-label={g.screen_lang}>
+          <button type="button" lang="en" data-lang="en" aria-pressed={locale === 'en' ? 'true' : 'false'}>English</button><button type="button" lang="ar" data-lang="ar" aria-pressed={locale === 'ar' ? 'true' : 'false'}>العربية</button>
+        </span>
+      </div>
+    </div>
+    <div class="notes" aria-live="polite">
+      <p class="notes__did" data-did hidden></p>
+      <p class="notes__why" data-why set:html={rich(first.why[locale], locale)} />
+      {next && <p data-act="onward" hidden><a class="gbtn gbtn--p" href={next.href}>{g.next_guide}: {next.title}</a></p>}
+    </div>
+    <div class="stage" role="group" aria-label={g.screen} lang={locale} dir={dirOf(locale)}><slot /></div>
+  </div>
+  <p class="sim__note">{g.note}</p>
+</section>

@@ -68,12 +68,12 @@ const testimonials = defineCollection({
   }),
 });
 
-export const pageKinds = ['hub', 'service', 'index', 'method', 'about', 'faq', 'privacy', 'article'] as const;
+export const pageKinds = ['hub', 'service', 'index', 'method', 'about', 'faq', 'privacy', 'article', 'guides', 'guide'] as const;
 
 /**
  * Pages: every document-style page (services hub and pages, work index, method, FAQ, privacy,
- * insights articles). File name: `<translationKey with "/" replaced by "__">.<locale>.md`, body = Markdown.
- * One shared layout (DocPage) renders every kind. `draft: true` removes the page from routes,
+ * insights articles, the Odoo guides). File name: `<translationKey with "/" replaced by "__">.<locale>.md`, body = Markdown.
+ * One shared layout (DocPage) renders every kind; `guide` entries also need data in src/data/guides. `draft: true` removes the page from routes,
  * sitemap and RSS. The About page renders from the `about` object in src/i18n/*.json instead.
  */
 const pages = defineCollection({

@@ -1,0 +1,11 @@
+---
+/** One label or value on a simulated screen. `data-t` carries the other language for the screen-language switch. */
+import { term } from '../../../data/guides/rich';
+import type { TermKey } from '../../../data/guides/types';
+interface Props { k?: TermKey; en?: string; ar?: string }
+const { k, en, ar } = Astro.props;
+const pair = k ? [term(k, 'en'), term(k, 'ar')] : [en ?? '', ar ?? en ?? ''];
+const isAr = Astro.currentLocale === 'ar';
+const [self, alt] = isAr ? [pair[1], pair[0]] : pair;
+---
+{self === alt ? <span dir="auto">{self}</span> : <span data-t={alt}>{self}</span>}

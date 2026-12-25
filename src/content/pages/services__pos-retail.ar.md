@@ -14,6 +14,7 @@ related:
   - /services/pos-hardware/
   - /services/pos-restaurants/
   - /odoo-syria/
+  - /guides/odoo-pos/
 questions:
   - q: "هل يمكن البيع بالباركود في أودو؟"
     a: "نعم، بأي قارئ باركود عادي يعمل مع الكاشير مباشرة. وللأصناف التي تصلكم دون باركود، تُطبع ملصقات الباركود من أودو على طابعة ملصقات."

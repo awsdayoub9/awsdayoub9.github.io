@@ -56,7 +56,7 @@ Custom code is quoted once and paid for at every upgrade: the standard apps are 
 
 ### The standard app, as shipped
 
-The first test is whether the standard app already does it, perhaps under a different name or in a different place. Many customisation requests raised in workshops are for a feature that exists and has not been switched on. Demonstrating the standard flow on a test database, with the client's own data, settles most of them.
+The first test is whether the standard app already does it, perhaps under a different name or in a different place. Many customisation requests raised in workshops are for a feature that exists and has not been switched on. Demonstrating the standard flow on a test database, with the client's own data, settles most of them. For a first look without a database, the [interactive Odoo guides](/guides/) walk through the standard screens.
 
 ### Configuration
 

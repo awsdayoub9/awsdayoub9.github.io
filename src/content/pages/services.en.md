@@ -7,7 +7,7 @@ og_alt: "Odoo services by Aws Dayoub: implementation, customisation, migration a
 locale: en
 translationKey: services
 kind: hub
-updated: 2026-12-17
+updated: 2026-12-25
 breadcrumb: Services
 related:
   - /services/odoo-pos/
@@ -62,4 +62,4 @@ Every engagement begins with discovery and a written scope, is built and demonst
 
 ## If you are not sure which engagement fits
 
-A short description of your company and the processes involved is enough for me to say which engagement applies, or whether Odoo is the wrong tool, before any scope is written. Editions, versions and pricing are covered on the [FAQ](/faq/); who owns the code and the data is answered on the [home page](/).
+A short description of your company and the processes involved is enough for me to say which engagement applies, or whether Odoo is the wrong tool, before any scope is written. If you would rather see Odoo first, the [interactive guides](/guides/) let you click through its main modules. Editions, versions and pricing are covered on the [FAQ](/faq/); who owns the code and the data is answered on the [home page](/).

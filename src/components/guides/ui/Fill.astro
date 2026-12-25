@@ -1,0 +1,9 @@
+---
+/** An input the learner clicks to fill: placeholder before step n is done, value after. */
+import type { TermKey } from '../../../data/guides/types';
+import On from './On.astro';
+import T from './T.astro';
+interface Props { step: number; ph?: { en: string; ar: string }; phk?: TermKey; class?: string }
+const { step, ph, phk, class: cls } = Astro.props;
+---
+<button type="button" class:list={['m-in', cls]} data-step={step}><On r={`0-${step - 1}`} class="m-ph">{phk ? <T k={phk} /> : <T en={ph?.en ?? '…'} ar={ph?.ar ?? '…'} />}</On><On r={`${step}-`} class="m-fill"><slot /></On></button>

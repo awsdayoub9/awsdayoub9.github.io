@@ -14,6 +14,7 @@ related:
   - /services/pos-hardware/
   - /services/pos-restaurants/
   - /odoo-syria/
+  - /guides/odoo-pos/
 questions:
   - q: "Can I sell by barcode in Odoo?"
     a: "Yes, with any standard barcode scanner, which works with the till directly. For products that arrive without a barcode, barcode labels are printed from Odoo on a label printer."

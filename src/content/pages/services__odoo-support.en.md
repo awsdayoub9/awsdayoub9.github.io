@@ -7,7 +7,7 @@ og_alt: "Odoo support after go-live by Aws Dayoub: hypercare, UAT cycles, traini
 locale: en
 translationKey: services/odoo-support
 kind: service
-updated: 2026-09-06
+updated: 2026-12-25
 breadcrumb: Support
 related:
   - /insights/odoo-freelancer-or-partner/
@@ -15,6 +15,7 @@ related:
   - /faq/
   - /services/odoo-implementation/
   - /services/odoo-migration/
+  - /guides/
 questions:
   - q: "What does hypercare include?"
     a: "Issue logging and resolution for the users who work in the system daily, fixes released in approved batches, a watch on the first payroll run, invoicing cycle and stock count, and a clear line between fixes and new scope. New features are not included; they are written up as change requests."
@@ -37,7 +38,7 @@ Every company weighs this before hiring one person instead of a firm, and it des
 
 - **A named person.** You have my number, and I reply in Arabic or English during UTC+3 working hours. I work remotely for iLines Solutions in Riyadh and take freelance projects alongside that work; both facts are stated so you can judge my availability.
 - **A handover pack.** Every engagement ends with documentation, admin access and the repository in your name; the contents are listed below.
-- **Training.** Your key users and your administrator are trained on the delivered system, in Arabic or English, before handover.
+- **Training.** Your key users and your administrator are trained on the delivered system, in Arabic or English, before handover. Colleagues who join later can start with the free [interactive Odoo guides](/guides/).
 - **A retainer, if you want one.** A support retainer can be agreed after go-live. The engagement models are described on [how I work](/how-i-work/).
 - **Availability.** Available for new projects and for support of systems already live.
 

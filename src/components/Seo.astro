@@ -5,7 +5,8 @@
  *  - hreflang en/ar/x-default only for true twins; a page without a twin lists itself + x-default.
  *  - noindex pages (thanks) emit no alternates; the 404 page emits neither canonical nor alternates.
  */
-import { site, ogImage } from '../config/site';
+import { site } from '../config/site';
+import { shareImage } from '../seo/og';
 import { t, td, absoluteUrl, localeUrl, otherLocale, type Locale } from '../i18n';
 
 interface Props {
@@ -37,7 +38,7 @@ const {
 const c = t(locale);
 const other = otherLocale(locale);
 const self = absoluteUrl(locale, path);
-const image = ogImage(locale);
+const image = shareImage(locale, path);
 const showAlternates = alternates && !noindex;
 const alts = showAlternates
   ? [

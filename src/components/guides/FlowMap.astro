@@ -1,0 +1,12 @@
+---
+/** The chain of documents this guide belongs to; documents covered elsewhere link to their guide. */
+import { guideHref } from '../../data/guides';
+import type { Guide } from '../../data/guides/types';
+import { td, type Locale } from '../../i18n';
+interface Props { guide: Guide; locale: Locale }
+const { guide, locale } = Astro.props;
+const nodes = await Promise.all(guide.flow.map(async (n) => ({ ...n, href: n.guide ? await guideHref(locale, n.guide) : '' })));
+---
+<ol class="flow" aria-label={td(locale).guides.flow}>
+  {nodes.map((n) => <li class:list={[!n.guide && 'is-here']}>{n.href ? <a href={n.href}>{n.label[locale]}</a> : <span>{n.label[locale]}</span>}</li>)}
+</ol>

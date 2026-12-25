@@ -1,0 +1,9 @@
+---
+/** Status arrows. `at` holds, per status, the step range in which it is the current one. */
+import { covers } from '../../../data/guides/range';
+import type { TermKey } from '../../../data/guides/types';
+import T from './T.astro';
+interface Props { items: TermKey[]; at: string[] }
+const { items, at } = Astro.props;
+---
+<span class="m-status">{items.map((k, i) => <span class:list={['m-status__i', at[i] && covers(at[i], 0) && 'is-cur']} data-cur={at[i] || undefined}><T k={k} /></span>)}</span>

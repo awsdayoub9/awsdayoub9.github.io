@@ -1,0 +1,15 @@
+---
+/** A pop-up window over the current screen. Buttons go in the "foot" slot. */
+import { covers } from '../../../data/guides/range';
+import type { TermKey } from '../../../data/guides/types';
+import T from './T.astro';
+interface Props { r: string; k?: TermKey; en?: string; ar?: string }
+const { r, k, en, ar } = Astro.props;
+---
+<div class="m-dlg" data-on={r} hidden={!covers(r, 0)}>
+  <div class="m-dlg__card">
+    <div class="m-dlg__head"><b><T k={k} en={en} ar={ar} /></b><span aria-hidden="true">×</span></div>
+    <div class="m-dlg__body"><slot /></div>
+    <div class="m-dlg__foot"><slot name="foot" /></div>
+  </div>
+</div>

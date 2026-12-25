@@ -1,0 +1,87 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Field from '../ui/Field.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import Status from '../ui/Status.astro';
+import T from '../ui/T.astro';
+import type { TermKey } from '../../../data/guides/types';
+
+const menu: TermKey[] = ['app_sales', 'reporting', 'configuration'];
+const school = { en: 'Al Amal School', ar: 'مدرسة الأمل' };
+const deal = { en: 'Al Amal School\'s opportunity', ar: 'فرصة مدرسة الأمل' };
+---
+<Screen r="0-5" app="app_crm" menu={menu}>
+  <Bar title="pipeline" newStep={1} />
+  <div class="m-kan">
+    <section>
+      <p class="m-kan__h"><b><T k="crm_new" /></b><span><On r="0-3,5">12,000</On><On r="4">15,000</On></span></p>
+      <On r="1-4" as="div" class="m-quick">
+        <button type="button" class="m-in" data-step="2"><On r="0-1,4" class="m-ph"><T k="crm_company" /></On><On r="2-3"><T {...school} /></On></button>
+        <span class="m-in"><On r="1,4" class="m-ph"><T k="crm_opp_name" /></On><On r="2-3"><T {...deal} /></On></span>
+        <button type="button" class="m-in" data-step="3"><On r="0-2,4" class="m-ph">0.00</On><On r="3">3,000.00</On></button>
+        <span class="m-acts__b"><Btn k="add" step={4} primary /><Btn k="edit" /></span>
+      </On>
+      <On r="4" as="div" class="m-kcard m-kcard--drag" data-drag="5"><b><T {...deal} /></b><span>3,000.00</span><small><T {...school} /></small></On>
+      <div class="m-kcard"><b><T en="Waiting room" ar="أثاث غرفة الانتظار" /></b><span>12,000.00</span><small><T en="Nada Clinic" ar="عيادة ندى" /></small></div>
+    </section>
+    <section>
+      <p class="m-kan__h"><b><T k="crm_qualified" /></b><span><On r="0-4">8,500</On><On r="5">11,500</On></span></p>
+      <On r="4" as="div"><button type="button" class="m-zone" data-step="5"><T en="Drop the card here" ar="أفلتوا البطاقة هنا" /></button></On>
+      <On r="5" as="div"><button type="button" class="m-kcard" data-step="6"><b><T {...deal} /></b><span>3,000.00</span><small><T {...school} /></small></button></On>
+      <div class="m-kcard"><b><T en="Terrace tables" ar="طاولات الشرفة" /></b><span>8,500.00</span><small><T en="Rimal Café" ar="مقهى رمال" /></small></div>
+    </section>
+    <section class="nar">
+      <p class="m-kan__h"><b><T k="crm_proposition" /></b><span>22,000</span></p>
+      <div class="m-kcard"><b><T en="Meeting rooms" ar="قاعات الاجتماعات" /></b><span>22,000.00</span><small><T en="Saad Trading" ar="مؤسسة سعد التجارية" /></small></div>
+    </section>
+    <section class="nar">
+      <p class="m-kan__h"><b><T k="crm_won" /></b><span>5,175</span></p>
+      <div class="m-kcard"><b><T en="Reception desk" ar="مكتب الاستقبال" /></b><span>5,175.00</span><small><T en="Saad Trading" ar="مؤسسة سعد التجارية" /></small></div>
+    </section>
+  </div>
+</Screen>
+
+<Screen r="6,8-" app="app_crm" menu={menu}>
+  <Bar parent="pipeline"><T {...deal} /><span slot="smart" class="m-stat"><b><On r="6">0</On><On r="8-">1</On></b><T k="quotations" /></span></Bar>
+  <div class="m-acts">
+    <On r="6,8" class="m-acts__b"><Btn k="new_quotation" step={7} primary /><Btn k="crm_won" step={9} /><Btn k="crm_lost" /></On>
+    <On r="9-" class="m-acts__b"><Btn k="new_quotation" primary /></On>
+    <Status items={['crm_new', 'crm_qualified', 'crm_proposition', 'crm_won']} at={['', '6,8', '', '9-']} />
+  </div>
+  <div class="m-sheet">
+    <On r="9-" class="m-ribbon"><T en="Won" ar="رابحة" /></On>
+    <p class="m-title"><T {...deal} /></p>
+    <div class="m-fields">
+      <Field k="crm_expected_revenue">3,000.00</Field>
+      <Field k="crm_probability"><On r="6,8">40%</On><On r="9-">100%</On></Field>
+      <Field k="customer"><T {...school} /></Field>
+      <Field k="salesperson"><T en="Rami" ar="رامي" /></Field>
+      <Field k="phone"><bdi dir="ltr">555 0178</bdi></Field>
+      <Field k="crm_expected_closing"><T en="15 January 2027" ar="15 يناير 2027" /></Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="crm_notes" /></span></p>
+    <p class="m-note"><T en="Ten office chairs, needed before the new term starts." ar="عشرة كراسي مكتب قبل بداية الفصل الدراسي." /></p>
+  </div>
+</Screen>
+
+<Screen r="7" app="app_crm" menu={menu}>
+  <Bar noNew><button slot="parent" type="button" class="m-link" data-step="8"><T {...deal} /></button><T k="new" /></Bar>
+  <div class="m-acts">
+    <span class="m-acts__b"><Btn k="send" primary /><Btn k="confirm" /><Btn k="preview" class="nar" /></span>
+    <Status items={['quotation', 'quotation_sent', 'sales_order']} at={['7', '', '']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-title"><T k="new" /></p>
+    <div class="m-fields">
+      <Field k="customer"><T {...school} /><small><T en="Riyadh" ar="الرياض" /></small></Field>
+      <Field k="payment_terms"><T en="30 Days" ar="30 يوما" /></Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="order_lines" /></span><span><T k="other_info" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="product" /></th><th class="num"><T k="quantity" /></th><th class="num nar"><T k="unit_price" /></th><th class="num"><T k="amount" /></th></tr></thead>
+      <tbody><tr><td colspan="4"><span class="m-link"><T k="add_product" /></span></td></tr></tbody>
+    </table>
+  </div>
+</Screen>

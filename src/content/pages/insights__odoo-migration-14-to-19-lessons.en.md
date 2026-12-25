@@ -127,4 +127,4 @@ The howto's last piece of advice is the one most often skipped: a full rehearsal
 
 ## After: cut-over and the first weeks
 
-Cut-over is the rehearsal repeated on production, with developments frozen. Then the neutralisation is undone deliberately: outgoing mail, planned actions, payment providers and integrations come back one at a time, each watched. Users find what the tests did not, mostly in reports; what the first weeks cover is on the [support page](/services/odoo-support/).
+Cut-over is the rehearsal repeated on production, with developments frozen. Then the neutralisation is undone deliberately: outgoing mail, planned actions, payment providers and integrations come back one at a time, each watched. Users find what the tests did not, mostly in reports; what the first weeks cover is on the [support page](/services/odoo-support/). They also look for buttons under their old names, so the Odoo guide has a [table of the renamed ones](/guides/#buttons-that-changed-their-names).

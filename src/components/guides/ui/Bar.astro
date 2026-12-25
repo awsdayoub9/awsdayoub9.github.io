@@ -1,0 +1,17 @@
+---
+/** Control panel: New button, breadcrumb, smart buttons (slot "smart"), search or pager (slot "end"). */
+import type { TermKey } from '../../../data/guides/types';
+import Btn from './Btn.astro';
+import T from './T.astro';
+interface Props { title?: TermKey; parent?: TermKey; newStep?: number; noNew?: boolean }
+const { title, parent, newStep, noNew } = Astro.props;
+---
+<div class="m-bar">
+  {!noNew && <Btn k="new" step={newStep} class="m-btn--new" primary={!!newStep} />}
+  <span class="m-crumb">
+    {(parent || Astro.slots.has('parent')) && <small><slot name="parent"><T k={parent} /></slot></small>}
+    <b><slot>{title && <T k={title} />}</slot></b>
+  </span>
+  <span class="m-smart"><slot name="smart" /></span>
+  <span class="m-bar__end"><slot name="end" /></span>
+</div>

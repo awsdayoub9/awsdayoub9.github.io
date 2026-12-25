@@ -7,7 +7,7 @@ og_alt: "Odoo point of sale system with hardware, installation and training, by 
 locale: en
 translationKey: services/odoo-pos
 kind: service
-updated: 2026-12-04
+updated: 2026-12-25
 breadcrumb: "POS systems"
 related:
   - /services/pos-hardware/
@@ -15,6 +15,7 @@ related:
   - /services/pos-retail/
   - /odoo-syria/
   - /services/odoo-implementation/
+  - /guides/odoo-pos/
 questions:
   - q: "How much does a POS system with hardware cost?"
     a: "It depends on how many tills and which devices your business needs, so you receive a written quote that separates the hardware from the setup and training. The point of sale software itself carries no licence fee on Odoo's open-source edition."
@@ -53,7 +54,7 @@ The Odoo point of sale with an Arabic interface and Arabic receipts: touch or ba
 
 ### Setup and training
 
-Your menu or products and prices loaded, the printers and drawer configured, cashiers and supervisors trained, then follow-up in the first days after go-live.
+Your menu or products and prices loaded, the printers and drawer configured, cashiers and supervisors trained, then follow-up in the first days after go-live. Cashiers can practise beforehand on a simulated till in the [Odoo POS tutorial](/guides/odoo-pos/).
 
 ## Why a POS system on Odoo
 

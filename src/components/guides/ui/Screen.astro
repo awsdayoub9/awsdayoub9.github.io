@@ -1,0 +1,34 @@
+---
+/** One full simulated screen: the purple Odoo bar, then whatever the scene puts under it. */
+import { covers } from '../../../data/guides/range';
+import type { TermKey } from '../../../data/guides/types';
+import T from './T.astro';
+interface Props {
+  r: string;
+  app: TermKey;
+  menu?: TermKey[];
+  /** Menu entry that is a step target: { operations: 6 }. */
+  menuStep?: Partial<Record<TermKey, number>>;
+  /** Step reached by clicking the apps grid. */
+  gridStep?: number;
+  gridLabel?: string;
+  /** Initial shown in the avatar, when several people take part. */
+  user?: { en: string; ar: string };
+}
+const { r, app, menu = [], menuStep = {}, gridStep, gridLabel, user } = Astro.props;
+---
+<div class="scr" data-on={r} hidden={!covers(r, 0)}>
+  <div class="m-nav">
+    {gridStep
+      ? <button type="button" class="m-grid" data-step={gridStep} aria-label={gridLabel}><i></i></button>
+      : <span class="m-grid"><i></i></span>}
+    <b class="m-nav__app"><T k={app} /></b>
+    <span class="m-nav__menu">
+      {menu.map((k) => menuStep[k]
+        ? <button type="button" class="m-nav__i" data-step={menuStep[k]}><T k={k} /></button>
+        : <span class="m-nav__i"><T k={k} /></span>)}
+    </span>
+    {user && <span class="m-user"><T en={user.en} ar={user.ar} /></span>}
+  </div>
+  <slot />
+</div>

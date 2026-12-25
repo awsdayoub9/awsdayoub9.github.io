@@ -7,7 +7,7 @@ og_alt: "Privacy notice for awsdayoub9.github.io: no cookies, no analytics, cont
 locale: en
 translationKey: privacy
 kind: privacy
-updated: 2026-09-06
+updated: 2026-12-25
 breadcrumb: "Privacy"
 related:
   - /
@@ -32,7 +32,7 @@ The pages are static files served by GitHub Pages. GitHub may keep standard serv
 
 ## What stays in your browser
 
-Two preferences are saved in your browser's local storage: the theme you choose, light or dark, and the language you last read the site in. They never leave your device, they are not sent to me or to anyone else, and clearing your browser's site data removes them.
+Two preferences are saved in your browser's local storage: the theme you choose, light or dark, and the language you last read the site in. The [Odoo guides](/guides/) save two more things in the same place: which guides you have finished, and the language of the practice screen. None of this leaves your device. It is not sent to me or to anyone else, and clearing your browser's site data removes it.
 
 ## The contact form
 
@@ -52,4 +52,4 @@ This notice is written with the Saudi Personal Data Protection Law and the EU Ge
 
 ## Changes to this notice
 
-This notice was last updated on 6 September 2026. If what the site does changes, this page and its date change with it.
+This notice was last updated on 25 December 2026. If what the site does changes, this page and its date change with it.

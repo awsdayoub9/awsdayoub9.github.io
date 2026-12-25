@@ -24,5 +24,51 @@
     "title": "Aws Dayoub — Odoo insights",
     "description": "Working notes from Odoo projects: migration, customisation and engagement decisions.",
     "label": "RSS feed"
+  },
+  "guides": {
+    "breadcrumb": "Odoo guide",
+    "toc": "On this page",
+    "try_lead": "Click the outlined button. The screen answers the way Odoo 19 does, and you cannot break anything here.",
+    "noscript": "The practice screen needs JavaScript. The same steps are written out below.",
+    "step_of": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Do it for me",
+    "hint": "Hint",
+    "restart": "Start again",
+    "practice": "Repeat without hints",
+    "screen": "Practice screen",
+    "screen_lang": "Screen language",
+    "miss": "Not that one. Look for the outlined button.",
+    "miss_practice": "Not that one. Try again, or ask for a hint.",
+    "goal": "Which click makes this happen?",
+    "finished": "You have finished this guide.",
+    "finished_practice": "Finished from memory. Wrong clicks: {misses}. Hints: {hints}.",
+    "next_guide": "Next guide",
+    "prev_guide": "Previous guide",
+    "note": "A training simulation, not a live Odoo. The companies, people and figures are invented. Odoo is a trademark of Odoo S.A.",
+    "then": "What you will see",
+    "show": "Show on the screen",
+    "flow": "Where this guide sits in the work of a company",
+    "quiz": "Check yourself",
+    "quiz_right": "Right.",
+    "quiz_wrong": "Not quite. Try another answer.",
+    "roles": {
+      "everyone": "Everyone",
+      "sales": "Sales",
+      "buyer": "Purchasing",
+      "store": "Warehouse",
+      "accounts": "Accounting",
+      "cashier": "Cashier",
+      "employee": "Employee",
+      "manager": "Manager",
+      "hr": "HR"
+    },
+    "hub": {
+      "pick": "What is your job?",
+      "all": "Show all",
+      "steps": "{n} steps",
+      "done": "Finished",
+      "list": "The guides"
+    }
   }
 }

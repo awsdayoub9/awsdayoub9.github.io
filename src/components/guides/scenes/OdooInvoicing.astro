@@ -1,0 +1,103 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import Status from '../ui/Status.astro';
+import T from '../ui/T.astro';
+import type { TermKey } from '../../../data/guides/types';
+
+const menu: TermKey[] = ['customers', 'vendors', 'reporting', 'configuration'];
+const school = { en: 'Al Amal School', ar: 'مدرسة الأمل' };
+const work = { en: 'Chair assembly', ar: 'تركيب الكراسي' };
+const no = 'INV/2026/00032';
+const rows = [
+  ['INV/2026/00031', 'Al Amal School', 'مدرسة الأمل', '3,450.00', 'posted'],
+  ['INV/2026/00030', 'Nada Clinic', 'عيادة ندى', '1,840.00', 'paid'],
+  ['INV/2026/00029', 'Saad Trading', 'مؤسسة سعد التجارية', '5,175.00', 'paid'],
+] as const;
+const entry = [
+  ['Customer: Al Amal School', 'العميل: مدرسة الأمل', '1,150.00', '0.00'],
+  ['Revenue from services', 'إيرادات الخدمات', '0.00', '1,000.00'],
+  ['Tax to pay, 15%', 'ضريبة مستحقة 15%', '0.00', '150.00'],
+] as const;
+---
+<Screen r="0" app="app_invoicing" menu={menu}>
+  <Bar title="invoices" newStep={1} />
+  <table class="m-list">
+    <thead><tr><th><T en="Number" ar="الرقم" /></th><th><T k="customer" /></th><th class="num"><T k="total" /></th><th class="nar"><T en="Status" ar="الحالة" /></th></tr></thead>
+    <tbody>
+      {rows.map(([n, en, ar, total, st]) => <tr><td><b>{n}</b></td><td><T en={en} ar={ar} /></td><td class="num">{total}</td><td class="nar"><span class:list={['m-tag', st === 'paid' && 'm-tag--ok']}><T k={st} /></span></td></tr>)}
+    </tbody>
+  </table>
+</Screen>
+
+<Screen r="1-8" app="app_invoicing" menu={menu}>
+  <Bar parent="invoices">
+    <On r="1-3"><T k="draft_invoice" /></On><On r="4-8">{no}</On>
+    <On r="4-8" slot="smart"><button type="button" class="m-stat" data-step="9"><T k="journal_items" /></button></On>
+  </Bar>
+  <div class="m-acts">
+    <On r="1-3" class="m-acts__b"><Btn k="confirm" step={4} primary /><Btn k="cancel" /></On>
+    <On r="4-7" class="m-acts__b"><Btn k="send" step={5} primary /><Btn k="print" class="nar" /><Btn k="pay" step={7} /><Btn k="credit_note" class="nar" /><Btn k="reset_to_draft" class="nar" /></On>
+    <On r="8" class="m-acts__b"><Btn k="send" primary /><Btn k="credit_note" /><Btn k="reset_to_draft" class="nar" /></On>
+    <Status items={['draft', 'posted']} at={['1-3', '4-']} />
+  </div>
+  <div class="m-sheet">
+    <On r="8" class="m-ribbon"><T k="paid" /></On>
+    <p class="m-over"><T k="customer_invoice" /></p>
+    <p class="m-title"><On r="1-3"><T k="draft" /></On><On r="4-8">{no}</On></p>
+    <div class="m-fields">
+      <Field k="customer" step={2} ph={{ en: 'Type to find a customer…', ar: 'اكتبوا للبحث عن عميل…' }}><T {...school} /></Field>
+      <Field k="invoice_date"><On r="1-3" class="m-ph"><T en="Today" ar="اليوم" /></On><On r="4-8"><T en="22 December 2026" ar="22 ديسمبر 2026" /></On></Field>
+      <Field k="inv_payment_terms"><On r="2-8"><T en="30 Days" ar="30 يوما" /></On></Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="invoice_lines" /></span><span><T k="other_info" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="product" /></th><th class="num"><T k="quantity" /></th><th class="num nar"><T k="price" /></th><th class="nar"><T k="taxes" /></th><th class="num"><T k="amount" /></th></tr></thead>
+      <tbody>
+        <On r="3-8" as="tr"><td><T {...work} /></td><td class="num">1.00</td><td class="num nar">1,000.00</td><td class="nar">15%</td><td class="num">1,000.00</td></On>
+        <On r="1-3" as="tr" class="m-add"><td colspan="5"><button type="button" class="m-link" data-step="3"><T k="add_line" /></button></td></On>
+      </tbody>
+    </table>
+    <dl class="m-sum">
+      <div><dt><T k="untaxed_amount" /></dt><dd><On r="1-2">0.00</On><On r="3-8">1,000.00</On></dd></div>
+      <div><dt><T k="taxes" /> 15%</dt><dd><On r="1-2">0.00</On><On r="3-8">150.00</On></dd></div>
+      <div class="m-sum__t"><dt><T k="total" /></dt><dd><On r="1-2">0.00</On><On r="3-8">1,150.00</On></dd></div>
+      <On r="4-8" as="div"><dt><T k="amount_due" /></dt><dd><On r="4-7">1,150.00</On><On r="8"><b>0.00</b></On></dd></On>
+    </dl>
+  </div>
+
+  <Dialog r="5" k="send">
+    <div class="m-fields m-fields--1">
+      <Field k="mail_to"><span class="m-chip"><T {...school} /></span></Field>
+      <Field k="mail_subject"><T en={`Invoice ${no}`} ar={`الفاتورة ${no}`} /></Field>
+    </div>
+    <p class="m-mail"><T en="Hello, here is your invoice for 1,150.00. It is due on 21 January." ar="مرحبا، نرفق لكم الفاتورة بقيمة 1,150.00 وتستحق في 21 يناير." /></p>
+    <span class="m-file">INV_2026_00032.pdf</span>
+    <Fragment slot="foot"><Btn k="send" step={6} primary /><Btn k="discard" /></Fragment>
+  </Dialog>
+  <Dialog r="7" k="pay">
+    <div class="m-fields">
+      <Field k="pay_journal"><T k="bank" /></Field>
+      <Field k="amount">1,150.00</Field>
+      <Field k="pay_method"><T en="Manual Payment" ar="دفع يدوي" /></Field>
+      <Field k="pay_date"><T en="22 December 2026" ar="22 ديسمبر 2026" /></Field>
+      <Field k="memo">{no}</Field>
+    </div>
+    <Fragment slot="foot"><Btn k="create_payment" step={8} primary /><Btn k="discard" /></Fragment>
+  </Dialog>
+</Screen>
+
+<Screen r="9-" app="app_invoicing" menu={menu}>
+  <Bar noNew><Fragment slot="parent">{no}</Fragment><T k="journal_items" /></Bar>
+  <table class="m-list">
+    <thead><tr><th><T k="account_col" /></th><th class="num"><T k="debit" /></th><th class="num"><T k="credit" /></th></tr></thead>
+    <tbody>
+      {entry.map(([en, ar, d, c]) => <tr><td><T en={en} ar={ar} /></td><td class:list={['num', d === '0.00' && 'm-ph']}>{d}</td><td class:list={['num', c === '0.00' && 'm-ph']}>{c}</td></tr>)}
+      <tr class="m-totals"><td><T k="total" /></td><td class="num">1,150.00</td><td class="num">1,150.00</td></tr>
+    </tbody>
+  </table>
+</Screen>

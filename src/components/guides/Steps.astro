@@ -1,0 +1,23 @@
+---
+/** The same steps as text: what search engines read, what prints, and what the coach quotes. */
+import { rich } from '../../data/guides/rich';
+import type { Guide } from '../../data/guides/types';
+import { td, type Locale } from '../../i18n';
+interface Props { guide: Guide; locale: Locale }
+const { guide, locale } = Astro.props;
+const g = td(locale).guides;
+---
+<section class="gsteps-wrap" aria-labelledby="steps">
+  <h2 id="steps" class="doc-h2">{guide.heads.steps[locale]}</h2>
+  <ol class="gsteps">
+    {guide.steps.map((s, i) => (
+      <li id={`step-${i + 1}`}>
+        <span class="gsteps__who mono">{g.roles[s.who]}</span>
+        <h3 set:html={rich(s.do[locale], locale)} />
+        <p class="gsteps__why" set:html={rich(s.why[locale], locale)} />
+        <p class="gsteps__then"><span class="sr-only">{g.then}: </span><span set:html={rich(s.then[locale], locale)} /></p>
+        <button type="button" class="gsteps__show" data-goto={i} hidden>{g.show}</button>
+      </li>
+    ))}
+  </ol>
+</section>

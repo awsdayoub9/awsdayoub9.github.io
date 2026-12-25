@@ -7,7 +7,8 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '../config/site';
 import { t, td, absoluteUrl, type Locale } from '../i18n';
-import { articles, pagesFor } from '../seo/pages';
+import { publishedGuides } from '../data/guides';
+import { articles, getPage, pagesFor, type PageEntry } from '../seo/pages';
 
 const strip = (title: string) => title.replace(/\s*\|\s*[^|]+$/, '');
 
@@ -20,7 +21,7 @@ export async function GET(_ctx: APIContext) {
   const ar = t('ar');
   const pages = await pagesFor('en');
   const byKey = (k: string) => pages.find((p) => p.data.translationKey === k);
-  const line = (key: string, title: string, description: string) => `- [${strip(title)}](${absoluteUrl('en', key)}): ${description}`;
+  const line = (key: string, title: string, description: string, locale: Locale = 'en') => `- [${strip(title)}](${absoluteUrl(locale, key)}): ${description}`;
 
   const services = ['services', ...pages.filter((p) => p.data.kind === 'service').map((p) => p.data.translationKey)]
     .map((k) => byKey(k))
@@ -44,7 +45,12 @@ export async function GET(_ctx: APIContext) {
     ? [line('insights', td('en').insights.title, td('en').insights.description), ...posts.map((p) => line(p.data.translationKey, p.data.title, p.data.description))]
     : [];
 
-  const arabic = [`- [${strip(ar.seo.home.title)}](${absoluteUrl('ar')}): ${ar.seo.home.description}`];
+  const guideLines = async (locale: Locale) =>
+    [await getPage(locale, 'guides'), ...(await publishedGuides(locale)).map((g) => g.page)]
+      .filter((p): p is PageEntry => !!p)
+      .map((p) => line(p.data.translationKey, p.data.title, p.data.description, locale));
+
+  const arabic = [line('', ar.seo.home.title, ar.seo.home.description, 'ar'), ...(await guideLines('ar'))];
 
   const body = [
     `# ${en.site.name} — ${en.jsonld.job_title}`,
@@ -56,6 +62,7 @@ export async function GET(_ctx: APIContext) {
     '',
     await section('en', en.nav.services, services),
     await section('en', en.nav.work, cases),
+    await section('en', en.nav.guides, await guideLines('en')),
     await section('en', en.nav.about, about),
     await section('en', td('en').insights.breadcrumb, insights),
     await section('en', ar.lang.switch_label === 'English' ? 'العربية' : en.lang.switch_label, arabic),

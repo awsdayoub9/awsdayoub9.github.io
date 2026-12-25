@@ -6,7 +6,7 @@ import { articles, pagesFor, type PageEntry } from './pages';
 export async function topLevelPaths(locale: Locale) {
   const pages = await pagesFor(locale);
   return pages
-    .filter((p) => !p.data.translationKey.includes('/') && !['insights', ''].includes(p.data.translationKey) && !['article', 'service'].includes(p.data.kind))
+    .filter((p) => !p.data.translationKey.includes('/') && !['insights', 'guides', ''].includes(p.data.translationKey) && !['article', 'service'].includes(p.data.kind))
     .map((entry) => ({ params: { page: entry.data.translationKey }, props: { entry } }));
 }
 
@@ -25,6 +25,14 @@ export async function insightPaths(locale: Locale) {
     { params: { slug: undefined }, props: { index: true as const, entry: undefined as PageEntry | undefined } },
     ...list.map((entry) => ({ params: { slug: entry.data.translationKey.replace(/^insights\//, '') }, props: { index: false as const, entry } })),
   ];
+}
+
+/** `/guides/` (slug undefined) plus one route per interactive guide. */
+export async function guidePaths(locale: Locale) {
+  const pages = await pagesFor(locale);
+  return pages
+    .filter((p) => p.data.kind === 'guides' || p.data.kind === 'guide')
+    .map((entry) => ({ params: { slug: entry.data.kind === 'guides' ? undefined : entry.data.translationKey.replace(/^guides\//, '') }, props: { entry } }));
 }
 
 export async function feedPaths(locale: Locale) {

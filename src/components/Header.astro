@@ -1,8 +1,8 @@
 ---
 /**
- * Running head: wordmark, the primary items linking to PAGES (Services, Work, How I work, Insights, About, FAQ,
- * Contact → /#contact), theme toggle, language switcher, one hard CTA (desktop) or the burger menu
- * (mobile). Item hrefs fall back to the home anchor while a locale's page is still missing.
+ * Running head: wordmark, the primary items linking to PAGES (Services, Work, How I work, Odoo guide, Insights,
+ * About, FAQ), theme toggle, language switcher, one hard CTA (desktop) or the burger menu (mobile). Contact is
+ * listed in the burger menu only: on desktop the CTA beside the items goes to the same place. Item hrefs fall back to the home anchor while a locale's page is still missing.
  */
 import { site } from '../config/site';
 import { t, tk, localeUrl, anchorUrl, type Locale } from '../i18n';
@@ -31,7 +31,7 @@ const items = await navItems(locale);
     </a>
     <nav class="site-nav" aria-label={c.nav.primary_label}>
       <ul>
-        {items.map((it) => (
+        {items.filter((it) => it.key !== 'contact').map((it) => (
           <li><a href={it.href} aria-current={current === it.key ? 'page' : undefined}>{it.label}</a></li>
         ))}
       </ul>

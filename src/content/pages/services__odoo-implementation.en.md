@@ -7,7 +7,7 @@ og_alt: "Odoo implementation by Aws Dayoub: HR and payroll, accounting, sales, p
 locale: en
 translationKey: services/odoo-implementation
 kind: service
-updated: 2026-09-06
+updated: 2026-12-25
 breadcrumb: Implementation
 related:
   - /insights/configuration-before-customisation/
@@ -17,6 +17,7 @@ related:
   - /services/odoo-customization/
   - /services/odoo-support/
   - /how-i-work/
+  - /guides/
 questions:
   - q: "What should we prepare before the discovery workshop?"
     a: "The checklist on this page is the full answer. If you have only an afternoon, bring the document samples and the approval chains: the first tells me what the system must produce, the second tells me who must be able to stop it. Everything else can be gathered during the workshop itself."
@@ -89,7 +90,7 @@ Payroll filings such as GOSI and WPS, the Mudad platform and Hijri date handling
 
 ## Bilingual rollouts: English management, Arabic users
 
-Gulf implementations often run in two languages: management reads English, the people posting the transactions read Arabic. The workshop and the specification follow your decision-makers; training, user guides and printed documents are prepared in Arabic, English or both, so the manual and the screen agree.
+Gulf implementations often run in two languages: management reads English, the people posting the transactions read Arabic. The workshop and the specification follow your decision-makers; training, user guides and printed documents are prepared in Arabic, English or both, so the manual and the screen agree. To see the standard screens in both languages before the workshop, your team can click through the [interactive Odoo guides](/guides/).
 
 ## Related work
 

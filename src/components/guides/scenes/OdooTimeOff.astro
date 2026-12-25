@@ -1,0 +1,93 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import Fill from '../ui/Fill.astro';
+import Ico from '../ui/Ico.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import Status from '../ui/Status.astro';
+import T from '../ui/T.astro';
+import { term } from '../../../data/guides/rich';
+import type { Locale } from '../../../i18n';
+import type { TermKey } from '../../../data/guides/types';
+
+const locale = Astro.currentLocale as Locale;
+const officer: TermKey[] = ['to_my_time', 'to_overview', 'to_management', 'configuration'];
+const staff: TermKey[] = ['to_my_time', 'to_overview'];
+const hr = { en: 'Mona, HR', ar: 'منى، الموارد البشرية' };
+const sara = { en: 'Sara', ar: 'سارة' };
+const omar = { en: 'Omar, manager', ar: 'عمر، المدير' };
+const rows = [
+  ['Rami', 'رامي', '21', 'to_approved'],
+  ['Omar', 'عمر', '30', 'to_approved'],
+] as const;
+/** January 2027 starts on a Friday (weeks shown from Sunday). */
+const cells = [...Array(5).fill(0), ...Array.from({ length: 31 }, (_, i) => i + 1)];
+const picked = [11, 12, 13];
+const names = locale === 'ar' ? ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+---
+<Screen r="0" app="app_time_off" menu={officer} user={hr}>
+  <Bar title="to_allocations" newStep={1}><Btn slot="end" k="to_group_allocation" class="nar" /></Bar>
+  <table class="m-list">
+    <thead><tr><th><T k="to_employee" /></th><th class="nar"><T k="to_type" /></th><th class="num"><T k="to_days" /></th><th><T en="Status" ar="الحالة" /></th></tr></thead>
+    <tbody>
+      {rows.map(([en, ar, days, st]) => <tr><td><b><T en={en} ar={ar} /></b></td><td class="nar"><T k="to_paid" /></td><td class="num">{days}</td><td><span class="m-tag m-tag--ok"><T k={st} /></span></td></tr>)}
+    </tbody>
+  </table>
+</Screen>
+
+<Screen r="1-4" app="app_time_off" menu={officer} user={hr}>
+  <Bar parent="to_allocations">
+    <T k="to_allocation" />
+    <On r="1-3" class="m-dirty"><button type="button" class="m-icon" data-step="4" aria-label={term('save_manually', locale)}><Ico name="cloud" /></button><span class="m-icon"><Ico name="undo" /></span></On>
+  </Bar>
+  <div class="m-acts">
+    <On r="4" class="m-acts__b"><Btn k="to_validate" step={5} primary /><Btn k="to_refuse" /></On>
+    <Status items={['to_to_approve', 'to_approved']} at={['1-4', '']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-title"><T k="to_paid" /></p>
+    <div class="m-fields">
+      <Field k="to_type"><T k="to_paid" /></Field>
+      <Field k="to_employee" step={2} ph={{ en: 'Type to find an employee…', ar: 'اكتبوا للبحث عن موظف…' }}><T {...sara} /></Field>
+      <Field k="to_allocation_type"><ul class="m-radio"><li class="is-cur"><T k="to_regular" /></li><li><T k="to_accrual" /></li></ul></Field>
+      <Field k="to_validity"><T en="1 January 2027" ar="1 يناير 2027" /><small><T k="to_no_limit" /></small></Field>
+      <Field k="to_allocation"><span class="m-unit"><Fill step={3} ph={{ en: '0.00', ar: '0.00' }} class="m-in--num">21.00</Fill> <T k="to_days" /></span></Field>
+    </div>
+  </div>
+</Screen>
+
+<Screen r="5-7" app="app_time_off" menu={staff} user={sara}>
+  <Bar title="to_dashboard" newStep={6} />
+  <div class="m-leave">
+    <div class="m-leave__cards">
+      <p><b><T k="to_paid" /></b><strong>21</strong><small><T en="days available" ar="يوما متاحا" /></small></p>
+      <p><b><T k="to_sick" /></b><strong>30</strong><small><T en="days available" ar="يوما متاحا" /></small></p>
+    </div>
+    <div class="m-cal">
+      <p><b><T en="January 2027" ar="يناير 2027" /></b></p>
+      {names.map((n) => <small>{n}</small>)}
+      {cells.map((d, i) => d === 0 ? <i></i> : picked.includes(d) ? <i><On r="5-6">{d}</On><On r="7" class="is-off">{d}</On></i> : <i class:list={[i % 7 > 4 && 'm-ph']}>{d}</i>)}
+    </div>
+  </div>
+  <Dialog r="6-7" k="to_new">
+    <div class="m-fields m-fields--1">
+      <Field k="to_type"><T k="to_paid" /></Field>
+      <Field k="to_dates" step={7} ph={{ en: 'Choose the first and the last day…', ar: 'اختاروا أول يوم وآخر يوم…' }}><T en="11 to 13 January (3 days)" ar="من 11 إلى 13 يناير (3 أيام)" /></Field>
+      <Field k="to_reason"><span class="m-ph">…</span></Field>
+    </div>
+    <Fragment slot="foot"><Btn k="to_submit" step={8} primary /><Btn k="discard" /></Fragment>
+  </Dialog>
+</Screen>
+
+<Screen r="8-" app="app_time_off" menu={officer} user={omar}>
+  <Bar title="to_all" noNew />
+  <div class="m-ask">
+    <span class="m-ask__who"><b><T {...sara} /></b><small><T k="to_paid" /></small></span>
+    <span><b><T en="11 to 13 January" ar="من 11 إلى 13 يناير" /></b><small><T en="3 days" ar="3 أيام" /></small></span>
+    <span><b><T en="18 of 21" ar="18 من 21" /></b><small><T k="to_balance" /></small></span>
+    <span class="m-acts__b"><On r="8"><Btn k="to_approve" step={9} primary /></On><On r="8"><Btn k="to_refuse" /></On><On r="9-" class="m-tag m-tag--ok"><T k="to_approved" /></On></span>
+  </div>
+</Screen>

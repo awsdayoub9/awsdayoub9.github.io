@@ -1,0 +1,11 @@
+---
+import GuideRoute from '../../../layouts/GuideRoute.astro';
+import GuidesIndex from '../../../layouts/GuidesIndex.astro';
+import { guidePaths } from '../../../seo/routes';
+
+export async function getStaticPaths() {
+  return guidePaths('ar');
+}
+const { entry } = Astro.props;
+---
+{entry.data.kind === 'guides' ? <GuidesIndex locale="ar" entry={entry} /> : <GuideRoute locale="ar" entry={entry} />}

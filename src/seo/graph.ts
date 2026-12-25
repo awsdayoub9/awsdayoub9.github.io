@@ -4,13 +4,14 @@
  *    (with address; serviceType = implementation, customization, migration, integration, support) on every page;
  *  - a WebPage-family node per page (ProfilePage on /about/);
  *  - BreadcrumbList on every non-home page;
- *  - Article on case studies and insights (image = the locale's OG PNG);
+ *  - Article on case studies, insights and Odoo guides (image = the page's share image), plus HowTo steps on guides;
  *  - FAQPage only on /faq/.
  * BaseLayout merges the shared nodes with the page's nodes into ONE <script type="application/ld+json">.
  * CV facts only: never ratings, reviews, counts, prices or credentials schema.
  */
-import { site, ogImage } from '../config/site';
+import { site } from '../config/site';
 import { t, absoluteUrl, type Locale } from '../i18n';
+import { shareImage } from './og';
 
 export type Node = Record<string, unknown>;
 
@@ -152,12 +153,25 @@ export function article(o: ArticleOpts): Node {
     inLanguage: o.locale,
     author: { '@id': ID.person },
     publisher: { '@id': ID.person },
-    image: [ogImage(o.locale)],
+    image: [shareImage(o.locale, o.path)],
     ...(o.datePublished ? { datePublished: o.datePublished } : {}),
     ...(o.dateModified ? { dateModified: o.dateModified } : {}),
     ...(o.about ? { about: { '@type': 'Thing', name: o.about } } : {}),
     ...(o.mentions?.length ? { mentions: o.mentions.map((name) => ({ '@type': 'Organization', name })) } : {}),
     ...(o.keywords?.length ? { keywords: o.keywords.join(', ') } : {}),
+  };
+}
+
+/** The written steps of a guide; each step links to its place on the page. */
+export function howTo(o: { locale: Locale; path: string; name: string; steps: { name: string; text: string }[] }): Node {
+  const url = absoluteUrl(o.locale, o.path);
+  return {
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name: o.name,
+    inLanguage: o.locale,
+    isPartOf: { '@id': `${url}#webpage` },
+    step: o.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: `${url}#step-${i + 1}` })),
   };
 }
 

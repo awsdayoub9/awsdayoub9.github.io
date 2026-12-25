@@ -10,8 +10,8 @@
  *  - any twin pair (same key in both locales) does not carry the reciprocal en/ar/x-default set, or a page
  *    without a twin points hreflang at a locale where it does not exist;
  *  - 404.html has a canonical, hreflang or JSON-LD, or lacks noindex; a thanks page lacks noindex;
- *  - JSON-LD is invalid, missing/duplicated on an indexable page, FAQPage appears outside /faq/, or the
- *    BreadcrumbList count differs from the visible trail;
+ *  - JSON-LD is invalid, missing/duplicated on an indexable page, FAQPage appears outside /faq/, the
+ *    BreadcrumbList count differs from the visible trail, or the HowTo of a guide differs from its written steps;
  *  - the sitemap lists a noindex page, misses an indexable one, lacks x-default, or carries lastmod for a page
  *    whose own file has no `updated`;
  *  - an internal link points at a file that was not built.
@@ -164,7 +164,12 @@ for (const p of pages) {
     if (nodes.some((n) => n['@type'] === 'FAQPage') && kind !== 'faq') fail(`${tag}: FAQPage outside the faq kind`);
     if (kind === 'faq' && !nodes.some((n) => n['@type'] === 'FAQPage')) fail(`${tag}: faq page without FAQPage`);
     if (kind === 'about' && !nodes.some((n) => n['@type'] === 'ProfilePage')) fail(`${tag}: about page without ProfilePage`);
-    if ((kind === 'engagement' || kind === 'article') && !nodes.some((n) => n['@type'] === 'Article')) fail(`${tag}: ${kind} without Article`);
+    if (['engagement', 'article', 'guide'].includes(kind) && !nodes.some((n) => n['@type'] === 'Article')) fail(`${tag}: ${kind} without Article`);
+    if (kind === 'guide') {
+      const written = (html.match(/<li id="step-\d+"/g) ?? []).length;
+      const marked = nodes.find((n) => n['@type'] === 'HowTo')?.step.length ?? 0;
+      if (!written || written !== marked) fail(`${tag}: ${written} written steps, ${marked} in the HowTo`);
+    }
     const bc = nodes.find((n) => n['@type'] === 'BreadcrumbList');
     if (kind !== 'home' && !bc) fail(`${tag}: non-home page without BreadcrumbList`);
     if (kind === 'home' && bc) fail(`${tag}: home page must not carry BreadcrumbList`);

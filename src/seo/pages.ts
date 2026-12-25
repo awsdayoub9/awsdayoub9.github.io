@@ -7,7 +7,7 @@ import { anchorUrl, localeUrl, otherLocale, t, td, type Locale } from '../i18n';
 
 export type PageEntry = CollectionEntry<'pages'>;
 export type PageKind = PageEntry['data']['kind'];
-export type NavKey = 'services' | 'work' | 'process' | 'about' | 'faq' | 'contact' | 'privacy' | 'insights';
+export type NavKey = 'services' | 'work' | 'process' | 'about' | 'faq' | 'contact' | 'privacy' | 'insights' | 'guides';
 
 const includeDrafts = process.env.PUBLISH_DRAFTS === '1';
 
@@ -70,9 +70,9 @@ export async function pageLink(locale: Locale, key: string): Promise<string> {
 export interface NavItem { key: NavKey; href: string; label: string }
 
 /**
- * The primary items (Services, Work, How I work, Insights, About, FAQ, Contact) with page-aware hrefs.
- * Insights appears only while the locale has at least one published article, so the item never
- * points at the home-page fallback under an "Insights" label.
+ * The primary items (Services, Work, How I work, Odoo guide, Insights, About, FAQ, Contact) with page-aware hrefs.
+ * Odoo guide and Insights appear only while the locale has the page, so neither item ever points at
+ * the home-page fallback under its own label.
  */
 export async function navItems(locale: Locale): Promise<NavItem[]> {
   const c = t(locale);
@@ -81,10 +81,13 @@ export async function navItems(locale: Locale): Promise<NavItem[]> {
   const insights: NavItem[] = (await hasInsights(locale))
     ? [{ key: 'insights', href: localeUrl(locale, 'insights'), label: label('insights') }]
     : [];
+  const guidesHref = await pageLink(locale, 'guides');
+  const guides: NavItem[] = guidesHref ? [{ key: 'guides', href: guidesHref, label: label('guides') }] : [];
   return [
     { key: 'services', href: await pageHref(locale, 'services', 'services'), label: label('services') },
     { key: 'work', href: await pageHref(locale, 'work', 'work'), label: label('work') },
     { key: 'process', href: await pageHref(locale, 'how-i-work', 'process'), label: label('process') },
+    ...guides,
     ...insights,
     { key: 'about', href: await pageHref(locale, 'about'), label: label('about') },
     { key: 'faq', href: await pageHref(locale, 'faq', 'faq'), label: label('faq') },
@@ -103,16 +106,22 @@ export function currentFor(kind: PageKind): NavKey | undefined {
     case 'faq': return 'faq';
     case 'privacy': return 'privacy';
     case 'article': return 'insights';
+    case 'guides':
+    case 'guide': return 'guides';
     default: return undefined;
   }
 }
 
-/** Parent crumb of a page key: services/* → the hub, insights/* → the index, otherwise none. */
+/** Parent crumb of a page key: services/* and guides/* → their hub, insights/* → the index, otherwise none. */
 export async function parentOf(locale: Locale, key: string): Promise<{ label: string; href: string; key: string } | undefined> {
   const c = t(locale);
   if (key.startsWith('services/')) {
     const hub = await getPage(locale, 'services');
     return { key: 'services', label: hub?.data.breadcrumb ?? c.nav.services, href: await pageHref(locale, 'services', 'services') };
+  }
+  if (key.startsWith('guides/')) {
+    const hub = await getPage(locale, 'guides');
+    return { key: 'guides', label: hub?.data.breadcrumb ?? td(locale).guides.breadcrumb, href: await pageHref(locale, 'guides') };
   }
   if (key.startsWith('insights/')) {
     const idx = await getPage(locale, 'insights');

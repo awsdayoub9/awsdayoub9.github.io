@@ -36,7 +36,3 @@ export function whatsappLink(prefill: string): string {
 export function mailtoLink(subject: string): string {
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 }
-
-export function ogImage(locale: Locale): string {
-  return `${site.url}/og/${locale}.png`;
-}

@@ -1,0 +1,12 @@
+---
+/** /guides/ (hub) and /guides/<slug>/ (one interactive guide per Odoo app). */
+import GuideRoute from '../../layouts/GuideRoute.astro';
+import GuidesIndex from '../../layouts/GuidesIndex.astro';
+import { guidePaths } from '../../seo/routes';
+
+export async function getStaticPaths() {
+  return guidePaths('en');
+}
+const { entry } = Astro.props;
+---
+{entry.data.kind === 'guides' ? <GuidesIndex locale="en" entry={entry} /> : <GuideRoute locale="en" entry={entry} />}

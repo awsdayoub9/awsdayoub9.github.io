@@ -1,0 +1,85 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import Status from '../ui/Status.astro';
+import T from '../ui/T.astro';
+import type { TermKey } from '../../../data/guides/types';
+
+const menu: TermKey[] = ['overview', 'operations', 'products', 'reporting', 'configuration'];
+const factory = { en: 'Gulf Furniture Factory', ar: 'مصنع الخليج للأثاث' };
+const chair = { en: 'Office chair', ar: 'كرسي مكتب' };
+const shelf = [
+  ['Desk lamp', 'مصباح مكتب', '24.00'],
+  ['Filing cabinet', 'خزانة ملفات', '6.00'],
+] as const;
+---
+<Screen r="0" app="app_inventory" menu={menu}>
+  <Bar title="inventory_overview" noNew />
+  <div class="m-cards">
+    <div class="m-card"><b><T k="receipts" /></b><button type="button" class="m-btn m-btn--p" data-step="1"><span>2</span> <T k="to_receive" /></button><small><T en="Late" ar="متأخر" /> 0</small></div>
+    <div class="m-card"><b><T k="delivery_orders" /></b><span class="m-btn"><span>3</span> <T k="to_deliver" /></span><small><T en="Late" ar="متأخر" /> 1</small></div>
+    <div class="m-card nar"><b><T k="internal_transfers" /></b><span class="m-btn"><T en="Open" ar="فتح" /></span></div>
+  </div>
+</Screen>
+
+<Screen r="1" app="app_inventory" menu={menu}>
+  <Bar title="receipts" parent="inventory_overview" />
+  <table class="m-list">
+    <thead><tr><th><T k="stock_reference" /></th><th><T k="receive_from" /></th><th class="nar"><T k="source_document" /></th><th><T en="Status" ar="الحالة" /></th></tr></thead>
+    <tbody>
+      <tr class="m-row"><td><button type="button" class="m-link" data-step="2"><b>WH/IN/00012</b></button></td><td><T {...factory} /></td><td class="nar">P00012</td><td><span class="m-tag"><T k="st_ready" /></span></td></tr>
+      <tr><td><b>WH/IN/00011</b></td><td><T en="Paper House" ar="دار الورق" /></td><td class="nar">P00011</td><td><span class="m-tag"><T k="st_ready" /></span></td></tr>
+    </tbody>
+  </table>
+</Screen>
+
+<Screen r="2-6" app="app_inventory" menu={menu} menuStep={{ operations: 6 }}>
+  <Bar parent="receipts">WH/IN/00012</Bar>
+  <div class="m-acts">
+    <On r="2-4" class="m-acts__b"><Btn k="validate" step={4} primary /><Btn k="print" class="nar" /><Btn k="cancel" /></On>
+    <On r="5-6" class="m-acts__b"><Btn k="print" /><Btn k="return" /></On>
+    <Status items={['st_draft', 'st_ready', 'st_done']} at={['', '2-4', '5-6']} />
+  </div>
+  <div class="m-sheet">
+    <p class="m-title">WH/IN/00012</p>
+    <div class="m-fields">
+      <Field k="receive_from"><T {...factory} /></Field>
+      <Field k="source_document">P00012</Field>
+    </div>
+    <p class="m-tabs"><span class="is-cur"><T k="operations" /></span></p>
+    <table class="m-lines">
+      <thead><tr><th><T k="stock_product" /></th><th class="num"><T k="demand" /></th><th class="num"><T k="stock_quantity" /></th></tr></thead>
+      <tbody><tr><td><T {...chair} /></td><td class="num"><On r="2-4">10.00</On><On r="5-6">8.00</On></td><td class="num"><button type="button" class="m-in m-in--num" data-step="3"><On r="0-2">10.00</On><On r="3-">8.00</On></button></td></tr></tbody>
+    </table>
+    <On r="5-6" as="p" class="m-info"><T en="Backorder created: WH/IN/00013, 2 chairs" ar="أنشئ طلب متأخر: WH/IN/00013، كرسيان" /></On>
+  </div>
+  <Dialog r="4" k="backorder_title">
+    <p><T en="You received fewer products than expected." ar="استلمتم منتجات أقل من المتوقع." /></p>
+    <Fragment slot="foot"><Btn k="create_backorder" step={5} primary /><Btn k="no_backorder" class="m-btn--bad" /><Btn k="discard" /></Fragment>
+  </Dialog>
+  <On r="6" as="div" class="m-drop">
+    <b><T k="transfers" /></b><span><T k="receipts" /></span><span><T k="deliveries" /></span>
+    <b><T k="adjustments" /></b><button type="button" class="m-link" data-step="7"><T k="physical_inventory" /></button><span><T k="scrap" /></span>
+  </On>
+</Screen>
+
+<Screen r="7-" app="app_inventory" menu={menu}>
+  <Bar title="physical_inventory" />
+  <table class="m-list">
+    <thead><tr><th><T k="stock_product" /></th><th class="num"><T k="on_hand" /></th><th class="num"><T k="counted" /></th><th class="num"><T k="difference" /></th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td><T {...chair} /></td>
+        <td class="num"><On r="7-8">8.00</On><On r="9-"><b>7.00</b></On></td>
+        <td class="num"><button type="button" class="m-in m-in--num" data-step="8"><On r="0-7" class="m-ph">…</On><On r="8">7.00</On><On r="9-" class="m-ph">…</On></button></td>
+        <td class="num"><On r="8"><b class="m-neg">-1.00</b></On></td>
+        <td class="m-cell-btn"><On r="8"><Btn k="apply" step={9} primary /></On></td>
+      </tr>
+      {shelf.map(([en, ar, q]) => <tr><td><T en={en} ar={ar} /></td><td class="num">{q}</td><td class="num"><span class="m-ph">…</span></td><td></td><td></td></tr>)}
+    </tbody>
+  </table>
+</Screen>

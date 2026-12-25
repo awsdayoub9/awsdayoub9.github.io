@@ -1,0 +1,7 @@
+---
+/** Content that exists only while the simulator is in the given step range. */
+import { covers } from '../../../data/guides/range';
+interface Props { r: string; as?: string; class?: string; [attr: string]: unknown }
+const { r, as: Tag = 'span', class: cls, ...rest } = Astro.props;
+---
+<Tag class={cls} data-on={r} hidden={!covers(r, 0)} {...rest}><slot /></Tag>

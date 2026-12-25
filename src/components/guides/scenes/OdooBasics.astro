@@ -1,0 +1,86 @@
+---
+import Bar from '../ui/Bar.astro';
+import Btn from '../ui/Btn.astro';
+import Dialog from '../ui/Dialog.astro';
+import Field from '../ui/Field.astro';
+import Ico from '../ui/Ico.astro';
+import On from '../ui/On.astro';
+import Screen from '../ui/Screen.astro';
+import T from '../ui/T.astro';
+import { term } from '../../../data/guides/rich';
+import type { Locale } from '../../../i18n';
+import type { TermKey } from '../../../data/guides/types';
+
+const locale = Astro.currentLocale as Locale;
+const menu: TermKey[] = ['app_contacts', 'configuration'];
+const school = { en: 'Al Amal School', ar: 'مدرسة الأمل' };
+const appsBefore: TermKey[] = ['app_discuss', 'app_calendar'];
+const appsAfter: TermKey[] = ['app_crm', 'app_sales', 'app_purchase', 'app_inventory', 'app_invoicing', 'app_pos', 'app_employees', 'app_time_off'];
+const others = [
+  ['Gulf Furniture Factory', 'مصنع الخليج للأثاث', '555 0119', 'Dammam', 'الدمام'],
+  ['Nada Clinic', 'عيادة ندى', '555 0127', 'Riyadh', 'الرياض'],
+  ['Noor Lighting', 'نور للإضاءة', '555 0163', 'Jeddah', 'جدة'],
+  ['Rimal Café', 'مقهى رمال', '555 0184', 'Riyadh', 'الرياض'],
+] as const;
+---
+<Screen r="0-1" app="app_discuss" gridStep={1} gridLabel={term('apps', locale)}>
+  <div class="m-empty"><p><T en="Good morning, Rami" ar="صباح الخير يا رامي" /></p><small><T en="You have no new messages" ar="لا توجد رسائل جديدة" /></small></div>
+  <On r="1" as="div" class="m-drop m-drop--start">
+    {appsBefore.map((k) => <span><T k={k} /></span>)}
+    <button type="button" class="m-link" data-step="2"><T k="app_contacts" /></button>
+    {appsAfter.map((k) => <span><T k={k} /></span>)}
+  </On>
+</Screen>
+
+<Screen r="2-4" app="app_contacts" menu={menu}>
+  <Bar title="app_contacts">
+    <div slot="end" class="m-find">
+      <button type="button" class="m-search" data-step="3"><Ico name="search" /><On r="4" class="m-facet"><T k="name" /> <b><T en="Amal" ar="الأمل" /></b> <i>×</i></On><On r="0-2,4" class="m-ph"><T k="search" /></On><On r="3"><T en="Amal" ar="الأمل" /></On></button>
+      <On r="3" as="div" class="m-drop m-drop--find">
+        <button type="button" class="m-link" data-step="4"><bdi><T en="Search" ar="بحث" /> <b><T k="name" /></b> <T en="for" ar="لـ" />: <b><T en="Amal" ar="الأمل" /></b></bdi></button>
+        {(['email', 'phone'] as TermKey[]).map((k) => <span><bdi><T en="Search" ar="بحث" /> <b><T k={k} /></b> <T en="for" ar="لـ" />: <b><T en="Amal" ar="الأمل" /></b></bdi></span>)}
+        <span><T k="custom_filter" /></span>
+      </On>
+    </div>
+  </Bar>
+  <table class="m-list">
+    <thead><tr><th><T k="name" /></th><th><T k="phone" /></th><th class="nar"><T en="City" ar="المدينة" /></th></tr></thead>
+    <tbody>
+      <tr><td><button type="button" class="m-link" data-step="5"><b><T {...school} /></b></button></td><td><bdi dir="ltr">555 0142</bdi></td><td class="nar"><T en="Riyadh" ar="الرياض" /></td></tr>
+      {others.map(([en, ar, phone, cen, car]) => <On r="0-3" as="tr"><td><span class="m-link"><T en={en} ar={ar} /></span></td><td><bdi dir="ltr">{phone}</bdi></td><td class="nar"><T en={cen} ar={car} /></td></On>)}
+    </tbody>
+  </table>
+</Screen>
+
+<Screen r="5-" app="app_contacts" menu={menu}>
+  <Bar parent="app_contacts">
+    <T {...school} />
+    <On r="6" class="m-dirty"><button type="button" class="m-icon" data-step="7" aria-label={term('save_manually', locale)}><Ico name="cloud" /></button><span class="m-icon"><Ico name="undo" /></span></On>
+    <span slot="smart" class="m-stat nar"><b>2</b><T k="app_sales" /></span>
+  </Bar>
+  <div class="m-sheet">
+    <p class="m-title"><T {...school} /></p>
+    <div class="m-fields">
+      <Field k="phone"><button type="button" class="m-in" data-step="6"><On r="0-5"><bdi dir="ltr">555 0142</bdi></On><On r="6-"><bdi dir="ltr">555 0178</bdi></On></button></Field>
+      <Field k="tax_id"><bdi dir="ltr">300000000000003</bdi></Field>
+      <Field k="email"><bdi dir="ltr">office@alamal.example</bdi></Field>
+      <Field k="country"><T en="Saudi Arabia" ar="السعودية" /></Field>
+      <Field k="tags"><span class="m-chip"><T en="Education" ar="تعليم" /></span></Field>
+    </div>
+  </div>
+  <div class="m-chat">
+    <span class="m-acts__b"><Btn k="send_message" primary /><Btn k="log_note" /><Btn k="activity" step={8} /></span>
+    <On r="10-" as="p" class="m-chat__plan"><b><T k="planned_activities" /></b><span><T en="Tomorrow" ar="غدا" />: <T k="act_call" /> (<T en="Rami" ar="رامي" />)</span></On>
+    <On r="7-" as="p" class="m-chat__log"><b><T en="Rami" ar="رامي" /></b> <T k="phone" />: <bdi dir="ltr">555 0142</bdi> <T en="→" ar="←" /> <bdi dir="ltr">555 0178</bdi></On>
+    <p class="m-chat__log"><b><T en="Rami" ar="رامي" /></b> <T en="Quotation S00031 sent" ar="أرسل عرض السعر S00031" /></p>
+  </div>
+  <Dialog r="8-9" k="schedule_activity">
+    <p class="m-acts__b m-types"><On r="0-8" class="m-btn is-cur"><T k="act_todo" /></On><On r="9-" class="m-btn"><T k="act_todo" /></On><Btn k="act_email" /><button type="button" class="m-btn m-btn--pick" data-step="9"><T k="act_call" /></button><Btn k="act_meeting" /></p>
+    <div class="m-fields m-fields--1">
+      <Field k="summary"><On r="0-8"><T k="act_todo" /></On><On r="9-"><T k="act_call" /></On></Field>
+      <Field k="due_date"><T en="Tomorrow" ar="غدا" /></Field>
+      <Field k="assigned_to"><T en="Rami" ar="رامي" /></Field>
+    </div>
+    <Fragment slot="foot"><Btn k="save" step={10} primary /><Btn k="mark_done" /><Btn k="discard" /></Fragment>
+  </Dialog>
+</Screen>

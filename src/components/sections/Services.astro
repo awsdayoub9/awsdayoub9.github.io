@@ -1,7 +1,7 @@
 ---
-/** Practice areas: six cards, each with a Read-more link to its page (or the method page). */
+/** Practice areas: six cards, each with a Read-more link to its page (or the method page), then the quote row and the link to the Odoo guides. */
 import { t, anchorUrl, type Locale } from '../../i18n';
-import { pageHref } from '../../seo/pages';
+import { pageHref, pageLink } from '../../seo/pages';
 import SpecSection from '../SpecSection.astro';
 import CellGrid from '../CellGrid.astro';
 import Chip from '../Chip.astro';
@@ -16,6 +16,7 @@ const items = s.items as Item[];
 const hrefs = await Promise.all(
   items.map((it) => (it.href ? pageHref(locale, it.href, it.href === 'how-i-work' ? 'process' : 'services') : Promise.resolve(''))),
 );
+const guidesHref = await pageLink(locale, 'guides');
 ---
 <SpecSection id="services" index={s.index} runningTitle={s.running_title} heading={s.h2}>
   <p class="lead">{s.lead}</p>
@@ -44,5 +45,11 @@ const hrefs = await Promise.all(
       <p class="small">{s.closing}</p>
       <a class="btn btn--text" href={anchorUrl(locale, 'contact')}>{s.cta}<Arrow class="icon icon-dir" aria-hidden="true" focusable="false" /></a>
     </div>
+    {guidesHref && (
+      <div class="cell cell--wide">
+        <p class="small">{s.guide_note}</p>
+        <a class="btn btn--text" href={guidesHref}>{s.guide_cta}<Arrow class="icon icon-dir" aria-hidden="true" focusable="false" /></a>
+      </div>
+    )}
   </CellGrid>
 </SpecSection>
