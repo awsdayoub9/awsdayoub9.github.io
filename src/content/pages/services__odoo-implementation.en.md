@@ -7,11 +7,14 @@ og_alt: "Odoo implementation by Aws Dayoub: HR and payroll, accounting, sales, p
 locale: en
 translationKey: services/odoo-implementation
 kind: service
-updated: 2026-12-25
+updated: 2027-01-01
 breadcrumb: Implementation
 related:
+  - /insights/how-to-choose-erp/
+  - /insights/erp-cost-saudi-arabia/
   - /insights/configuration-before-customisation/
   - /services/odoo-pos/
+  - /services/odoo-construction/
   - /work/hotel-management-system/
   - /work/construction-project-suite/
   - /services/odoo-customization/

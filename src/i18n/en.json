@@ -237,6 +237,10 @@
     ],
     "closing": "The scope is written after discovery, and the quote follows the scope.",
     "cta": "Plan your Odoo rollout",
+    "sector_note": "Your sector has a page of its own:",
+    "sectors": [{"href": "services/odoo-construction", "label": "Contracting"}, {"href": "services/odoo-hotels", "label": "Hotels"}, {"href": "services/pos-restaurants", "label": "Restaurants"}, {"href": "services/pos-retail", "label": "Retail"}],
+    "choose_note": "Not decided on a system yet? Start with the questions that come before the demo.",
+    "choose": [{"href": "insights/how-to-choose-erp", "label": "Does your company need an ERP?"}, {"href": "insights/erp-cost-saudi-arabia", "label": "What does it cost in Saudi Arabia?"}],
     "guide_note": "New to Odoo, or starting a colleague on it? Practise on screens with the same buttons.",
     "guide_cta": "Interactive Odoo guide"
   },

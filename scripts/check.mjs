@@ -33,7 +33,7 @@ const ALLOWED = [
   new RegExp(`\\b\\d{1,2}[ \\u00a0](?:${MONTHS_EN}) 20\\d\\d\\b`, 'g'), // "6 September 2026"
   new RegExp(`\\b\\d{1,2}[ \\u00a0](?:${MONTHS_AR}) 20\\d\\d`, 'g'),    // Arabic long dates
   /\b(0[1-9]|1[0-2])\/20\d\d\b/g,           // MM/YYYY
-  /\b20(19|2[0-6])(-\d\d-\d\d)?\b/g,        // years 2019-2026 and ISO dates
+  /\b20(19|2[0-7])(-\d\d-\d\d)?\b/g,        // years 2019-2027 and ISO dates
   /\b(1[4-9]|20)(\.0)?\b/g,                 // Odoo versions 14-20 (also "17.0")
   /UTC\+3/g,
   /\bC1\b/g, /\bB1\b/g, /B\.Sc\.?/g,

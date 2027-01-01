@@ -7,7 +7,7 @@ og_alt: "الدورة المستندية للمشتريات والمخازن و�
 locale: ar
 translationKey: insights/document-cycle
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - الدورة المستندية
@@ -21,6 +21,7 @@ related:
   - /ar/guides/odoo-purchase/
   - /ar/guides/odoo-inventory/
   - /ar/guides/odoo-sales/
+  - /ar/insights/progress-claim/
   - /ar/insights/odoo-month-end-closing/
   - /ar/services/odoo-implementation/
 questions:

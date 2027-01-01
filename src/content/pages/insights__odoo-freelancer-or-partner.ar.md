@@ -7,7 +7,7 @@ og_alt: "مطور أودو مستقل أم شركة شريكة لأودو: مق�
 locale: ar
 translationKey: insights/odoo-freelancer-or-partner
 kind: article
-updated: 2026-12-03
+updated: 2027-01-01
 pubDate: 2026-12-03
 tags:
   - العمل المستقل
@@ -17,6 +17,7 @@ tags:
 topic: choosing
 breadcrumb: مستقل أم شركة شريكة
 related:
+  - /ar/insights/how-to-choose-erp/
   - /ar/services/odoo-support/
   - /ar/how-i-work/
   - /ar/faq/

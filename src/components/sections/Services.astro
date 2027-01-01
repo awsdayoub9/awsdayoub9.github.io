@@ -1,5 +1,5 @@
 ---
-/** Practice areas: six cards, each with a Read-more link to its page (or the method page), then the quote row and the link to the Odoo guides. */
+/** Practice areas: six cards, each with a Read-more link to its page (or the method page), then the quote row, the pages by sector, the pages for choosing a system and the link to the Odoo guides. */
 import { t, anchorUrl, type Locale } from '../../i18n';
 import { pageHref, pageLink } from '../../seo/pages';
 import SpecSection from '../SpecSection.astro';
@@ -16,6 +16,13 @@ const items = s.items as Item[];
 const hrefs = await Promise.all(
   items.map((it) => (it.href ? pageHref(locale, it.href, it.href === 'how-i-work' ? 'process' : 'services') : Promise.resolve(''))),
 );
+/** Rows of short links: the pages by sector, and the two for a reader who has not chosen a system yet. */
+const linked = async (list: { href: string; label: string }[]) =>
+  (await Promise.all(list.map(async (x) => ({ label: x.label, href: await pageLink(locale, x.href) })))).filter((x) => x.href);
+const rows = [
+  { note: s.sector_note, links: await linked(s.sectors) },
+  { note: s.choose_note, links: await linked(s.choose) },
+].filter((r) => r.links.length);
 const guidesHref = await pageLink(locale, 'guides');
 ---
 <SpecSection id="services" index={s.index} runningTitle={s.running_title} heading={s.h2}>
@@ -45,6 +52,12 @@ const guidesHref = await pageLink(locale, 'guides');
       <p class="small">{s.closing}</p>
       <a class="btn btn--text" href={anchorUrl(locale, 'contact')}>{s.cta}<Arrow class="icon icon-dir" aria-hidden="true" focusable="false" /></a>
     </div>
+    {rows.map((r) => (
+      <div class="cell cell--wide">
+        <p class="small">{r.note}</p>
+        <p class="service__links">{r.links.map((x) => <a class="btn btn--text" href={x.href}>{x.label}<Arrow class="icon icon-dir" aria-hidden="true" focusable="false" /></a>)}</p>
+      </div>
+    ))}
     {guidesHref && (
       <div class="cell cell--wide">
         <p class="small">{s.guide_note}</p>

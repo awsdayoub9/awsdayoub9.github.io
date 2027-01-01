@@ -1,0 +1,75 @@
+---
+/** The live progress claim: progress per item, the building at that progress, and the certificate it produces. The third month is rendered on the server. */
+import Stage from './Stage.astro';
+import { lines } from '../../data/tools/contract';
+import { progressClaim } from '../../data/tools/progress-claim';
+import { siteGame } from '../../data/tools/site-game';
+import { claim, planned } from '../../scripts/claim';
+import { money } from '../../scripts/three-way-match';
+import { whole } from '../../scripts/subscription';
+import { whatsappLink } from '../../config/site';
+import type { Locale } from '../../i18n';
+import '../../styles/paper.css';
+import '../../styles/tools.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = progressClaim[locale];
+const parts = siteGame[locale].parts;
+const rates = { advance: 10, retention: 10, vat: 15 };
+const now = planned(3);
+const before = planned(2);
+const r = claim(lines.map((l) => l.price), now, before, rates);
+const rows = ['toDate', 'previous', 'work', 'recovery', 'taxable', 'vat', 'invoice', 'retention', 'net'] as const;
+const label = (k: (typeof rows)[number]) => x.rows[k].replace('{n}', String(k === 'recovery' ? rates.advance : k === 'vat' ? rates.vat : rates.retention));
+---
+<section class="tool claim" data-claim={JSON.stringify({ x, parts: lines.map((l) => parts[l.part]) })} data-locale={locale} aria-labelledby="live-claim">
+  <h2 id="live-claim" class="tool__title">{x.title}</h2>
+  <p class="tool__lead">{x.lead}</p>
+  <div class="claim__board">
+    <Stage label={x.picture} hint={x.hint} class="claim__stage" />
+    <fieldset class="claim__items" disabled>
+      <legend class="sr-only">{x.items}</legend>
+      <p class="claim__month"><strong data-month>{x.example.replace('{n}', '3')}</strong><span data-done>{x.done}: {Math.round(r.done)}%</span></p>
+      {lines.map((l, i) => (
+        <div class="claim__item" style={`--now:${now[i]}%;--was:${before[i]}%`} data-item>
+          <label class="claim__value"><span>{parts[l.part]}</span><span class="sr-only">{x.value}</span><input type="text" inputmode="numeric" value={whole(l.price)} dir="ltr" autocomplete="off" data-value /></label>
+          <div class="claim__slide"><input type="range" min="0" max="100" step="5" value={now[i]} aria-label={`${parts[l.part]}: ${x.progress}`} data-range /><output>{now[i]}%</output></div>
+        </div>
+      ))}
+      <div class="claim__rates" role="group" aria-label={x.rates}>
+        {(['advance', 'retention', 'vat'] as const).map((k) => <label><span>{x[k]}</span><input type="number" inputmode="decimal" min="0" max={k === 'vat' ? 100 : 50} step="0.5" value={rates[k]} dir="ltr" data-rate={k} /></label>)}
+      </div>
+      <p class="claim__net"><span>{x.rows.net}</span><strong data-row="net">{money(r.net)}</strong></p>
+      <div class="claim__acts" data-acts hidden>
+        <button type="button" class="btn btn--primary" data-issue>{x.issue}</button>
+        <button type="button" class="btn btn--outline" data-pass>{x.month}</button>
+      </div>
+    </fieldset>
+  </div>
+  <div class="claim__out">
+    <div class="paper claim__paper" data-paper>
+      <div class="claim__head"><h3 class="paper__name" data-title>{x.paper.replace('{n}', '3')}</h3><span class="stamp claim__stamp" data-stamp>{x.stampDraft}</span></div>
+      <dl class="claim__rows">
+        {rows.map((k) => <div class={`is-${k}`}><dt data-label={k}>{label(k)}</dt><dd data-row={k}>{money(r[k])}</dd></div>)}
+      </dl>
+    </div>
+    <div class="claim__side">
+      <dl class="claim__facts">
+        <div><dt>{x.held}</dt><dd data-fact="held">{whole(r.held)}</dd></div>
+        <div><dt>{x.left}</dt><dd data-fact="advanceLeft">{whole(r.advanceLeft)}</dd></div>
+      </dl>
+      <div class="claim__history" data-history hidden><h3>{x.history}</h3><ol></ol></div>
+      <p class="claim__end" data-end hidden></p>
+      <p class="claim__files">
+        <button type="button" data-excel hidden>{x.excel}</button>
+        <a href={`/downloads/progress-claim-${locale}.xlsx`} download>{x.blank}</a>
+        <a href={`/downloads/progress-claim-${locale}.pdf`} download>{x.pdf}</a>
+      </p>
+      <p><a class="btn btn--outline claim__wa" href={whatsappLink(x.message)} target="_blank" rel="noopener">{x.cta}</a></p>
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-say></p>
+  <p class="tool__note">{x.sample}</p>
+</section>
+<script>import '../../scripts/progress-claim';</script>

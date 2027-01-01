@@ -7,7 +7,7 @@ og_alt: "إقرار ضريبة القيمة المضافة السعودي في �
 locale: ar
 translationKey: insights/odoo-vat-return
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - الإقرار الضريبي
@@ -20,6 +20,7 @@ breadcrumb: الإقرار الضريبي
 related:
   - /ar/insights/odoo-month-end-closing/
   - /ar/insights/odoo-zatca-phase-2/
+  - /ar/insights/progress-claim/
   - /ar/insights/odoo-bank-reconciliation/
   - /ar/guides/odoo-invoicing/
   - /ar/services/odoo-support/

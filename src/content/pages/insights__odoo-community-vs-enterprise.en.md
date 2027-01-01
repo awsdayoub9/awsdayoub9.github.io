@@ -7,7 +7,7 @@ og_alt: "Odoo Community or Enterprise by Aws Dayoub: the differences, the free m
 locale: en
 translationKey: insights/odoo-community-vs-enterprise
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - Odoo editions
@@ -19,6 +19,7 @@ figures: true
 breadcrumb: Community or Enterprise
 related:
   - /insights/odoo-pros-and-cons/
+  - /insights/erp-cost-saudi-arabia/
   - /insights/odoo-freelancer-or-partner/
   - /insights/odoo-zatca-phase-2/
   - /insights/odoo-bank-reconciliation/

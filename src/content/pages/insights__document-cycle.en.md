@@ -7,7 +7,7 @@ og_alt: "The document cycle for purchasing, warehouse and sales, by Aws Dayoub: 
 locale: en
 translationKey: insights/document-cycle
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - Document cycle
@@ -21,6 +21,7 @@ related:
   - /guides/odoo-purchase/
   - /guides/odoo-inventory/
   - /guides/odoo-sales/
+  - /insights/progress-claim/
   - /insights/odoo-month-end-closing/
   - /services/odoo-implementation/
 questions:

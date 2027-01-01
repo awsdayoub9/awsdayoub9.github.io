@@ -7,7 +7,7 @@ og_alt: "The Saudi VAT return in Odoo 19, by Aws Dayoub: the tax behind each box
 locale: en
 translationKey: insights/odoo-vat-return
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - VAT return
@@ -20,6 +20,7 @@ breadcrumb: VAT return
 related:
   - /insights/odoo-month-end-closing/
   - /insights/odoo-zatca-phase-2/
+  - /insights/progress-claim/
   - /insights/odoo-bank-reconciliation/
   - /guides/odoo-invoicing/
   - /services/odoo-support/

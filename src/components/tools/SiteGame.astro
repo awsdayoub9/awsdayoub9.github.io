@@ -1,0 +1,46 @@
+---
+/**
+ * The purchase-order game: six orders judged from a spreadsheet, then the same six with budget control, while the building goes up.
+ * Without JavaScript the picture and the table with every figure remain.
+ */
+import Stage from './Stage.astro';
+import { contractValue, lines, over, plannedProfit } from '../../data/tools/contract';
+import { siteGame } from '../../data/tools/site-game';
+import { whole } from '../../scripts/subscription';
+import { whatsappLink } from '../../config/site';
+import type { Locale } from '../../i18n';
+import '../../styles/paper.css';
+import '../../styles/tools.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = siteGame[locale];
+---
+<section class="tool game" data-game={JSON.stringify(x)} data-wa={whatsappLink('')} aria-labelledby="site-game">
+  <h2 id="site-game" class="tool__title">{x.title}</h2>
+  <p class="tool__lead">{x.lead.replace('{contract}', whole(contractValue)).replace('{profit}', whole(plannedProfit))}</p>
+  <div class="game__board">
+    <Stage label={x.picture} hint={x.hint} class="game__stage" />
+    <div class="game__panel" data-panel></div>
+  </div>
+  <p class="sr-only" role="status" data-say></p>
+  <p class="tool__note">{x.sample}</p>
+  <details class="tool__more">
+    <summary>{x.tableTitle}</summary>
+    <div class="table-wrap">
+      <table class="figures">
+        <thead><tr><th scope="col">{x.thItem}</th><th scope="col">{x.thBudget}</th><th scope="col">{x.thPaid}</th><th scope="col">{x.thCommitted}</th><th scope="col">{x.thOrder}</th><th scope="col">{x.thResult}</th></tr></thead>
+        <tbody>
+          {lines.map((l) => (
+            <tr>
+              <th scope="row">{x.parts[l.part]}</th>
+              <td data-th={x.thBudget}>{whole(l.budget)}</td><td data-th={x.thPaid}>{whole(l.paid)}</td><td data-th={x.thCommitted}>{whole(l.committed)}</td><td data-th={x.thOrder}>{whole(l.order)}</td>
+              <td data-th={x.thResult} class={over(l) ? 'is-over' : undefined}>{over(l) ? x.overBy.replace('{n}', whole(over(l))) : x.ok}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+<script>import '../../scripts/site-game';</script>

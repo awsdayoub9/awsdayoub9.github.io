@@ -7,9 +7,10 @@ og_alt: "تخصيص أودو وتكاملاته من أوس ديوب: وحدات
 locale: ar
 translationKey: services/odoo-customization
 kind: service
-updated: 2026-09-06
+updated: 2027-01-01
 breadcrumb: "التخصيص"
 related:
+  - /ar/services/odoo-construction/
   - /insights/configuration-before-customisation/
   - /ar/work/portal-pos-tap-payments/
   - /ar/work/hotel-management-system/

@@ -7,9 +7,10 @@ og_alt: "Odoo customisation and integration by Aws Dayoub: inheritance-based mod
 locale: en
 translationKey: services/odoo-customization
 kind: service
-updated: 2026-09-06
+updated: 2027-01-01
 breadcrumb: Customisation
 related:
+  - /services/odoo-construction/
   - /insights/configuration-before-customisation/
   - /work/portal-pos-tap-payments/
   - /work/hotel-management-system/

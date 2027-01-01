@@ -1,0 +1,48 @@
+---
+/** «Do we need an ERP?»: eight questions beside the map of the company. Without JavaScript all the questions are listed, and the article explains how to add up the points. */
+import { erpTest, keys, limits } from '../../data/tools/erp-test';
+import { whatsappLink } from '../../config/site';
+import type { Locale } from '../../i18n';
+import '../../styles/tools.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = erpTest[locale];
+---
+<section class="tool test" data-test={JSON.stringify(x)} data-locale={locale} aria-labelledby="erp-test">
+  <h2 id="erp-test" class="tool__title">{x.title}</h2>
+  <p class="tool__lead">{x.lead}</p>
+  <div class="test__board">
+    <div class="test__map">
+      <canvas role="img" aria-label={x.map}></canvas>
+      <div class="test__foot">
+        <p class="test__count" role="status" data-count>{x.calm}</p>
+        <div class="test__view" role="group" aria-label={x.viewLabel} hidden data-view>
+          <button type="button" aria-pressed="true" data-order="0">{x.today}</button><button type="button" aria-pressed="false" data-order="1">{x.after}</button>
+        </div>
+      </div>
+    </div>
+    <div class="test__panel">
+      <div class="test__steps" aria-hidden="true" data-steps></div>
+      {keys.map((k, i) => (
+        <fieldset data-question={k}>
+          <legend tabindex="-1"><small>{x.step.replace('{i}', String(i + 1)).replace('{n}', String(keys.length))}</small>{x.questions[k].q}</legend>
+          {x.questions[k].a.map(([label], n) => <label class="test__answer"><input type="radio" name={`test-${k}`} value={n} /><span>{label}</span></label>)}
+        </fieldset>
+      ))}
+      <div class="test__result" hidden data-result>
+        <p class="test__points" data-points></p>
+        <h3 tabindex="-1"></h3>
+        <ol class="test__meter" aria-hidden="true" data-meter>{limits.map(([l, to], i) => <li data-zone={l} style={`flex-grow:${to - (limits[i - 1]?.[1] ?? 0)}`}>{x.scale[l]}</li>)}</ol>
+        <p data-text></p>
+        <div data-why><h4>{x.reasons}</h4><ul></ul></div>
+        <h4>{x.next}</h4>
+        <ol class="test__todo"></ol>
+        <p class="test__links"><a class="btn btn--primary" href={whatsappLink(x.title)} target="_blank" rel="noopener" data-wa>{x.cta}</a><a class="btn btn--outline" href="#requirements">{x.list}</a></p>
+      </div>
+      <p class="test__nav" hidden data-nav><button type="button" data-back>{x.back}</button><button type="button" hidden data-again>{x.again}</button></p>
+    </div>
+  </div>
+  <p class="tool__note">{x.note}</p>
+</section>
+<script>import '../../scripts/erp-test';</script>

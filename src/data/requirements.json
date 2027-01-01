@@ -1,0 +1,125 @@
+{
+  "ui": {
+    "name": {"en": "ERP requirements", "ar": "متطلبات نظام ERP"},
+    "list": {"en": "Requirements", "ar": "المتطلبات"},
+    "result": {"en": "Result", "ar": "النتيجة"},
+    "how": {"en": "Send this file to three suppliers. During the demo give each one a score: 0 = not available, 1 = needs customisation, 2 = done another way, 3 = ready, and you saw it working.", "ar": "أرسلوا هذا الملف إلى ثلاثة موردين، وأعطوا كلا منهم درجة في أثناء العرض الحي: 0 = غير متوفر، 1 = يحتاج إلى تخصيص، 2 = ينفذ بطريقة أخرى، 3 = جاهز ورأيتموه يعمل."},
+    "no": {"en": "No.", "ar": "م"},
+    "area": {"en": "Area", "ar": "القسم"},
+    "need": {"en": "Requirement", "ar": "المتطلب"},
+    "weight": {"en": "Importance", "ar": "الأهمية"},
+    "must": {"en": "Essential", "ar": "أساسي"},
+    "nice": {"en": "Useful", "ar": "مفيد"},
+    "a": {"en": "Supplier A", "ar": "المورد أ"},
+    "b": {"en": "Supplier B", "ar": "المورد ب"},
+    "c": {"en": "Supplier C", "ar": "المورد ج"},
+    "notes": {"en": "Notes", "ar": "ملاحظات"},
+    "supplier": {"en": "Supplier name", "ar": "اسم المورد"},
+    "score": {"en": "Coverage of your list (an essential counts three times)", "ar": "تغطية قائمتكم (الأساسي بثلاثة أضعاف)"},
+    "missing": {"en": "Essentials scored 0", "ar": "أساسيات درجتها 0"},
+    "custom": {"en": "Essentials that need customisation", "ar": "أساسيات تحتاج إلى تخصيص"},
+    "left": {"en": "Essentials not scored yet", "ar": "أساسيات لم تعط درجة بعد"},
+    "first": {"en": "Price of the first year", "ar": "سعر السنة الأولى"},
+    "three": {"en": "Price over three years", "ar": "السعر على ثلاث سنوات"},
+    "read": {"en": "A missing essential matters more than a high percentage: one supplier at 90% without your most important item is worse than another at 80% with it.", "ar": "الأساسي الناقص أهم من النسبة العالية: مورد يغطي 90% من دون أهم متطلب عندكم أسوأ من مورد يغطي 80% ومعه هذا المتطلب."}
+  },
+  "sectors": [
+    {"key": "trade", "en": "Trade and distribution", "ar": "تجارة وتوزيع"},
+    {"key": "retail", "en": "Retail", "ar": "تجزئة"},
+    {"key": "contracting", "en": "Contracting", "ar": "مقاولات"},
+    {"key": "services", "en": "Services", "ar": "خدمات"},
+    {"key": "factory", "en": "Manufacturing", "ar": "تصنيع"},
+    {"key": "food", "en": "Restaurants", "ar": "مطاعم"}
+  ],
+  "groups": [
+    { "key": "general", "en": "General", "ar": "العام", "items": [
+      {"for": "mmmmmm", "en": "Screens and documents in Arabic, and in English for those who need it", "ar": "شاشات ومستندات بالعربية، وبالإنجليزية لمن يحتاجها"},
+      {"for": "mmmmmm", "en": "Access by role, and a record of who changed what", "ar": "صلاحيات لكل دور، وسجل يبين من غير ماذا"},
+      {"for": "mmmmmm", "en": "Import from Excel and export to it", "ar": "استيراد من Excel وتصدير إليه"},
+      {"for": "nmn-nm", "en": "Several branches or companies in one system", "ar": "فروع أو شركات متعددة في نظام واحد"},
+      {"for": "nnmnnn", "en": "Daily tasks done from a phone", "ar": "إنجاز المهام اليومية من الهاتف"},
+      {"for": "nnmnnn", "en": "Files and photos attached to every document", "ar": "إرفاق الملفات والصور بكل مستند"},
+      {"for": "nnnnnn", "en": "A documented way to link with other programs (API)", "ar": "طريقة موثقة للربط مع البرامج الأخرى (API)"}
+    ] },
+    { "key": "accounting", "en": "Accounting and tax", "ar": "المحاسبة والضريبة", "items": [
+      {"for": "mmmmmm", "en": "E-invoicing linked with ZATCA, second phase", "ar": "فوترة إلكترونية مرتبطة مع هيئة الزكاة، المرحلة الثانية"},
+      {"for": "mmmmmm", "en": "The VAT return figures come straight from the system", "ar": "أرقام الإقرار الضريبي تخرج من النظام مباشرة"},
+      {"for": "mmmmmm", "en": "Trial balance, profit and loss and balance sheet for any period", "ar": "ميزان مراجعة وأرباح وخسائر وميزانية عمومية لأي فترة"},
+      {"for": "mmmnmm", "en": "Bank reconciliation from an imported statement", "ar": "تسوية بنكية من كشف مستورد"},
+      {"for": "mnmmmn", "en": "Ageing of customer and supplier balances", "ar": "أعمار ديون العملاء والموردين"},
+      {"for": "mmmmmm", "en": "Closed periods are locked", "ar": "إقفال الفترات المنتهية ومنع التعديل عليها"},
+      {"for": "nmmmnm", "en": "Profit by branch, project or activity", "ar": "ربح كل فرع أو مشروع أو نشاط"},
+      {"for": "nnmnmn", "en": "Fixed assets and their depreciation", "ar": "الأصول الثابتة وإهلاكها"}
+    ] },
+    { "key": "sales", "en": "Sales and customers", "ar": "المبيعات والعملاء", "items": [
+      {"for": "mnmmm-", "en": "Quotation to order to invoice without typing again", "ar": "من عرض السعر إلى الأمر إلى الفاتورة دون إعادة كتابة"},
+      {"for": "mnn-m-", "en": "Price lists by customer or quantity", "ar": "قوائم أسعار بحسب العميل أو الكمية"},
+      {"for": "mnnnm-", "en": "An order over the credit limit stops", "ar": "توقف الطلب عند تجاوز حد الائتمان"},
+      {"for": "mmnnmm", "en": "A discount over a limit needs approval", "ar": "الخصم فوق حد معين يحتاج إلى موافقة"},
+      {"for": "nnmmnn", "en": "Follow-up of enquiries, with reminders", "ar": "متابعة الفرص والاستفسارات مع تذكير"},
+      {"for": "nm--nn", "en": "Link with an online store such as Salla or Zid", "ar": "ربط مع متجر إلكتروني مثل سلة أو زد"},
+      {"for": "nn-nn-", "en": "Sales commissions", "ar": "عمولات المبيعات"}
+    ] },
+    { "key": "purchasing", "en": "Purchasing", "ar": "المشتريات", "items": [
+      {"for": "mnmnmn", "en": "Purchase request, approval, then order", "ar": "طلب شراء ثم موافقة ثم أمر شراء"},
+      {"for": "nnmnmn", "en": "Supplier quotations compared on one screen", "ar": "مقارنة عروض الموردين في شاشة واحدة"},
+      {"for": "mmmnmm", "en": "A supplier invoice is matched with the order and the receipt", "ar": "مطابقة فاتورة المورد مع الأمر والاستلام"},
+      {"for": "mmn-mm", "en": "Reorder alerts at a minimum quantity", "ar": "تنبيه إعادة الطلب عند حد أدنى"},
+      {"for": "mnn-m-", "en": "Freight and customs added to the cost of goods", "ar": "توزيع الشحن والجمارك على تكلفة البضاعة"}
+    ] },
+    { "key": "stock", "en": "Inventory", "ar": "المخزون", "items": [
+      {"for": "mmm-mm", "en": "Quantities by warehouse, now", "ar": "الكميات في كل مستودع الآن"},
+      {"for": "mmn-mm", "en": "A count whose differences are approved and posted", "ar": "جرد تعتمد فروقاته وترحل"},
+      {"for": "mmm-nm", "en": "Transfers that the receiving branch confirms", "ar": "تحويلات يؤكدها الفرع المستلم"},
+      {"for": "mmn-mm", "en": "Item cost goes to the accounts by itself", "ar": "انتقال تكلفة الصنف إلى الحسابات تلقائيا"},
+      {"for": "mmn-mm", "en": "Two units for one item, such as carton and piece", "ar": "وحدتان للصنف الواحد مثل الكرتون والحبة"},
+      {"for": "mmn-nn", "en": "Barcode for receiving and counting", "ar": "باركود للاستلام والجرد"},
+      {"for": "nnn-mm", "en": "Batch, expiry date or serial number", "ar": "رقم التشغيلة أو تاريخ الانتهاء أو الرقم التسلسلي"}
+    ] },
+    { "key": "pos", "en": "Point of sale", "ar": "نقاط البيع", "items": [
+      {"for": "-m---m", "en": "Keeps selling when the internet stops", "ar": "استمرار البيع عند انقطاع الإنترنت"},
+      {"for": "-m---m", "en": "Linked with card terminals (mada)", "ar": "ربط مع أجهزة الدفع (مدى)"},
+      {"for": "-m---m", "en": "Cashier shifts closed with their differences", "ar": "إقفال وردية الكاشير مع فروقاتها"},
+      {"for": "nm---n", "en": "Returns with rules and permissions", "ar": "مرتجعات بقواعد وصلاحيات"},
+      {"for": "-n---n", "en": "Offers and loyalty points", "ar": "عروض ونقاط ولاء"},
+      {"for": "-----m", "en": "Orders sent to the kitchen by section", "ar": "إرسال الطلبات إلى المطبخ بحسب القسم"}
+    ] },
+    { "key": "projects", "en": "Projects and contracting", "ar": "المشاريع والمقاولات", "items": [
+      {"for": "--mn--", "en": "A budget for each project, with purchases counted against it", "ar": "ميزانية لكل مشروع تخصم منها المشتريات"},
+      {"for": "--mm--", "en": "Profit of each project at any time", "ar": "ربح كل مشروع في أي وقت"},
+      {"for": "--m---", "en": "Progress claims with advance payment and retention", "ar": "مستخلصات فيها دفعة مقدمة وضمان محتجز"},
+      {"for": "--m---", "en": "Contracts and claims of subcontractors", "ar": "عقود مقاولي الباطن ومستخلصاتهم"},
+      {"for": "--nm--", "en": "Hours recorded on a project and invoiced", "ar": "ساعات تسجل على المشروع وتصدر بها فاتورة"},
+      {"for": "--n-n-", "en": "Equipment and custody", "ar": "المعدات والعهد"}
+    ] },
+    { "key": "factory", "en": "Manufacturing", "ar": "التصنيع", "items": [
+      {"for": "----mm", "en": "Components or recipe of each product, with waste", "ar": "مكونات كل منتج أو وصفته مع نسبة الهدر"},
+      {"for": "----m-", "en": "Production orders by stage", "ar": "أوامر إنتاج بحسب المرحلة"},
+      {"for": "----mn", "en": "Actual cost of a product against its planned cost", "ar": "التكلفة الفعلية للمنتج مقابل المخططة"},
+      {"for": "----mn", "en": "Materials planned from the orders received", "ar": "تخطيط المواد من الطلبات الواردة"},
+      {"for": "----nn", "en": "Quality checks", "ar": "فحوص الجودة"}
+    ] },
+    { "key": "people", "en": "Employees", "ar": "الموظفون", "items": [
+      {"for": "nnmnnm", "en": "Attendance and leave", "ar": "الحضور والإجازات"},
+      {"for": "nnmnnn", "en": "Payroll with its accounting entry and wage protection file", "ar": "مسير رواتب مع قيده وملف حماية الأجور"},
+      {"for": "nnmnnn", "en": "Alerts before residence permits and documents expire", "ar": "تنبيه قبل انتهاء الإقامات والوثائق"},
+      {"for": "nnnnnn", "en": "End of service and leave provisions", "ar": "مخصص نهاية الخدمة والإجازات"},
+      {"for": "nnnnnn", "en": "Employee requests from a phone", "ar": "طلبات الموظفين من الهاتف"}
+    ] },
+    { "key": "reports", "en": "Reports", "ar": "التقارير", "items": [
+      {"for": "mmmmmm", "en": "One screen for the owner: sales, cash, stock, debts", "ar": "شاشة واحدة للمالك: المبيعات والنقد والمخزون والديون"},
+      {"for": "mmmmmm", "en": "A click on any number opens the documents behind it", "ar": "الضغط على أي رقم يفتح المستندات التي وراءه"},
+      {"for": "nnnnnn", "en": "A new report without a programmer", "ar": "تقرير جديد دون مبرمج"},
+      {"for": "nnnnnn", "en": "Reports sent by email on a schedule", "ar": "تقارير ترسل بالبريد في مواعيد محددة"}
+    ] },
+    { "key": "supplier", "en": "The supplier and the contract", "ar": "المورد والعقد", "items": [
+      {"for": "mmmmmm", "en": "Hours and price of each item in writing", "ar": "ساعات كل بند وسعره مكتوبة"},
+      {"for": "mmmmmm", "en": "A full copy of our data whenever we ask", "ar": "نسخة كاملة من بياناتنا متى طلبناها"},
+      {"for": "mmmmmm", "en": "Support hours and response time in the contract", "ar": "ساعات الدعم وزمن الاستجابة في العقد"},
+      {"for": "mmmmmm", "en": "Who upgrades the system, when, and at what cost", "ar": "من يرقي النظام ومتى وبأي تكلفة"},
+      {"for": "mmmmmm", "en": "Where the system is hosted and how it is backed up", "ar": "مكان الاستضافة وطريقة النسخ الاحتياطي"},
+      {"for": "mmmmmm", "en": "The customisations and their code are ours", "ar": "ملكية التخصيصات وشيفرتها لنا"},
+      {"for": "nnnnnn", "en": "Two customers in our activity whom we can call", "ar": "عميلان في نشاطنا نستطيع الاتصال بهما"}
+    ] }
+  ]
+}

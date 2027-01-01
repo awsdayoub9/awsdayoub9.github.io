@@ -7,11 +7,14 @@ og_alt: "تنفيذ أودو من أوس ديوب: الموارد البشرية
 locale: ar
 translationKey: services/odoo-implementation
 kind: service
-updated: 2026-12-25
+updated: 2027-01-01
 breadcrumb: "التنفيذ"
 related:
+  - /ar/insights/how-to-choose-erp/
+  - /ar/insights/erp-cost-saudi-arabia/
   - /insights/configuration-before-customisation/
   - /services/odoo-pos/
+  - /ar/services/odoo-construction/
   - /ar/work/hotel-management-system/
   - /ar/work/construction-project-suite/
   - /ar/services/odoo-customization/

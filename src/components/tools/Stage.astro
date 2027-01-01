@@ -1,0 +1,11 @@
+---
+/** The frame around the 3D building: the picture drawn in advance (without JavaScript or WebGL), the canvas over it, the labels, the turning hint. */
+interface Props { label: string; hint: string; class?: string }
+const { label, hint, class: name } = Astro.props;
+---
+<div class:list={['stage', name]} data-stage data-poster="/images/building.webp">
+  <noscript><img class="stage__poster" src="/images/building.webp" width="1200" height="1000" alt={label} decoding="async" /></noscript>
+  <canvas class="stage__canvas" role="img" tabindex="0" aria-label={label} hidden></canvas>
+  <div class="stage__tags" aria-hidden="true" data-tags></div>
+  <p class="stage__hint" aria-hidden="true" hidden data-hint><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4" /><path d="m9 13-3 3 3 3" /></svg>{hint}</p>
+</div>

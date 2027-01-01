@@ -8,9 +8,10 @@ import LedgerRow from '../components/LedgerRow.astro';
 import Chip from '../components/Chip.astro';
 import SchematicFigure from '../components/SchematicFigure.astro';
 import { whatsappLink, mailtoLink } from '../config/site';
-import { t, localeUrl, isoDate, type Locale } from '../i18n';
+import { t, td, localeUrl, isoDate, type Locale } from '../i18n';
 import { webPage, breadcrumbList, article, type Crumb } from '../seo/graph';
 import { parentOf } from '../seo/pages';
+import { AFTER_WORK, resolveRelated } from '../seo/related';
 import Arrow from '../icons/arrow.svg';
 import WhatsApp from '../icons/whatsapp.svg';
 
@@ -31,6 +32,7 @@ const crumbs: Crumb[] = [
   { label: parent?.label ?? c.nav.work, href: backHref },
   { label: e.title },
 ];
+const related = await resolveRelated(locale, AFTER_WORK[e.key] ?? []);
 const modified = e.updated ? isoDate(e.updated) : undefined;
 const graph = [
   webPage({ locale, path, name: seo.title, description: seo.description, dateModified: modified, breadcrumb: true }),
@@ -88,6 +90,16 @@ const graph = [
       </a>
       <a href={mailtoLink(c.cta.email_subject)}>{c.work.similar_email}</a>
     </div>
+    {related.length > 0 && (
+      <nav class="docpage__related" aria-labelledby="work-related">
+        <h2 id="work-related" class="h2--quiet">{td(locale).related}</h2>
+        <ul class="related-list">
+          {related.map((r) => (
+            <li><a href={r.href}><span class="mono muted related__eyebrow">{r.eyebrow}</span><span class="related__title">{r.title}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
     <nav class="detail__nav" aria-label={c.nav.work}>
       {prev ? (
         <a href={localeUrl(locale, `work/${prev.data.key}`)} rel="prev" class="detail__nav--prev">

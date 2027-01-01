@@ -237,6 +237,10 @@
     ],
     "closing": "يكتب النطاق بعد جلسة الاستكشاف، ويأتي عرض السعر بعد النطاق.",
     "cta": "التخطيط لتنفيذ أودو في شركتكم",
+    "sector_note": "لقطاعكم صفحة خاصة به:",
+    "sectors": [{"href": "services/odoo-construction", "label": "المقاولات"}, {"href": "services/odoo-hotels", "label": "الفنادق"}, {"href": "services/pos-restaurants", "label": "المطاعم"}, {"href": "services/pos-retail", "label": "التجزئة"}],
+    "choose_note": "لم تقرروا النظام بعد؟ ابدؤوا بالأسئلة التي تسبق العرض الحي.",
+    "choose": [{"href": "insights/how-to-choose-erp", "label": "هل تحتاج شركتكم إلى نظام ERP؟"}, {"href": "insights/erp-cost-saudi-arabia", "label": "كم يكلف في السعودية؟"}],
     "guide_note": "هل أودو جديد عليكم أو على موظف انضم إليكم؟ تدربوا على تطبيقاته الأساسية في شاشات بالأزرار نفسها.",
     "guide_cta": "دليل أودو التفاعلي"
   },

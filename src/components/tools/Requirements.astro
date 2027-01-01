@@ -1,0 +1,51 @@
+---
+/** The requirements list by activity. The first activity is rendered on the server; the full blank file is a plain link. */
+import data from '../../data/requirements.json';
+import { requirements } from '../../data/tools/requirements';
+import { whatsappLink } from '../../config/site';
+import type { Locale } from '../../i18n';
+import '../../styles/tools.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = requirements[locale];
+const groups = [...data.groups.map((g) => ({ key: g.key, name: g[locale], items: g.items.map((i) => ({ text: i[locale], of: i.for })) })), { key: 'own', name: x.own, items: [] }];
+const all = data.groups.flatMap((g) => g.items);
+const tally = (of: { for: string }[], k: string) => of.filter((i) => i.for[0] === k).length;
+const must = tally(all, 'm'), nice = tally(all, 'n');
+const states = [['m', x.must], ['n', x.nice], ['-', x.no]] as const;
+---
+<section class="tool needs" id="requirements" data-needs={JSON.stringify(x)} data-locale={locale} aria-labelledby="requirements-list">
+  <h2 id="requirements-list" class="tool__title">{x.title}</h2>
+  <p class="tool__lead">{x.lead}</p>
+  <div class="needs__sectors" role="group" aria-label={x.sector} hidden data-live>
+    {data.sectors.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-sector={i}>{s[locale]}</button>)}
+  </div>
+  <div class="needs__bar">
+    <p class="needs__sum"><span><strong data-must>{must}</strong> {x.must}</span><span><strong data-nice>{nice}</strong> {x.nice}</span></p>
+    <i class="needs__line" aria-hidden="true" style={`--m:${(must / all.length) * 100}%;--n:${((must + nice) / all.length) * 100}%`} data-bar></i>
+    <button type="button" class="btn btn--primary" hidden data-live data-excel>{x.excel}</button>
+  </div>
+  <p class="sr-only" role="status" data-say></p>
+  {groups.map((g, i) => (
+    <details class="needs__group" data-group={g.key} open={i < 2} hidden={g.key === 'own'}>
+      <summary><span data-name>{g.name}</span><small data-of>{g.items.length ? x.group.replace('{m}', String(g.items.filter((n) => n.of[0] === 'm').length)).replace('{n}', String(g.items.filter((n) => n.of[0] === 'n').length)) : ''}</small></summary>
+      <div data-rows>
+        {g.items.map((n, k) => (
+          <fieldset class="needs__row" data-need={n.of} data-now={n.of[0]}>
+            <legend class="sr-only">{n.text}</legend>
+            <span class="needs__text" aria-hidden="true" data-text>{n.text}</span>
+            <span class="needs__state">{states.map(([v, label]) => <label><input type="radio" name={`need-${g.key}-${k}`} value={v} checked={n.of[0] === v} /><span>{label}</span></label>)}</span>
+          </fieldset>
+        ))}
+      </div>
+    </details>
+  ))}
+  <form class="needs__own" hidden data-live data-form>
+    <label for="own-need">{x.ownLabel}</label>
+    <div><input id="own-need" type="text" maxlength="160" placeholder={x.ownExample} autocomplete="off" data-own /><button type="submit" class="btn btn--outline">{x.add}</button></div>
+  </form>
+  <p class="needs__end"><a class="btn btn--outline" href={whatsappLink(x.message.replace('{s}', data.sectors[0]![locale]).replace('{m}', String(must)).replace('{n}', String(nice)))} target="_blank" rel="noopener" data-wa>{x.cta}</a><a href={`/downloads/erp-requirements-${locale}.xlsx`} download>{x.blank}</a></p>
+  <p class="tool__note">{x.note}</p>
+</section>
+<script>import '../../scripts/requirements';</script>

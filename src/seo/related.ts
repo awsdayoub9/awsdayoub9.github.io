@@ -3,6 +3,13 @@ import { getCollection } from 'astro:content';
 import { t, td, localeUrl, pathToKey, type Locale } from '../i18n';
 import { getPage, hasInsights } from './pages';
 
+/** What a reader of a case study may want next: the service it shows, then an article or guide on the same work. */
+export const AFTER_WORK: Record<string, string[]> = {
+  'construction-project-suite': ['/services/odoo-construction/', '/insights/progress-claim/', '/services/odoo-customization/'],
+  'hotel-management-system': ['/services/odoo-hotels/', '/services/odoo-customization/', '/insights/how-to-choose-erp/'],
+  'portal-pos-tap-payments': ['/services/odoo-pos/', '/services/odoo-customization/', '/guides/odoo-pos/'],
+};
+
 export interface RelatedLink { href: string; eyebrow: string; title: string }
 
 export async function resolveRelated(locale: Locale, paths: string[]): Promise<RelatedLink[]> {

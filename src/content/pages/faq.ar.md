@@ -7,10 +7,12 @@ og_alt: "الأسئلة الشائعة قبل التعاقد مع أوس ديو�
 locale: ar
 translationKey: faq
 kind: faq
-updated: 2026-12-25
+updated: 2027-01-01
 breadcrumb: "الأسئلة الشائعة"
 related:
   - /insights/odoo-freelancer-or-partner/
+  - /ar/insights/how-to-choose-erp/
+  - /ar/insights/erp-cost-saudi-arabia/
   - /ar/how-i-work/
   - /ar/services/odoo-migration/
   - /ar/services/odoo-support/
@@ -85,7 +87,7 @@ sources: []
 
 ### هل تعمل على نسخة Community أم Enterprise من أودو؟
 
-على النسخة التي تملكون ترخيصها أو تنوون شراءه، Community أو Enterprise، وتحدد النسخة في جلسة الاستكشاف لا بالافتراض. ويهم ذلك لأن النسخة تقرر التطبيقات المتاحة جاهزة، وبالتالي ما يقع على الإعداد وما يقع على التطوير المخصص، فتكتب المواصفات مقابل النسخة التي ستشغلونها فعلا. ولا تتغير الطريقة بتغير النسخة: القياسي أولا، والكود المخصص للفجوات المسجلة فقط. وتوضح مقالة [أودو Community أو Enterprise](/insights/odoo-community-vs-enterprise/) ما تشمله كل نسخة وما تكلفه.
+على النسخة التي تملكون ترخيصها أو تنوون شراءه، Community أو Enterprise، وتحدد النسخة في جلسة الاستكشاف لا بالافتراض. ويهم ذلك لأن النسخة تقرر التطبيقات المتاحة جاهزة، وبالتالي ما يقع على الإعداد وما يقع على التطوير المخصص، فتكتب المواصفات مقابل النسخة التي ستشغلونها فعلا. ولا تتغير الطريقة بتغير النسخة: القياسي أولا، والكود المخصص للفجوات المسجلة فقط. وتوضح مقالة [أودو Community أو Enterprise](/insights/odoo-community-vs-enterprise/) ما تشمله كل نسخة وما تكلفه، وتعرض [تكلفة نظام ERP في السعودية](/insights/erp-cost-saudi-arabia/) بقية بنود الفاتورة.
 
 ## خصوصيات السعودية والخليج
 

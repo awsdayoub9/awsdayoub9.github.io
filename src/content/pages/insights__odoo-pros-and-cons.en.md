@@ -7,7 +7,7 @@ og_alt: "Odoo pros and cons by Aws Dayoub: the strong points, the weak points an
 locale: en
 translationKey: insights/odoo-pros-and-cons
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - Odoo
@@ -18,6 +18,8 @@ topic: choosing
 figures: true
 breadcrumb: Pros and cons
 related:
+  - /insights/how-to-choose-erp/
+  - /insights/erp-cost-saudi-arabia/
   - /insights/odoo-community-vs-enterprise/
   - /insights/odoo-freelancer-or-partner/
   - /insights/configuration-before-customisation/

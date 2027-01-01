@@ -1,0 +1,104 @@
+---
+/** Two ERP quotes over three years: two icebergs, the amounts, the verdict, the running total. The first example is rendered on the server. */
+import { erpCost } from '../../data/tools/erp-cost';
+import { scene } from '../../scripts/berg';
+import { cost, crossing, items, scenarios, yearly } from '../../scripts/erp-cost';
+import { ice, iceberg, paid, pairs, sea, waves } from '../../scripts/sea';
+import { verdict } from '../../scripts/quote-verdict';
+import { whole } from '../../scripts/subscription';
+import { whatsappLink } from '../../config/site';
+import type { Locale } from '../../i18n';
+import '../../styles/tools.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = erpCost[locale];
+const rtl = locale === 'ar';
+const { users, quotes } = scenarios[0]!;
+const two = [cost(quotes[0], users), cost(quotes[1], users)] as const;
+const looks = [ice(quotes[0], two[0], two[1]), ice(quotes[1], two[1], two[0])];
+const W = 720, H = 560;
+const s = scene(W, H, pairs(looks));
+const at = rtl ? [...s.x].reverse() : s.x;
+const art = sea(s, rtl, x);
+const water = waves(W);
+const under = (i: 0 | 1) => Math.round((1 - two[i].per.licence / two[i].total) * 100);
+const words = verdict(x, locale, quotes, two, crossing(...two));
+const draw = (i: 0 | 1) => iceberg(looks[i]!, { scale: s.scale, at: at[i]!, water: s.water, id: 'ab'[i]!, name: x.quotes[i]!, total: x.total.replace('{n}', whole(two[i].total)), flip: i === 1, hot: null, phone: false, items: x.items, empty: 30000 });
+const fill = (v: number | null) => (v === null ? '' : whole(v));
+---
+<section class="tool quotes" data-quotes={JSON.stringify(x)} data-locale={locale} aria-labelledby="two-quotes">
+  <h2 id="two-quotes" class="tool__title">{x.title}</h2>
+  <p class="tool__lead">{x.lead}</p>
+  <div class="quotes__cases" role="group" aria-label={x.cases} hidden data-cases>
+    {scenarios.map((c, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-case={c.key}>{x[c.key as 'cheaper']}</button>)}
+  </div>
+  <p class="quotes__story" data-story>{x.story.cheaper}</p>
+  <div class="quotes__board">
+    <div class="sea" data-sea>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={x.picture.replace('{a}', whole(two[0].total)).replace('{b}', whole(two[1].total)).replace('{ha}', String(under(0))).replace('{hb}', String(under(1)))} data-view>
+        <defs>
+          <linearGradient id="sea-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea__stop-1" /><stop offset="1" class="sea__stop-2" /></linearGradient>
+          <linearGradient id="sea-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea__stop-3" /><stop offset="1" class="sea__stop-4" /></linearGradient>
+          <linearGradient id="sea-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16" /><stop offset=".8" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        </defs>
+        <g data-back set:html={art.back} />
+        <g data-level transform={art.level} set:html={water.back} />
+        <g transform={art.boat} class="boat" data-boat>
+          <g class="boat__sway"><path class="boat__sail" d="M0-30V-7H-15ZM3-26 15-7H3Z" /><path class="boat__hull" d="M-19-4H19L12 6H-12Z" /></g>
+        </g>
+        <g data-berg="a" class="berg" set:html={draw(0)} />
+        <g data-berg="b" class="berg berg--b" set:html={draw(1)} />
+        <g data-level transform={art.level} set:html={water.front} />
+        <g data-words set:html={art.words} />
+      </svg>
+      <div class="sea__tip" role="presentation" hidden data-tip><strong></strong><span></span></div>
+    </div>
+    <fieldset class="quotes__form" disabled>
+      <legend class="sr-only">{x.amounts}</legend>
+      <label class="quotes__users"><span>{x.users}</span><output data-users-out>{users}</output><input type="range" min="1" max="120" value={users} data-users /></label>
+      <table class="quotes__table">
+        <thead><tr><th scope="col">{x.item}<small>{x.sar}</small></th>{x.quotes.map((q, i) => <th scope="col"><i class={`quotes__key quotes__key--${'ab'[i]}`} aria-hidden="true"></i>{q}</th>)}</tr></thead>
+        <tbody>
+          {items.map((k, n) => (
+            <tr data-row={k} style={`--l:${n - 1}`} class:list={{ 'is-tip': n === 0 }}>
+              <th scope="row"><i aria-hidden="true"></i><span>{x.items[k]}<small>{n === 0 ? x.perNote : yearly.includes(k) ? x.yearly : x.once}</small></span></th>
+              {quotes.map((q, i) => (
+                <td>
+                  <input type="text" inputmode="numeric" value={fill(q[k])} placeholder={rtl ? '؟' : '?'} dir="ltr" autocomplete="off" aria-label={`${x.items[k]}: ${x.quotes[i]}`} data-quote={i} data-item={k} />
+                  {n === 0 && <select aria-label={`${x.per} (${x.perNote}): ${x.quotes[i]}`} data-per={i}><option value="user" selected={q.per === 'user'}>{x.perUser}</option><option value="company" selected={q.per === 'company'}>{x.perCompany}</option></select>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </fieldset>
+  </div>
+  <div class="quotes__out">
+    <div class="quotes__chart" data-chart>
+      <h3>{x.chart}</h3>
+      <div class="paid" data-paid>
+        <svg viewBox="0 0 720 300" role="img" tabindex="0" aria-label={x.chartLabel} set:html={paid(two, 720, 300, x)} />
+        <div class="paid__tip" hidden data-paid-tip><strong></strong><p><i class="quotes__key quotes__key--a"></i><b></b><span>{x.quotes[0]}</span></p><p><i class="quotes__key quotes__key--b"></i><b></b><span>{x.quotes[1]}</span></p></div>
+      </div>
+    </div>
+    <div class="quotes__verdict">
+      <h3>{x.result}</h3>
+      <p class="quotes__say" role="status" data-say>{words.main}</p>
+      <ul class="quotes__missing" data-missing hidden={!words.missing.length}>{words.missing.map((m) => <li>{m}</li>)}</ul>
+      <table class="figures quotes__figures">
+        <thead><tr><td></td>{x.quotes.map((q) => <th scope="col">{q}</th>)}</tr></thead>
+        <tbody>
+          <tr><th scope="row">{x.first}</th>{two.map((c, i) => <td data-first={i}>{whole(c.first)}</td>)}</tr>
+          <tr><th scope="row">{x.three}</th>{two.map((c, i) => <td data-three={i}>{whole(c.total)}</td>)}</tr>
+          <tr><th scope="row">{x.under}</th>{([0, 1] as const).map((i) => <td data-under={i}>{under(i)}%</td>)}</tr>
+        </tbody>
+      </table>
+      <p class="claim__files"><button type="button" data-excel hidden>{x.excel}</button></p>
+      <p><a class="btn btn--primary quotes__wa" href={whatsappLink(x.ask)} target="_blank" rel="noopener" data-wa>{x.cta}</a></p>
+    </div>
+  </div>
+  <p class="tool__note">{x.sample}</p>
+</section>
+<script>import '../../scripts/quotes';</script>

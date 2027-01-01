@@ -4,6 +4,7 @@
  *    (with address; serviceType = implementation, customization, migration, integration, support) on every page;
  *  - a WebPage-family node per page (ProfilePage on /about/);
  *  - BreadcrumbList on every non-home page;
+ *  - Service on each service page; WebApplication on the articles that hold a calculator or a test;
  *  - Article on case studies, insights and Odoo guides (image = the page's share image), plus HowTo steps on guides;
  *  - FAQPage only on /faq/.
  * BaseLayout merges the shared nodes with the page's nodes into ONE <script type="application/ld+json">.
@@ -172,6 +173,40 @@ export function howTo(o: { locale: Locale; path: string; name: string; steps: { 
     inLanguage: o.locale,
     isPartOf: { '@id': `${url}#webpage` },
     step: o.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: `${url}#step-${i + 1}` })),
+  };
+}
+
+/** The service a page describes, offered by the one ProfessionalService node. */
+export function service(o: { locale: Locale; path: string; name: string; description: string }): Node {
+  const url = absoluteUrl(o.locale, o.path);
+  return {
+    '@type': 'Service',
+    '@id': `${url}#offer`,
+    name: o.name,
+    serviceType: o.name,
+    description: o.description,
+    url,
+    provider: { '@id': ID.service },
+    areaServed: professionalService(o.locale).areaServed,
+  };
+}
+
+/** A calculator or test the visitor uses on the page itself. Free of charge and without an account. */
+export function webApplication(o: { locale: Locale; path: string; id: string; name: string; description: string }): Node {
+  const url = absoluteUrl(o.locale, o.path);
+  return {
+    '@type': 'WebApplication',
+    '@id': `${url}#tool`,
+    name: o.name,
+    description: o.description,
+    url: `${url}#${o.id}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: o.locale,
+    creator: { '@id': ID.person },
+    isPartOf: { '@id': `${url}#webpage` },
   };
 }
 

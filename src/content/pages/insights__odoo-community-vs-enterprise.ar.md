@@ -7,7 +7,7 @@ og_alt: "أودو Community أو Enterprise من أوس ديوب: الفروق،
 locale: ar
 translationKey: insights/odoo-community-vs-enterprise
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - إصدارات أودو
@@ -19,6 +19,7 @@ figures: true
 breadcrumb: Community أو Enterprise
 related:
   - /ar/insights/odoo-pros-and-cons/
+  - /ar/insights/erp-cost-saudi-arabia/
   - /ar/insights/odoo-freelancer-or-partner/
   - /ar/insights/odoo-zatca-phase-2/
   - /ar/insights/odoo-bank-reconciliation/

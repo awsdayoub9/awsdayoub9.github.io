@@ -104,6 +104,8 @@ const pages = defineCollection({
       body: z.string(),
       whatsapp_label: z.string(),
       email_label: z.string(),
+      /** What the WhatsApp message starts with, when the site's general greeting is too general for the page. */
+      whatsapp_prefill: z.string().optional(),
     }),
     draft: z.boolean().default(false),
     sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),

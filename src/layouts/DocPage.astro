@@ -11,8 +11,9 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Chip from '../components/Chip.astro';
 import { whatsappLink, mailtoLink } from '../config/site';
-import { t, td, bidi, localeUrl, formatDate, isoDate, type Locale } from '../i18n';
-import { webPage, breadcrumbList, article as articleNode, faqPage, ID, type Node, type Crumb } from '../seo/graph';
+import { t, td, bidi, absoluteUrl, localeUrl, formatDate, isoDate, type Locale } from '../i18n';
+import { webPage, breadcrumbList, article as articleNode, faqPage, service, webApplication, ID, type Node, type Crumb } from '../seo/graph';
+import { toolOf } from '../data/tools';
 import { hasTwin as twinOf, parentOf, currentFor, type PageKind, type NavKey } from '../seo/pages';
 import { resolveRelated } from '../seo/related';
 import WhatsApp from '../icons/whatsapp.svg';
@@ -36,7 +37,7 @@ interface Props {
   /** The Markdown body already renders the questions (FAQ page), so the frontmatter block is not repeated. */
   questionsInBody?: boolean;
   related?: string[];
-  cta: { heading: string; body: string; whatsapp_label: string; email_label: string };
+  cta: { heading: string; body: string; whatsapp_label: string; email_label: string; whatsapp_prefill?: string };
   current?: NavKey;
   hasTwin?: boolean;
   /** About page: ProfilePage + og:type profile. */
@@ -58,15 +59,18 @@ const crumbs: Crumb[] = [
 const isArticle = kind === 'article' || kind === 'guide';
 const updatedIso = p.updated ? isoDate(p.updated) : undefined;
 const pubIso = p.pubDate ? isoDate(p.pubDate) : undefined;
+const tool = toolOf(key, locale);
 const graph: Node[] = [
   webPage({
     locale, path: key, name: p.title, description: p.description,
     type: p.profile ? 'ProfilePage' : kind === 'guides' ? 'CollectionPage' : 'WebPage',
     dateModified: updatedIso, datePublished: isArticle ? pubIso : undefined,
-    mainEntityId: p.profile ? ID.person : undefined, breadcrumb: true,
+    mainEntityId: p.profile ? ID.person : kind === 'service' ? `${absoluteUrl(locale, key)}#offer` : undefined, breadcrumb: true,
   }),
   breadcrumbList(locale, key, crumbs),
   ...(isArticle ? [articleNode({ locale, path: key, headline: p.h1, description: p.description, datePublished: pubIso, dateModified: updatedIso, keywords: p.tags })] : []),
+  ...(kind === 'service' ? [service({ locale, path: key, name: p.breadcrumb, description: p.description })] : []),
+  ...(tool ? [webApplication({ locale, path: key, ...tool })] : []),
   ...(kind === 'faq' && p.questions?.length ? [faqPage(locale, key, p.questions)] : []),
   ...(p.extraGraph ?? []),
 ];
@@ -152,7 +156,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
           <h2 id="doc-cta">{p.cta.heading}</h2>
           <p>{bidi(p.cta.body)}</p>
           <div class="docpage__cta-row">
-            <a class="btn btn--primary" href={whatsappLink(c.cta.whatsapp_prefill)} target="_blank" rel="noopener">
+            <a class="btn btn--primary" href={whatsappLink(p.cta.whatsapp_prefill ?? c.cta.whatsapp_prefill)} target="_blank" rel="noopener">
               <WhatsApp class="icon" aria-hidden="true" focusable="false" />
               <span>{p.cta.whatsapp_label}</span><span class="sr-only">{' '}{c.cta.new_tab}</span>
             </a>

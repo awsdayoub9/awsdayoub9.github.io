@@ -1,5 +1,6 @@
 """
-Writes the free forms of the articles to public/downloads/<form>-<locale>.xlsx and .pdf from src/data/forms.json.
+Writes the free forms of the articles to public/downloads/<form>-<locale>.xlsx and .pdf from src/data/forms.json,
+and erp-requirements-<locale>.xlsx from src/data/requirements.json.
 Not part of `astro build`; the files are committed. Needs openpyxl, Google Chrome, and the network for the fonts.
 Usage: python scripts/forms.py [--excel] [form ...]   (--excel leaves the PDFs alone)
 """
@@ -14,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as letter
+from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'downloads'
@@ -67,13 +69,13 @@ class Sheet:
         self.span(1, self.n, UI['company'][self.lang], color=MUTED); self.row += 1
         self.span(1, self.n, text, bold=True, size=18, color=TEAL); self.ws.row_dimensions[self.row].height = 30; self.row += 2
 
-    def line(self, label, height=22, **kw):
-        """A label, then a blank line to write on."""
-        self.cell(1, label, wrap=True, **kw); self.span(2, self.n, border=UNDER)
+    def line(self, label, height=22, over=1, **kw):
+        """A label over the first columns, then a blank line to write on."""
+        self.span(1, over, label, wrap=True, **kw); self.span(over + 1, self.n, border=UNDER)
         self.ws.row_dimensions[self.row].height = height; self.row += 1
 
-    def head(self, fields):
-        for field in fields: self.line(field[self.lang], color=MUTED)
+    def head(self, fields, over=1):
+        for field in fields: self.line(field[self.lang], over=over, color=MUTED)
         self.row += 1
 
     def table(self, columns, rows, link=None):
@@ -110,9 +112,14 @@ class Sheet:
 
 def excel(key, form, lang):
     wb = Workbook(); s = Sheet(wb.active, lang, form['name'][lang], form['columns'])
-    s.title(form['name'][lang]); s.head(form['head'])
+    s.title(form['name'][lang]); s.head(form['head'], 2 if 'claim' in form else 1)
     if 'sides' in form:
         reconcile(s, form)
+    elif 'claim' in form:
+        claim(s, form)
+        b = Sheet(wb.create_sheet(), lang, form['claim']['example'][lang], form['columns'])
+        b.title(f"{form['name'][lang]}: {form['claim']['example'][lang]}")
+        claim(b, form, form['claim']['sample'])
     else:
         first, last, ids = s.table(form['columns'], form['rows'])
         if 'totals' in form:
@@ -137,6 +144,30 @@ def excel(key, form, lang):
     wb.save(OUT / f'{key}-{lang}.xlsx')
 
 
+def claim(s, form, sample=()):
+    """The items of a progress claim, then the way from the work done to the net amount."""
+    c, lang, n = form['claim'], s.lang, s.n
+    s.span(1, n, c['hint'][lang], color=MUTED, size=10); s.row += 1
+    first, last, ids = s.table(form['columns'], max(6, len(sample)) if sample else form['rows'])
+    for r, item in enumerate(sample, first):
+        for col, value in enumerate((item['no'], item[lang], item['unit'][lang], item['qty'], item['price'], None, item['now'], None, item['was']), 1):
+            if value is not None: s.ws.cell(r, col, value)
+    total = s.row
+    s.span(1, 5, c['total'][lang], bold=True, fill=SOFT, border=BOX)
+    for col in range(6, n + 1):
+        key = form['columns'][col - 1]['id']; at = letter(col)
+        value = f'=IF({ids["value"]}{total}=0,0,{ids["todate" if key == "now" else "earlier"]}{total}/{ids["value"]}{total})' if key in ('now', 'was') else f'=SUM({at}{first}:{at}{last})'
+        s.cell(col, value, bold=True, fill=SOFT, border=BOX, fmt=FORMATS['percent' if key in ('now', 'was') else 'money'])
+    s.row += 2
+    at, rate, top = letter(n), letter(n - 1), s.row
+    sums = [f'={at}{total}', f'=-{at}{top}*{rate}{top + 1}', f'={at}{top}+{at}{top + 1}', f'={at}{top + 2}*{rate}{top + 3}', f'={at}{top + 2}+{at}{top + 3}', f'=-{at}{top}*{rate}{top + 5}', f'={at}{top + 4}+{at}{top + 5}']
+    for line, value in zip(c['lines'], sums):
+        strong = line.get('strong', False); fill = SOFT if strong else None
+        s.span(6, n - 2, line[lang], bold=strong, border=BOX, fill=fill)
+        s.cell(n - 1, line.get('rate'), border=BOX, fill='FBF6EA' if 'rate' in line else fill, fmt='[$-409]0.0%', align='center')
+        s.cell(n, value, bold=strong, border=BOX, fill=fill, fmt=FORMATS['money']); s.row += 1
+
+
 def reconcile(s, form):
     """Bank side, book side and the difference between the two."""
     lang, n, amount, ends = s.lang, s.n, letter(s.n), []
@@ -158,6 +189,40 @@ def reconcile(s, form):
     s.signs(form['signs'])
 
 
+def requirements(lang):
+    """The full ERP requirements list with scores for three suppliers. src/scripts/requirements.ts writes the same two sheets with the visitor's choices."""
+    data = json.loads((ROOT / 'src' / 'data' / 'requirements.json').read_text('utf-8')); u = {k: v[lang] for k, v in data['ui'].items()}
+    wb = Workbook(); columns = [{lang: u[k], 'w': w} for k, w in (('no', 6), ('area', 22), ('need', 58), ('weight', 13), ('a', 12), ('b', 12), ('c', 12), ('notes', 30))]
+    s = Sheet(wb.active, lang, u['list'], columns)
+    s.span(1, 8, u['name'], bold=True, size=18, color=TEAL); s.ws.row_dimensions[1].height = 32; s.row = 2
+    s.span(1, 8, u['how'], color=MUTED, wrap=True); s.ws.row_dimensions[2].height = 36; s.row = 4
+    for i, c in enumerate(columns, 1): s.cell(i, c[lang], bold=True, fill=SOFT, border=BOX, align='center', wrap=True)
+    s.ws.row_dimensions[4].height = 28
+    rows = [(g[lang], item) for g in data['groups'] for item in g['items']]
+    for n, (area, item) in enumerate(rows, 1):
+        s.row = 4 + n
+        weight = u['must'] if set(item['for']) == {'m'} else None
+        for col, value in enumerate((n, area, item[lang], weight), 1): s.cell(col, value, border=BOX, wrap=col == 3, fmt=FORMATS['number'] if col == 1 else None, align='center' if col in (1, 4) else None, fill='FBF6EA' if col == 4 else None)
+        for col in (5, 6, 7): s.cell(col, border=BOX, fmt=FORMATS['number'], align='center', fill='FBF6EA')
+        s.cell(8, border=BOX, wrap=True); s.ws.row_dimensions[s.row].height = 32 if len(item[lang]) > 60 else 21
+    last = s.row; s.ws.freeze_panes = 'A5'; s.ws.print_title_rows = '4:4'; s.ws.page_setup.fitToHeight = 0
+    for area, values in ((f'D5:D{last}', f'{u["must"]},{u["nice"]}'), (f'E5:G{last}', '0,1,2,3')):
+        rule = DataValidation(type='list', formula1=f'"{values}"', allow_blank=True, showErrorMessage=True); s.ws.add_data_validation(rule); rule.add(area)
+    b = Sheet(wb.create_sheet(), lang, u['result'], [{'w': 48}, {'w': 20}, {'w': 20}, {'w': 20}])
+    b.span(1, 4, u['result'], bold=True, size=18, color=TEAL); b.ws.row_dimensions[1].height = 32; b.row = 3
+    for i, k in enumerate((None, 'a', 'b', 'c'), 1): b.cell(i, u[k] if k else None, bold=True, fill=SOFT, border=BOX, align='center')
+    at = f"'{u['list']}'!"; w = f'{at}$D$5:$D${last}'
+    lines = [('supplier', None, None), ('score', '=IF(COUNT({v})=0,"",SUMPRODUCT((({w}="{m}")*3+({w}="{n}"))*{v})/(3*(COUNTIF({w},"{m}")*3+COUNTIF({w},"{n}"))))', 'percent'), ('missing', '=SUMPRODUCT(({w}="{m}")*({v}=0)*({v}<>""))', 'number'), ('custom', '=SUMPRODUCT(({w}="{m}")*({v}=1))', 'number'), ('left', '=SUMPRODUCT(({w}="{m}")*({v}=""))', 'number'), ('first', None, 'money'), ('three', None, 'money')]
+    for key, formula, fmt in lines:
+        b.row += 1; b.cell(1, u[key], border=BOX, wrap=True); b.ws.row_dimensions[b.row].height = 24
+        for i, v in enumerate('EFG', 2):
+            b.cell(i, formula and formula.format(v=f'{at}{v}$5:{v}${last}', w=w, m=u['must'], n=u['nice']), border=BOX, fmt=FORMATS[fmt] if fmt else None, align='center', bold=key == 'score', fill=None if formula else 'FBF6EA')
+    b.row += 2; b.span(1, 4, u['read'], color=MUTED, wrap=True); b.ws.row_dimensions[b.row].height = 40
+    b.row += 2; b.span(1, 4, UI['credit'][lang], size=8, color=MUTED, align='center')
+    wb.properties.title = u['name']; wb.properties.creator = 'awsdayoub9.github.io'
+    wb.save(OUT / f'erp-requirements-{lang}.xlsx')
+
+
 # ---------------------------------------------------------------- PDF
 CSS = """
 @page { size: A4 %(orientation)s; margin: 13mm 13mm 11mm; }
@@ -173,12 +238,13 @@ th { background: #E3EFED; font-weight: 600; font-size: 9pt; line-height: 1.25; }
 .cap td { color: #0E5C58; } .end td { background: #E3EFED; font-weight: 600; } .start td { font-weight: 600; } .gap td { border: 0; block-size: 3mm; padding: 0; }
 .notes { display: flex; gap: 3mm; margin-block-start: 5mm; color: #5A6371; } .notes i { flex: 1; border-block-end: .6pt dotted #7E7A70; min-block-size: 7mm; }
 .signs { display: flex; gap: 8mm; margin-block-start: 7mm; } .signs div { flex: 1; text-align: center; font-weight: 600; } .signs small { display: block; color: #5A6371; font-weight: 400; } .signs i { display: block; block-size: 13mm; border-block-end: .6pt solid #7E7A70; }
-footer { margin-block-start: 5mm; text-align: center; font-size: 7.5pt; color: #5A6371; }
+.foot { display: grid; grid-template-columns: 105mm 1fr; gap: 10mm; margin-block-start: 5mm; } .foot td { block-size: 7mm; padding-block: .8mm; } .foot td:last-child { inline-size: 36mm; } .foot .notes { margin-block-start: 0; }
+footer { margin-block-start: 4mm; text-align: center; font-size: 7.5pt; color: #5A6371; }
 section + section { break-before: page; }
 """
 
 
-def page(form, lang, name, columns, rows, sides=None, totals=None, total=None, head=()):
+def page(form, lang, name, columns, rows, sides=None, totals=None, total=None, head=(), lines=()):
     e = html.escape; t = lambda x: e(x[lang])
     out = [f'<section><header><h1>{e(name)}</h1><div class="co"><div>{t(UI["company"])}</div></div></header>']
     if head: out.append('<div class="head">' + ''.join(f'<div><span>{t(h)}</span><i></i></div>' for h in head) + '</div>')
@@ -198,17 +264,19 @@ def page(form, lang, name, columns, rows, sides=None, totals=None, total=None, h
     if total:
         at = next(i for i, c in enumerate(columns) if c.get('id') == total['column'])
         out.append(f'<tr class="sum"><td colspan="{at}">{t(total)}</td><td style="border:.6pt solid #B9B5AA"></td>' + '</tr>')
-    out.append(f'</tbody></table><div class="notes"><span>{t(UI["notes"])}</span><i></i></div>')
-    out.append('<div class="signs">' + ''.join(f'<div>{t(p)}<small>{t(UI["sign"])}</small><i></i></div>' for p in form['signs']) + f'</div><footer>{t(UI["credit"])}</footer></section>')
+    out.append('</tbody></table>')
+    if lines: out.append('<div class="foot"><table>' + ''.join(f'<tr{" class=end" if line.get("strong") else ""}><td>{t(line)}</td><td></td></tr>' for line in lines) + '</table><div>')
+    out.append(f'<div class="notes"><span>{t(UI["notes"])}</span><i></i></div>')
+    out.append('<div class="signs">' + ''.join(f'<div>{t(p)}<small>{t(UI["sign"])}</small><i></i></div>' for p in form['signs']) + '</div>' + ('</div></div>' if lines else '') + f'<footer>{t(UI["credit"])}</footer></section>')
     return ''.join(out)
 
 
 def pdf(key, form, lang):
     name = form['name'][lang]
-    body = page(form, lang, name, form['columns'], form.get('rows', 0), sides=form.get('sides'), totals=form.get('totals'), head=form['head'])
+    body = page(form, lang, name, form['columns'], form.get('printed', form.get('rows', 0)), sides=form.get('sides'), totals=form.get('totals'), head=form['head'], lines=form.get('claim', {}).get('lines', ()))
     if 'second' in form:
         two = form['second']; body += page(form, lang, f"{name}: {two['name'][lang]}", two['columns'], form['rows'], total=two['total'])
-    css = CSS % {'orientation': 'portrait', 'row': '6.2' if 'sides' in form else '8.2' if form['rows'] < 16 else '7.4'}
+    css = CSS % {'orientation': 'landscape' if form.get('landscape') else 'portrait', 'row': '5' if 'claim' in form else '6.2' if 'sides' in form else '8.2' if form['rows'] < 16 else '7.4'}
     doc = f'<!doctype html><html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}"><head><meta charset="utf-8"><title>{html.escape(name)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=block"><style>{css}</style></head><body>{body}</body></html>'
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         src = pathlib.Path(tmp) / 'form.html'; src.write_text(doc, 'utf-8')
@@ -218,7 +286,10 @@ def pdf(key, form, lang):
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     only_excel = '--excel' in sys.argv
-    keys = [a for a in sys.argv[1:] if a != '--excel'] or list(FORMS)
+    keys = [a for a in sys.argv[1:] if a != '--excel'] or [*FORMS, 'erp-requirements']
+    if 'erp-requirements' in keys:
+        keys.remove('erp-requirements')
+        for lang in ('en', 'ar'): requirements(lang)
     jobs = [(k, FORMS[k], lang) for k in keys for lang in ('en', 'ar')]
     for job in jobs: excel(*job)
     if not only_excel:

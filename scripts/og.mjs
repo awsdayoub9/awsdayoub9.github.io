@@ -3,7 +3,8 @@
  *  - public/og/<locale>.png, the cover that every page without a picture of its own uses;
  *  - public/og/<translationKey with "/" as "__">.<locale>.png, which src/seo/og.ts picks up:
  *    the Odoo guides and their hub show the H1 beside the practice screen, photographed from dist/, so run
- *    `npm run build` first; the articles show the H1 and the topic on a sheet of paper.
+ *    `npm run build` first; the articles show the H1 and the topic on a sheet of paper, and a page with an
+ *    interactive tool (TOOL_SHOTS) shows the H1 beside that tool, photographed from dist/ as well.
  * Not part of `astro build`; the PNGs are committed.
  * Usage: node scripts/og.mjs [--covers] [--guides] [--articles] [--playwright <path to node_modules/playwright>]
  *        (no part named: all three)
@@ -44,8 +45,24 @@ const STEPS_DONE = {
   'guides/odoo-basics': 3, 'guides/odoo-crm': 3, 'guides/odoo-sales': 6, 'guides/odoo-purchase': 6,
   'guides/odoo-inventory': 3, 'guides/odoo-invoicing': 8, 'guides/odoo-pos': 3, 'guides/odoo-time-off': 5,
 };
+/** Pages whose picture is their own tool: the part to photograph and what to do on the page before, or a picture drawn earlier. They are drawn with --articles. */
+const TOOL_SHOTS = {
+  'services/odoo-construction': { picture: 'public/images/building.webp', look: 'bare' },
+  'insights/progress-claim': { part: '.claim__paper', wait: '.claim.is-live', look: 'sheet' },
+  'insights/erp-cost-saudi-arabia': { part: '.sea', wait: '.quotes.is-live' },
+  'insights/how-to-choose-erp': {
+    part: '.test__map', wait: '.test.is-live',
+    before: async (page) => {
+      for (const answer of [2, 2, 1, 2, 2, 2, 2, 2]) {
+        await page.locator('.test fieldset:not([hidden]) .test__answer').nth(answer).click();
+        await page.waitForTimeout(500);
+      }
+      await page.waitForTimeout(700);
+    },
+  },
+};
 const dist = path.join(root, 'dist');
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   const route = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   fs.readFile(path.join(dist, route.endsWith('/') ? `${route}index.html` : route), (err, data) => {
@@ -55,10 +72,10 @@ const server = http.createServer((req, res) => {
 });
 const named = ['covers', 'guides', 'articles'].filter((part) => process.argv.includes(`--${part}`));
 const wanted = (part) => !named.length || named.includes(part);
-const pages = publishedPages(root).filter((p) => (wanted('guides') && (p.kind === 'guide' || p.kind === 'guides')) || (wanted('articles') && p.kind === 'article'));
+const pages = publishedPages(root).filter((p) => (wanted('guides') && (p.kind === 'guide' || p.kind === 'guides')) || (wanted('articles') && (p.kind === 'article' || p.key in TOOL_SHOTS)));
 const json = (file) => JSON.parse(fs.readFileSync(path.join(root, 'src', 'i18n', file), 'utf8'));
 
-const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true });
+const browser = await playwright.chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 try {
   for (const locale of wanted('covers') ? ['en', 'ar'] : []) {
     const copy = json(`${locale}.json`);
@@ -100,11 +117,27 @@ try {
     await screen.close();
     return `data:image/png;base64,${shot}`;
   };
+  const tools = await browser.newContext({ viewport: { width: 640, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' });
+  const toolPicture = async (g, { picture, part, wait, before }) => {
+    if (picture) return `data:image/webp;base64,${fs.readFileSync(path.join(root, picture)).toString('base64')}`;
+    const screen = await tools.newPage();
+    await screen.goto(`${origin}${g.locale === 'ar' ? '/ar' : ''}/${g.key}/`);
+    await screen.evaluate(() => document.fonts.ready);
+    await screen.waitForSelector(wait);
+    await screen.locator(part).scrollIntoViewIfNeeded();
+    await before?.(screen);
+    await screen.waitForTimeout(2500);
+    await screen.addStyleTag({ content: '.sticky, .stage__hint, header { display: none !important; }' });
+    const shot = (await screen.locator(part).screenshot({ type: 'png' })).toString('base64');
+    await screen.close();
+    return `data:image/png;base64,${shot}`;
+  };
   const draw = async (g) => {
     const { og, site } = json(`${g.locale}.json`);
     const doc = json(`doc.${g.locale}.json`);
-    const article = g.kind === 'article';
-    const shot = article ? '' : await practiceScreen(g);
+    const tool = TOOL_SHOTS[g.key];
+    const article = g.kind === 'article' && !tool;
+    const shot = tool ? await toolPicture(g, tool) : article ? '' : await practiceScreen(g);
     const card = await cards.newPage();
     await card.goto(template);
     await card.evaluate(({ locale, look, index, name, eyebrow, url, shot }) => {
@@ -116,7 +149,7 @@ try {
       document.getElementById('eyebrow-text').textContent = eyebrow;
       document.getElementById('url').textContent = url;
       if (shot) document.getElementById('shot').src = shot;
-    }, { locale: g.locale, look: article ? 'article' : 'guide', index: article ? doc.insights.topics[g.data.topic] : doc.guides.breadcrumb, name: g.data.h1, eyebrow: site.name, url: og.url, shot });
+    }, { locale: g.locale, look: tool ? `guide tool ${tool.look ?? ''}` : article ? 'article' : 'guide', index: g.kind === 'article' ? doc.insights.topics[g.data.topic] : g.kind === 'service' ? g.data.breadcrumb : doc.guides.breadcrumb, name: g.data.h1, eyebrow: site.name, url: og.url, shot });
     await card.evaluate((shot) => Promise.all([document.fonts.ready, shot && document.getElementById('shot').decode()]), shot);
     const file = path.join(outDir, `${g.key.replace(/\//g, '__')}.${g.locale}.png`);
     await card.screenshot({ path: file, type: 'png' });

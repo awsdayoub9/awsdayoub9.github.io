@@ -7,12 +7,13 @@ og_alt: "أودو للفنادق من أوس ديوب: الحجوزات وخطط
 locale: ar
 translationKey: services/odoo-hotels
 kind: service
-updated: 2026-12-25
+updated: 2027-01-01
 breadcrumb: "الفنادق والضيافة"
 related:
   - /work/hotel-management-system/
   - /services/odoo-customization/
   - /services/odoo-implementation/
+  - /insights/erp-cost-saudi-arabia/
   - /services/pos-restaurants/
   - /services/odoo-support/
 questions:

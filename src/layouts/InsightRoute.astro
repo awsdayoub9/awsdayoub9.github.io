@@ -3,18 +3,30 @@
 import DocRoute from './DocRoute.astro';
 import DocumentCycle from '../components/insights/DocumentCycle.astro';
 import SubscriptionCost from '../components/insights/SubscriptionCost.astro';
+import ProgressClaim from '../components/tools/ProgressClaim.astro';
+import Quotes from '../components/tools/Quotes.astro';
+import ErpTest from '../components/tools/ErpTest.astro';
+import Requirements from '../components/tools/Requirements.astro';
+import { requirements } from '../data/tools/requirements';
 import { td, type Locale } from '../i18n';
 import type { PageEntry } from '../seo/pages';
+import '../styles/paper.css';
 import '../styles/insights.css';
 
 interface Props { locale: Locale; entry: PageEntry }
 const { locale, entry } = Astro.props;
 const x = td(locale).checklist;
 const hasCost = entry.data.translationKey === 'insights/odoo-community-vs-enterprise';
+const isChoice = entry.data.translationKey === 'insights/how-to-choose-erp';
+const extra = hasCost ? [{ slug: 'subscription-cost', text: td(locale).cost.title }] : isChoice ? [{ slug: 'requirements', text: requirements[locale].title }] : [];
 const hasChecklist = /^\s*- \[[ x]\] /m.test(entry.body ?? '');
 ---
-<DocRoute locale={locale} entry={entry} extraSections={hasCost ? [{ slug: 'subscription-cost', text: td(locale).cost.title }] : []}>
+<DocRoute locale={locale} entry={entry} extraSections={extra}>
   {entry.data.translationKey === 'insights/document-cycle' && <DocumentCycle slot="before-body" locale={locale} />}
+  {entry.data.translationKey === 'insights/progress-claim' && <ProgressClaim slot="before-body" locale={locale} />}
+  {entry.data.translationKey === 'insights/erp-cost-saudi-arabia' && <Quotes slot="before-body" locale={locale} />}
+  {isChoice && <ErpTest slot="before-body" locale={locale} />}
+  {isChoice && <Requirements slot="after-body" locale={locale} />}
   {hasCost && <SubscriptionCost slot="after-body" locale={locale} />}
   {hasChecklist && (
     <p slot="after-body" class="ticks" data-checklist data-progress={x.progress} hidden>

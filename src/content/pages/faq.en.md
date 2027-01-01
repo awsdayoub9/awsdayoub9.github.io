@@ -7,10 +7,12 @@ og_alt: "Frequently asked questions before hiring Aws Dayoub for an Odoo project
 locale: en
 translationKey: faq
 kind: faq
-updated: 2026-12-25
+updated: 2027-01-01
 breadcrumb: "FAQ"
 related:
   - /insights/odoo-freelancer-or-partner/
+  - /insights/how-to-choose-erp/
+  - /insights/erp-cost-saudi-arabia/
   - /how-i-work/
   - /services/odoo-migration/
   - /services/odoo-support/
@@ -79,7 +81,7 @@ Odoo 14 to 19. Migration work has taken databases and custom modules from 14 to 
 
 ### Do you work with Odoo Community or Enterprise?
 
-Whichever edition you hold or intend to buy; the edition is settled at discovery rather than assumed. It matters because the edition decides which apps are available out of the box, and therefore how much falls to configuration and how much to custom development, so the specification is written against the edition you will actually run. The method does not change with the edition: standard first, custom code only for recorded gaps. [Odoo Community or Enterprise](/insights/odoo-community-vs-enterprise/) sets out what each includes and what it costs.
+Whichever edition you hold or intend to buy; the edition is settled at discovery rather than assumed. It matters because the edition decides which apps are available out of the box, and therefore how much falls to configuration and how much to custom development, so the specification is written against the edition you will actually run. The method does not change with the edition: standard first, custom code only for recorded gaps. [Odoo Community or Enterprise](/insights/odoo-community-vs-enterprise/) sets out what each includes and what it costs, and [what an ERP costs in Saudi Arabia](/insights/erp-cost-saudi-arabia/) lists the rest of the bill.
 
 ## Saudi and Gulf specifics
 

@@ -42,6 +42,15 @@ src/
   components/insights/      interactive parts of the articles: the document cycle, the three-way match, the subscription cost
   data/document-cycle.ts, forms.json, odoo-prices.ts   what those parts show, and the free forms
   scripts/insights.ts, styles/insights.css   loaded by the articles only; three-way-match.ts and subscription.ts hold the arithmetic
+  components/tools/         the large interactive tools: the site game and the progress claim (services/odoo-construction,
+                            insights/progress-claim), the two quotes (insights/erp-cost-saudi-arabia), the test and the
+                            requirements list (insights/how-to-choose-erp). Each shows a finished example without JavaScript
+  data/tools/, data/requirements.json   their copy and figures, both languages side by side
+  scripts/stage/            the 3D building of the site game, drawn with WebGL 2 and no library; `public/images/building.webp`
+                            is the still picture shown without it
+  scripts/progress-claim.ts, erp-cost.ts, requirements.ts   the arithmetic, shared by the page and the browser code
+  scripts/berg.ts, sea.ts, chaos.ts, xlsx.ts   the icebergs, the map of the test, and the Excel writer
+  styles/tools.css, paper.css   loaded only by the pages that hold a tool
   seo/graph.ts              the single source of every JSON-LD node
   seo/pages.ts, routes.ts, related.ts, rss.ts   page lookups, getStaticPaths helpers, related links, RSS
   seo/og.ts                 share image of a page: public/og/<translationKey with "/" as "__">.<locale>.png, else the cover
@@ -49,6 +58,7 @@ src/
   layouts/BaseLayout.astro  document shell (head, one JSON-LD graph, header, footer, sticky bar)
   layouts/DocPage.astro     the shared document layout used by every page kind
   layouts/DocRoute.astro    renders one `pages` entry through DocPage
+  layouts/ServiceRoute.astro   one service page, and its tool if it has one
   layouts/InsightRoute.astro, InsightsIndex.astro   one article, and the index that groups them by topic
   layouts/EngagementPage.astro, HomePage.astro
   layouts/GuideRoute.astro, GuidesIndex.astro   one Odoo guide, and the hub that lists them
@@ -105,7 +115,7 @@ One Markdown file per page per locale in `src/content/pages/`, named `<translati
 | `breadcrumb` | string | Short label in the breadcrumb trail and the running title in the margin. |
 | `related` | string[] | Locale-independent paths (`/services/odoo-support/`); rendered as a ruled row with each target's own H1; missing targets are skipped. |
 | `questions` | `{q, a}[]` | Rendered as independent `<details>`; on the `faq` kind they feed the FAQPage schema while the Markdown body's own `### question?` sections become the `<details>`. |
-| `cta` | `{heading, body, whatsapp_label, email_label}` | The closing CTA row (WhatsApp primary + email). |
+| `cta` | `{heading, body, whatsapp_label, email_label, whatsapp_prefill?}` | The closing CTA row (WhatsApp primary + email). `whatsapp_prefill` is the message WhatsApp opens with; without it, the site's general one. |
 | `draft` | boolean, default `false` | `true` removes the page from routes, sitemap, RSS, navigation and related links. |
 | `sources` | `{label, url}[]` | Articles: numbered source list. |
 
@@ -136,11 +146,16 @@ What an article can hold besides text:
   same order.
 - A free form: describe it in `src/data/forms.json`, run `python scripts/forms.py <form>`, and link to
   `/downloads/<form>-<locale>.xlsx` and `.pdf`.
-- `InsightRoute.astro` adds the document cycle and the subscription cost to the one article each belongs to. Both show
-  a finished example without JavaScript.
-- Odoo's own subscription prices are written in three places that must change together, with their date:
-  `src/data/odoo-prices.ts`, `cost.lead` in `doc.<locale>.json`, and the table of
-  `insights__odoo-community-vs-enterprise.<locale>.md`.
+- `InsightRoute.astro` adds each interactive part to the one article it belongs to. All of them show a finished example
+  without JavaScript.
+- The requirements list: edit `src/data/requirements.json`, then run `python scripts/forms.py erp-requirements`, so the
+  page and the Excel file keep saying the same.
+- The limits of the test (how many points mean "not yet", "accounting software" or "yes") are `limits` in
+  `src/data/tools/erp-test.ts`.
+- Odoo's own subscription prices are written in five places that must change together, with their date:
+  `src/data/odoo-prices.ts`, `cost.lead` in `doc.<locale>.json`, and the tables of
+  `insights__odoo-community-vs-enterprise.<locale>.md`, `insights__odoo-pros-and-cons.<locale>.md` and
+  `insights__erp-cost-saudi-arabia.<locale>.md` (which also holds the prices of other vendors).
 
 ## The Odoo guides
 

@@ -7,7 +7,7 @@ og_alt: "مميزات وعيوب أودو من أوس ديوب: نقاط الق�
 locale: ar
 translationKey: insights/odoo-pros-and-cons
 kind: article
-updated: 2026-12-25
+updated: 2027-01-01
 pubDate: 2026-12-25
 tags:
   - أودو
@@ -18,6 +18,8 @@ topic: choosing
 figures: true
 breadcrumb: المميزات والعيوب
 related:
+  - /ar/insights/how-to-choose-erp/
+  - /ar/insights/erp-cost-saudi-arabia/
   - /ar/insights/odoo-community-vs-enterprise/
   - /ar/insights/odoo-freelancer-or-partner/
   - /ar/insights/configuration-before-customisation/

@@ -14,6 +14,7 @@
 /* ---------- home additions ---------- */
 .service__more { margin-block-start: var(--s-3); }
 .service__more .btn--text { min-block-size: 2.25rem; }
+.service__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: 0; }
 .faq-list + .after-grid { margin-block-start: var(--s-4); }
 
 /* ---------- document page frame ---------- */

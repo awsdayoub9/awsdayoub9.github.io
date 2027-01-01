@@ -139,6 +139,45 @@
     "check": { "en": "Difference (must be zero)", "ar": "الفرق (يجب أن يكون صفرا)" },
     "signs": [{ "en": "Prepared by", "ar": "أعدها" }, { "en": "Reviewed by", "ar": "راجعها" }]
   },
+  "progress-claim": {
+    "name": { "en": "Progress claim", "ar": "مستخلص أعمال مقاولات" },
+    "head": [
+      { "en": "Claim no.", "ar": "رقم المستخلص" }, { "en": "Period covered", "ar": "الفترة المشمولة" },
+      { "en": "Project", "ar": "المشروع" }, { "en": "Contract no. and date", "ar": "رقم العقد وتاريخه" },
+      { "en": "Owner", "ar": "المالك" }, { "en": "Consultant", "ar": "الاستشاري" }
+    ],
+    "columns": [
+      { "en": "Item no.", "ar": "رقم البند", "w": 8 }, { "en": "Description", "ar": "وصف البند", "w": 34 }, { "en": "Unit", "ar": "الوحدة", "w": 8 },
+      { "en": "Contract quantity", "ar": "كمية العقد", "w": 11, "type": "number", "id": "qty" }, { "en": "Unit price", "ar": "سعر الوحدة", "w": 12, "type": "money", "id": "price" },
+      { "en": "Value in the contract", "ar": "القيمة في العقد", "w": 16, "type": "money", "formula": "{qty}*{price}", "id": "value" },
+      { "en": "% to date", "ar": "المنجز حتى تاريخه %", "w": 11, "type": "percent", "id": "now" }, { "en": "Value to date", "ar": "القيمة حتى تاريخه", "w": 16, "type": "money", "formula": "N({value})*{now}", "id": "todate" },
+      { "en": "% earlier", "ar": "السابق %", "w": 10, "type": "percent", "id": "was" }, { "en": "Earlier value", "ar": "القيمة السابقة", "w": 16, "type": "money", "formula": "N({value})*{was}", "id": "earlier" },
+      { "en": "This claim", "ar": "هذا المستخلص", "w": 16, "type": "money", "formula": "N({todate})-N({earlier})", "id": "work" }
+    ],
+    "rows": 20,
+    "printed": 12,
+    "landscape": true,
+    "claim": {
+      "total": { "en": "Total", "ar": "الإجمالي" },
+      "lines": [
+        { "en": "Work in this claim", "ar": "أعمال هذا المستخلص" },
+        { "en": "Less: recovery of the advance payment", "ar": "يخصم: استرداد الدفعة المقدمة", "rate": 0.1 },
+        { "en": "Taxable amount", "ar": "المبلغ الخاضع للضريبة", "strong": true },
+        { "en": "VAT", "ar": "ضريبة القيمة المضافة", "rate": 0.15 },
+        { "en": "Total of the tax invoice", "ar": "إجمالي الفاتورة الضريبية", "strong": true },
+        { "en": "Less: retention", "ar": "يخصم: الضمان المحتجز", "rate": 0.1 },
+        { "en": "Net payable", "ar": "صافي المستحق", "strong": true }
+      ],
+      "hint": { "en": "Type in the blank cells only. Change the three rates to those of your contract.", "ar": "اكتبوا في الخلايا الفارغة فقط، وغيروا النسب الثلاث إلى نسب عقدكم." },
+      "example": { "en": "Example", "ar": "مثال" },
+      "sample": [
+        { "no": "1", "en": "Reinforced concrete for foundations", "ar": "خرسانة مسلحة للأساسات", "unit": { "en": "m³", "ar": "م³" }, "qty": 420, "price": 950, "now": 1, "was": 1 },
+        { "no": "2", "en": "Reinforced concrete for columns and slabs", "ar": "خرسانة مسلحة للأعمدة والأسقف", "unit": { "en": "m³", "ar": "م³" }, "qty": 880, "price": 1250, "now": 0.5, "was": 0.25 },
+        { "no": "3", "en": "Block walls, 20 cm", "ar": "مباني بلوك سماكة 20 سم", "unit": { "en": "m²", "ar": "م²" }, "qty": 3100, "price": 95, "now": 0.1, "was": 0 }
+      ]
+    },
+    "signs": [{ "en": "Contractor", "ar": "المقاول" }, { "en": "Consultant", "ar": "الاستشاري" }, { "en": "Owner", "ar": "المالك" }]
+  },
   "_ui": {
     "company": { "en": "Company name", "ar": "اسم الشركة" },
     "vat_no": { "en": "VAT number", "ar": "الرقم الضريبي" },

@@ -7,11 +7,12 @@ og_alt: "Odoo services by Aws Dayoub: implementation, customisation, migration a
 locale: en
 translationKey: services
 kind: hub
-updated: 2026-12-25
+updated: 2027-01-01
 breadcrumb: Services
 related:
   - /services/odoo-pos/
   - /services/odoo-hotels/
+  - /services/odoo-construction/
   - /odoo-syria/
   - /insights/
   - /services/odoo-implementation/
@@ -55,6 +56,10 @@ Choose this when a restaurant, café or shop needs a working till: the touch ter
 ## Hotels and hospitality: the front office inside the ERP
 
 A hotel is where implementation and customisation meet: the back office runs on standard Odoo, while reservations, rate plans, guest folios, outlet charges and the night audit are built as custom modules around how the front desk works. I have delivered that once, for a hotel where it runs in production. Read about [Odoo for hotels and hospitality](/services/odoo-hotels/).
+
+## Contracting: every number belongs to a project
+
+A contractor runs the work by project, not by month: a budget for each item, a purchase order that should be compared with it before it goes out, and a progress claim that becomes an invoice. Standard Odoo covers purchasing, stock and accounting, and what belongs to contracting is built on top. On [Odoo for contracting](/services/odoo-construction/) there is a three-dimensional building whose purchases you approve yourself, and you see what happens to the profit.
 
 ## What every engagement includes
 

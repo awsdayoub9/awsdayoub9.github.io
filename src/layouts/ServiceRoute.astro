@@ -1,0 +1,13 @@
+---
+/** One service page: DocRoute plus the interactive piece of the services that have one. */
+import DocRoute from './DocRoute.astro';
+import SiteGame from '../components/tools/SiteGame.astro';
+import type { Locale } from '../i18n';
+import type { PageEntry } from '../seo/pages';
+
+interface Props { locale: Locale; entry: PageEntry }
+const { locale, entry } = Astro.props;
+---
+<DocRoute locale={locale} entry={entry}>
+  {entry.data.translationKey === 'services/odoo-construction' && <SiteGame slot="before-body" locale={locale} />}
+</DocRoute>
