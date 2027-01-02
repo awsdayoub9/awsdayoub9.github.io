@@ -1,0 +1,43 @@
+---
+/**
+ * A small company in 3D beside the hero text. Selling one item moves the stock, the invoice and the journal entry in front of the
+ * visitor; with the system switched off, the book and the shelf part ways. Without JavaScript the picture remains;
+ * without WebGL 2 or a graphics card the picture stays and the figures still work. The hero grid places the two parts.
+ */
+import { t, type Locale } from '../../i18n';
+import { figure, opening } from '../../data/company';
+import '../../styles/company.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const x = t(locale).company;
+const spots = ['shop', 'store', 'office', 'hub'] as const;
+---
+<div class="company" data-company={JSON.stringify(x)}>
+  <div class="company__show">
+    <div class="company__stage" data-stage>
+      <noscript><picture><source srcset="/images/company-dark.webp" media="(prefers-color-scheme: dark)" /><img class="company__poster" src="/images/company-light.webp" width="1280" height="1000" alt={x.picture} /></picture></noscript>
+      <canvas class="company__canvas" role="img" tabindex="0" aria-label={x.picture} hidden></canvas>
+      <div class="company__tags" aria-hidden="true">
+        {spots.map((spot) => <span class:list={['company__tag', { 'company__tag--hub': spot === 'hub' }]} data-spot={spot}>{x.tags[spot]}{spot !== 'hub' && <b></b>}</span>)}
+      </div>
+      <p class="company__hint" aria-hidden="true" data-hint><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4" /><path d="m9 13-3 3 3 3" /></svg>{x.hint}</p>
+      <button class="company__pause" type="button" aria-label={x.pause} data-pause hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="company__pause-on" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="company__pause-off" d="M8 5v14l11-7z" /></svg></button>
+    </div>
+    <p class="company__say" data-say>{x.say.start}</p>
+    <div class="company__acts">
+      <button class="btn company__sell" type="button" data-act="sell">{x.sell}</button>
+      <button class="btn btn--outline" type="button" data-act="buy">{x.buy}</button>
+      <button class="company__switch" type="button" role="switch" aria-checked="true" data-act="system"><i aria-hidden="true"></i>{x.system}</button>
+    </div>
+  </div>
+  <div class="company__ledger">
+    <ol class="company__steps" data-steps>{x.sale.map((name) => <li>{name}</li>)}</ol>
+    <p class="company__note">{x.note}</p>
+    <table class="company__entry">
+      <caption>{x.entry}</caption>
+      <tbody data-entry>{opening.map(([side, account, amount]) => <tr class={`is-${side}`}><td>{x[side]}</td><th scope="row">{x.accounts[account]}</th><td>{figure(amount)}</td></tr>)}</tbody>
+    </table>
+  </div>
+</div>
+<script>import '../../scripts/living-company';</script>

@@ -1,0 +1,25 @@
+---
+/** Right after the opening: the face and the facts of the person behind it. The full story is the About page. */
+import { t, type Locale } from '../../i18n';
+import { pageLink } from '../../seo/pages';
+import Portrait from '../Portrait.astro';
+import Arrow from '../../icons/arrow.svg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = t(locale).facts;
+const more = await pageLink(locale, 'about');
+---
+<section id="about" class="me" aria-labelledby="about-h2">
+  <div class="doc me__grid">
+    <Portrait alt={f.portrait_alt} class="me__portrait" />
+    <div class="me__text">
+      <h2 id="about-h2">{f.h2}</h2>
+      <p class="me__lead">{f.text}</p>
+      <ul class="me__facts" aria-label={f.aria_label}>
+        {f.items.map((item) => <li>{item}</li>)}
+      </ul>
+      {more && <p><a class="btn btn--text" href={more}>{f.more}<Arrow class="icon icon-dir" aria-hidden="true" focusable="false" /></a></p>}
+    </div>
+  </div>
+</section>

@@ -4,6 +4,7 @@ import { site, mailtoLink } from '../config/site';
 import { t, tk, localeUrl, fill, type Locale } from '../i18n';
 import { navItems, pageLink } from '../seo/pages';
 import LangSwitch from './LangSwitch.astro';
+import Mark from '../icons/mark.svg';
 
 interface Props { locale: Locale; path?: string; langSwitchHref?: string; hasTwin?: boolean }
 const { locale, path = '', langSwitchHref, hasTwin = true } = Astro.props;
@@ -19,6 +20,7 @@ const posHref = await pageLink(locale, 'services/odoo-pos');
     <div class="footer__top">
       <div>
         <a href={localeUrl(locale)} class="wordmark" aria-label={c.site.wordmark_aria}>
+          <Mark class="mark" aria-hidden="true" focusable="false" />
           <span>{c.site.name}</span>
           <span class="mono" aria-hidden="true">{c.site.wordmark_eyebrow}</span>
         </a>

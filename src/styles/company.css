@@ -1,0 +1,90 @@
+/* The living company beside the hero text: the picture with its labels, the controls, and under both columns the steps and the entry. */
+.company { display: contents; }
+.company__show { min-inline-size: 0; }
+.company__stage { position: relative; aspect-ratio: 1.08; max-inline-size: 44rem; margin-inline: auto; scroll-margin-block-start: var(--header-h); }
+.company__canvas, .company__poster {
+  position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0;
+  mask: linear-gradient(#000 84%, transparent), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-composite: intersect;
+}
+.company__canvas { touch-action: pan-y; cursor: grab; }
+.company__canvas.is-held { cursor: grabbing; }
+.company__canvas[hidden] { display: none; }
+.company__poster { object-fit: contain; }
+/* the prepared picture was taken at this shape, so the labels fall on the right places */
+.company.is-flat .company__stage { aspect-ratio: 1.28; max-block-size: none; }
+
+/* labels over the picture */
+.company__tags { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.company.is-live .company__tags { opacity: 1; }
+.company__tag {
+  position: absolute; left: 0; top: 0; display: flex; gap: .5rem; padding: .25rem .625rem; white-space: nowrap;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--hairline); border-radius: var(--r-1); box-shadow: 0 4px 14px rgb(0 0 0 / .1);
+  font-size: var(--fs-small); line-height: 1.45;
+}
+.company__tag b { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.company__tag.is-bad { border-color: var(--rust); }
+.company__tag.is-bad b { color: var(--rust); }
+.company__tag--hub { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); font-weight: var(--fw-medium); transition: opacity .4s; }
+.company.is-off .company__tag--hub { opacity: 0; }
+.company__hint { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: flex; align-items: center; gap: var(--s-2); color: var(--muted); font-size: var(--fs-label); pointer-events: none; transition: opacity .4s; }
+.company__hint.is-seen { opacity: 0; }
+.company__hint[hidden] { display: none; }
+.company__pause { position: absolute; inset-block-start: -.75rem; inset-inline-end: 0; inline-size: 2.75rem; block-size: 2.75rem; display: grid; place-content: center; background: none; border: 1px solid transparent; border-radius: var(--r-1); color: var(--muted); cursor: pointer; }
+.company__pause:hover { border-color: var(--border); color: var(--text); }
+.company__pause[hidden] { display: none; }
+.company__pause:not(.is-resting) .company__pause-off, .company__pause.is-resting .company__pause-on { display: none; }
+
+/* what is happening, and the three things to try */
+.company__say { display: grid; align-content: center; min-block-size: 3em; text-align: center; font-weight: var(--fw-medium); line-height: 1.5; text-wrap: balance; }
+.company__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-3); }
+.company__sell { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.company__sell:hover { background: var(--accent); color: var(--accent-contrast); }
+.company__switch { display: inline-flex; align-items: center; gap: .625rem; min-block-size: 2.75rem; padding-inline: var(--s-2); background: none; border: 0; color: var(--text); font: inherit; font-size: var(--fs-small); font-weight: var(--fw-medium); cursor: pointer; }
+.company__switch i { position: relative; inline-size: 2.75rem; block-size: 1.5rem; border-radius: 1rem; background: var(--border); transition: background .25s; }
+.company__switch i::after { content: ""; position: absolute; inset-block-start: .1875rem; inset-inline-start: .1875rem; inline-size: 1.125rem; block-size: 1.125rem; border-radius: 50%; background: var(--surface); transition: inset-inline-start .25s; }
+.company__switch[aria-checked="true"] i { background: var(--accent); }
+.company__switch[aria-checked="true"] i::after { inset-inline-start: 1.4375rem; }
+
+/* the same event in the books */
+.company__ledger { display: grid; gap: var(--s-4) var(--s-6); border-block-start: 1px solid var(--hairline); padding-block-start: var(--s-4); }
+.company__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); align-content: start; color: var(--muted); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.35; }
+.company__steps li::before { content: ""; display: block; block-size: 4px; margin-block-end: var(--s-2); border-radius: 2px; background: linear-gradient(var(--step, transparent), var(--step, transparent)) no-repeat left / 0 100%, var(--hairline); transition: background-size .45s cubic-bezier(.2, .8, .2, 1); }
+[dir="rtl"] .company__steps li::before { background-position: right; }
+.company__steps .is-done { --step: var(--accent); color: var(--text); }
+.company__steps .is-lost { --step: var(--rust); color: var(--rust); text-decoration: line-through; text-decoration-thickness: 1px; }
+.company__steps .is-done::before, .company__steps .is-lost::before { background-size: 100% 100%, auto; }
+.company__entry { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.company__entry caption { text-align: start; color: var(--muted); font-size: var(--fs-label); padding-block-end: var(--s-1); }
+/* five rows always: the page must not move when the entry is posted */
+.company__entry tbody { display: block; min-block-size: 10rem; }
+.company__entry tr { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 3.25rem; min-block-size: 2rem; align-items: center; border-block-start: 1px solid var(--hairline); animation: entry .4s backwards; }
+.company__entry :is(th, td) { padding: 0; text-align: start; font-weight: 400; }
+.company__entry td:first-child { color: var(--muted); }
+.company__entry td:last-child { font-weight: var(--fw-medium); text-align: right; }
+.company__entry .is-credit th { padding-inline-start: var(--s-5); color: var(--muted); }
+@keyframes entry { from { opacity: 0; transform: translateY(6px); } }
+.company__note { color: var(--muted); font-size: var(--fs-small); max-inline-size: 60ch; }
+
+@media (max-width: 999px) {
+  .company__tag { padding: .125rem .4375rem; gap: .3125rem; font-size: var(--fs-label); }
+  .company__ledger { max-inline-size: 44rem; inline-size: 100%; margin-inline: auto; }
+}
+@media (min-width: 600px) { .company__stage { aspect-ratio: 1.28; } }
+@media (max-width: 479px) {
+  .company__acts .btn { flex: 1 1 auto; justify-content: center; padding-inline: var(--s-3); }
+  .company__steps { font-size: var(--fs-label); }
+}
+@media (min-width: 1000px) {
+  /* the picture may reach past the text column, towards the edge of the window */
+  .company__show { margin-inline-end: calc(-1 * clamp(0px, (100vw - var(--container)) / 2 - 1rem, 8rem)); }
+  .company__stage { inline-size: 100%; max-inline-size: none; max-block-size: calc(100svh - 14.5rem); min-block-size: 22rem; }
+  .company__ledger { grid-column: 1 / -1; grid-template: auto 1fr / subgrid; }
+  .company__entry { grid-area: 1 / 2 / span 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company__tag.is-new b { animation: figure .5s; }
+  @keyframes figure { 30% { transform: scale(1.25); color: var(--accent); } }
+}
+/* without JavaScript the picture stays, and nothing that could not be used */
+@media (scripting: none) { .company__hint, .company__tags, .company__say, .company__acts, .company__ledger { display: none; } }
+@media print { .company { display: none; } }

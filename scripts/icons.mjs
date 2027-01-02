@@ -1,55 +1,41 @@
 /**
- * Generates the favicon set from an "AD" monogram set in Source Serif 4 (600), converted to
- * vector paths with opentype.js so the SVG needs no font at runtime.
+ * Generates the favicon set from the site's mark, src/icons/mark.svg:
  *
- *   public/favicon.svg          vector, any size (teal square, paper-coloured monogram)
+ *   public/favicon.svg          vector, any size (teal square, paper-coloured mark, brass point)
  *   public/favicon.ico          16 / 32 / 48 px (48 is the size Google Search asks for)
  *   public/icon-192.png         PWA + Android
- *   public/icon-512.png         PWA splash / large
+ *   public/icon-512.png         PWA splash / large, and the logo in the structured data
  *   public/apple-touch-icon.png 180 px
  *
- * Usage: node scripts/icons.mjs [path/to/SourceSerif4-600.ttf]
- * The TTF is only needed at generation time; a static TrueType file of the weight-600 face works
- * (Google Fonts serves one for the request `css2?family=Source+Serif+4:wght@600` with a non-browser
- * user agent). The generated SVG is committed, so the build never needs the font.
+ * Usage: npm run icons. The files are committed, so the build never runs this.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import pngToIco from 'png-to-ico';
-import opentype from 'opentype.js';
 
 const root = process.cwd();
 const pub = path.join(root, 'public');
-const ttf = process.argv[2];
-if (!ttf || !fs.existsSync(ttf)) {
-  console.error('icons: pass the path to a Source Serif 4 weight-600 .ttf file');
-  process.exit(1);
-}
-
 const ACCENT = '#0E5C58';   // --accent (light theme); reads on light and dark backgrounds alike
 const PAPER = '#F6F5F1';    // --bg
+const BRASS = '#E5BE66';    // the last point, light enough for the teal square
 
-// 64-unit canvas. Rounded square, monogram centred optically (serif caps sit slightly high).
-const buf = fs.readFileSync(ttf);
-const font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-const text = 'AD';
-const size = 38;                       // cap height ≈ 0.66 em → ~25 units tall
-const glyphPath = font.getPath(text, 0, 0, size, { kerning: true, letterSpacing: -0.04 });
-const bb = glyphPath.getBoundingBox();
-const w = bb.x2 - bb.x1;
-const h = bb.y2 - bb.y1;
-const dx = (64 - w) / 2 - bb.x1;
-const dy = (64 - h) / 2 - bb.y1 + 0.5;
-const d = font.getPath(text, dx, dy, size, { kerning: true, letterSpacing: -0.04 }).toPathData(2);
+const mark = fs.readFileSync(path.join(root, 'src', 'icons', 'mark.svg'), 'utf8');
+const stroke = mark.match(/<path[^>]*\sd="([^"]+)"/)[1];
+const [start, end] = [...mark.matchAll(/<circle[^>]*\scx="([\d.]+)"\s+cy="([\d.]+)"/g)];
 
+// The mark a little smaller than the square and a little heavier than on the page, for 16 px.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="12" fill="${ACCENT}"/>
-<path fill="${PAPER}" d="${d}"/>
+<g transform="translate(9.2 5.2) scale(.82)">
+<path d="${stroke}" fill="none" stroke="${PAPER}" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="${start[1]}" cy="${start[2]}" r="6" fill="${PAPER}"/>
+<circle cx="${end[1]}" cy="${end[2]}" r="7" fill="${BRASS}"/>
+</g>
 </svg>
 `;
 fs.writeFileSync(path.join(pub, 'favicon.svg'), svg);
-console.log(`icons: favicon.svg ${svg.length} bytes (monogram bbox ${w.toFixed(1)}×${h.toFixed(1)})`);
+console.log(`icons: favicon.svg ${svg.length} bytes`);
 
 const png = (px) => sharp(Buffer.from(svg), { density: 384 }).resize(px, px).png().toBuffer();
 const ico = await pngToIco([await png(16), await png(32), await png(48)]);

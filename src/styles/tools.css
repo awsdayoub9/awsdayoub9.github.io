@@ -1,8 +1,8 @@
 /* The interactive tools: the 3D building and its game, the progress claim, the cost iceberg, the ERP test and the requirements list. Logical properties only. */
 
-:root { --rust: #A93A17; --rust-soft: #F8E4DC; --xl: #1F6E43; --xl-soft: #E4F0E8; }
-:root[data-theme="dark"] { --rust: #F08A66; --rust-soft: #3A1E15; --xl: #6CC193; --xl-soft: #17281F; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --rust: #F08A66; --rust-soft: #3A1E15; --xl: #6CC193; --xl-soft: #17281F; } }
+:root { --rust-soft: #F8E4DC; --xl: #1F6E43; --xl-soft: #E4F0E8; }
+:root[data-theme="dark"] { --rust-soft: #3A1E15; --xl: #6CC193; --xl-soft: #17281F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --rust-soft: #3A1E15; --xl: #6CC193; --xl-soft: #17281F; } }
 
 /* ---------- shared ---------- */
 .tool { margin-block-end: var(--s-8); scroll-margin-block-start: calc(var(--header-h) + var(--s-4)); }

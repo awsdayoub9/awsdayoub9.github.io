@@ -1,0 +1,18 @@
+---
+/**
+ * Aws in front of the mark, the head a little above the panel. The two files are sharpened each for its own size (see
+ * README, "Portrait"), so they are served as they are and not resized by the build.
+ */
+import small from '../assets/aws-dayoub-720.webp';
+import large from '../assets/aws-dayoub-1080.webp';
+import Mark from '../icons/mark.svg';
+
+interface Props { alt: string; class?: string; loading?: 'lazy' | 'eager' }
+const { alt, class: name, loading = 'lazy' } = Astro.props;
+---
+<div class:list={['portrait', name]}>
+  <div class="portrait__panel"><Mark class="mark portrait__mark" aria-hidden="true" focusable="false" /></div>
+  <div class="portrait__cut">
+    <img src={small.src} srcset={`${small.src} ${small.width}w, ${large.src} ${large.width}w`} sizes="(min-width: 900px) 369px, 332px" width={large.width} height={large.height} alt={alt} loading={loading} decoding="async" />
+  </div>
+</div>

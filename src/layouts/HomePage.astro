@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import FactsStrip from '../components/sections/FactsStrip.astro';
+import AboutMe from '../components/sections/AboutMe.astro';
 import Situations from '../components/sections/Situations.astro';
 import Services from '../components/sections/Services.astro';
 import Process from '../components/sections/Process.astro';
@@ -25,7 +25,7 @@ const graph = [
 ---
 <BaseLayout locale={locale} title={c.seo.home.title} description={c.seo.home.description} path="" ogType="profile" ogAlt={c.seo.home.og_alt} graph={graph}>
   <Hero locale={locale} />
-  <FactsStrip locale={locale} />
+  <AboutMe locale={locale} />
   <Situations locale={locale} />
   <Services locale={locale} />
   <Process locale={locale} />

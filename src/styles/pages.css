@@ -1,11 +1,11 @@
 /* Phase 2 — document pages (DocPage), work index, insights, chrome additions. Logical properties only. */
 
 /* ---------- header: seven items must fit between 1000 and 1200px ---------- */
-/* The decorative wordmark eyebrow (aria-hidden) gives way here so the CTA keeps to one line. */
 @media (min-width: 1000px) and (max-width: 1199px) {
-  .site-nav a { padding-inline: .5rem; }
+  .site-header > .doc { gap: var(--s-3); }
+  .site-nav a { padding-inline: .4375rem; font-size: .875rem; }
   .header-end { gap: var(--s-1); }
-  .wordmark .mono { display: none; }
+  .header-cta { padding-inline: 1rem; }
 }
 
 /* ---------- engagement attribution (home summary + detail page) ---------- */
@@ -27,6 +27,11 @@
 .docpage__meta { color: var(--muted); margin-block-start: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 .docpage__meta a { color: var(--text); }
 .docpage__tags { margin-block-start: var(--s-4); }
+.docpage__head--portrait .portrait { inline-size: 17rem; margin-block-start: var(--s-6); }
+@media (min-width: 900px) {
+  .docpage__head--portrait { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; column-gap: var(--s-7); }
+  .docpage__head--portrait .portrait { grid-area: 1 / 2 / span 2; margin-block-start: 0; }
+}
 .docpage__body { counter-reset: doc-h2; min-inline-size: 0; }
 
 /* ---------- table of contents (guides, long articles) ---------- */

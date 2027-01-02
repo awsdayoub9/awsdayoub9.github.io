@@ -1,6 +1,7 @@
 /**
  * Renders the share images (1200x630) from scripts/og-template.html with Playwright + system Chrome:
- *  - public/og/<locale>.png, the cover that every page without a picture of its own uses;
+ *  - public/og/<locale>.png, the cover that every page without a picture of its own uses: the mark and the name
+ *    beside the living company of the home page;
  *  - public/og/<translationKey with "/" as "__">.<locale>.png, which src/seo/og.ts picks up:
  *    the Odoo guides and their hub show the H1 beside the practice screen, photographed from dist/, so run
  *    `npm run build` first; the articles show the H1 and the topic on a sheet of paper, and a page with an
@@ -15,6 +16,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import sharp from 'sharp';
 import { publishedPages } from './lib/content-index.mjs';
 
 const root = process.cwd();
@@ -22,7 +24,6 @@ const argIdx = process.argv.indexOf('--playwright');
 const candidates = [
   argIdx > -1 ? process.argv[argIdx + 1] : null,
   process.env.PLAYWRIGHT_PATH,
-  'C:/Users/DELLLA~1/AppData/Local/Temp/claude/c--portfolio/8a361d92-4110-4322-9463-b48f525cd232/scratchpad/tools/node_modules/playwright',
   'playwright',
 ].filter(Boolean);
 
@@ -37,6 +38,13 @@ if (!playwright) {
 }
 
 const template = pathToFileURL(path.join(root, 'scripts', 'og-template.html')).href;
+const mark = fs.readFileSync(path.join(root, 'src', 'icons', 'mark.svg'), 'utf8');
+/** Few colours and a small file: WhatsApp leaves out the preview of a heavy image. */
+const save = async (page, file) => {
+  await sharp(await page.screenshot({ type: 'png' })).png({ palette: true, quality: 92, effort: 9 }).toFile(file);
+  console.log(`og: wrote ${path.relative(root, file)} (${fs.statSync(file).size} bytes)`);
+};
+const picture = (file) => `data:image/webp;base64,${fs.readFileSync(path.join(root, file)).toString('base64')}`;
 const outDir = path.join(root, 'public', 'og');
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -81,20 +89,19 @@ try {
     const copy = json(`${locale}.json`);
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     await page.goto(template);
-    await page.evaluate(({ locale, og, name }) => {
+    await page.evaluate(({ locale, og, name, mark, shot }) => {
       document.documentElement.lang = locale;
       document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('index').textContent = og.cover_index;
+      document.body.className = 'cover';
+      document.getElementById('mark').innerHTML = mark;
+      document.getElementById('shot').src = shot;
       document.getElementById('name').textContent = name;
       document.getElementById('line').textContent = og.positioning_line;
-      document.getElementById('eyebrow-text').textContent = og.eyebrow;
       document.getElementById('url').textContent = og.url;
-    }, { locale, og: copy.og, name: copy.site.name });
-    await page.evaluate(() => document.fonts.ready);
+    }, { locale, og: copy.og, name: copy.site.name, mark, shot: picture('public/images/company-light.webp') });
+    await page.evaluate(() => Promise.all([document.fonts.ready, document.getElementById('shot').decode()]));
     await page.waitForTimeout(300);
-    const file = path.join(outDir, `${locale}.png`);
-    await page.screenshot({ path: file, type: 'png' });
-    console.log(`og: wrote ${path.relative(root, file)} (${fs.statSync(file).size} bytes)`);
+    await save(page, path.join(outDir, `${locale}.png`));
     await page.close();
   }
 
@@ -118,8 +125,8 @@ try {
     return `data:image/png;base64,${shot}`;
   };
   const tools = await browser.newContext({ viewport: { width: 640, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' });
-  const toolPicture = async (g, { picture, part, wait, before }) => {
-    if (picture) return `data:image/webp;base64,${fs.readFileSync(path.join(root, picture)).toString('base64')}`;
+  const toolPicture = async (g, { picture: file, part, wait, before }) => {
+    if (file) return picture(file);
     const screen = await tools.newPage();
     await screen.goto(`${origin}${g.locale === 'ar' ? '/ar' : ''}/${g.key}/`);
     await screen.evaluate(() => document.fonts.ready);
@@ -140,20 +147,19 @@ try {
     const shot = tool ? await toolPicture(g, tool) : article ? '' : await practiceScreen(g);
     const card = await cards.newPage();
     await card.goto(template);
-    await card.evaluate(({ locale, look, index, name, eyebrow, url, shot }) => {
+    await card.evaluate(({ locale, look, index, name, eyebrow, url, mark, shot }) => {
       document.documentElement.lang = locale;
       document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
       document.body.className = look;
+      document.getElementById('mark').innerHTML = mark;
       document.getElementById('index').textContent = index;
       document.getElementById('name').textContent = name;
       document.getElementById('eyebrow-text').textContent = eyebrow;
       document.getElementById('url').textContent = url;
       if (shot) document.getElementById('shot').src = shot;
-    }, { locale: g.locale, look: tool ? `guide tool ${tool.look ?? ''}` : article ? 'article' : 'guide', index: g.kind === 'article' ? doc.insights.topics[g.data.topic] : g.kind === 'service' ? g.data.breadcrumb : doc.guides.breadcrumb, name: g.data.h1, eyebrow: site.name, url: og.url, shot });
+    }, { locale: g.locale, look: tool ? `guide tool ${tool.look ?? ''}` : article ? 'article' : 'guide', index: g.kind === 'article' ? doc.insights.topics[g.data.topic] : g.kind === 'service' ? g.data.breadcrumb : doc.guides.breadcrumb, name: g.data.h1, eyebrow: site.name, url: og.url, mark, shot });
     await card.evaluate((shot) => Promise.all([document.fonts.ready, shot && document.getElementById('shot').decode()]), shot);
-    const file = path.join(outDir, `${g.key.replace(/\//g, '__')}.${g.locale}.png`);
-    await card.screenshot({ path: file, type: 'png' });
-    console.log(`og: wrote ${path.relative(root, file)} (${fs.statSync(file).size} bytes)`);
+    await save(card, path.join(outDir, `${g.key.replace(/\//g, '__')}.${g.locale}.png`));
     await card.close();
   };
   await Promise.all(Array.from({ length: 4 }, async () => { for (let g; (g = pages.shift()); ) await draw(g); }));

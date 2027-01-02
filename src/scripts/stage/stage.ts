@@ -4,6 +4,7 @@
  * It draws only while something moves and the picture is on screen.
  */
 import { buildCrane, buildModel, CENTRE, MAST, PARTS, ROOF, SIZE, type Box, type Part, type Tone } from './model';
+import { clamp, createCubes, createGround, createProgram, createShadow, GROUND_VERTEX, mix, rgb, settle, STRIDE, sunlight, type Program, type Rgb } from './gl';
 import { lookAt, multiply, normalise, orthographic, perspective, transform, type Mat4, type Vec3 } from './math';
 
 const VERTEX = `#version 300 es
@@ -19,20 +20,13 @@ void main() {
   v_l = u_light * vec4(p + n * .09, 1.);
   gl_Position = u_vp * vec4(p, 1.);
 }`;
-const SHADOW = `
-float lit(vec4 l) {
-  vec3 s = l.xyz / l.w * .5 + .5;
-  if (s.x < 0. || s.x > 1. || s.y < 0. || s.y > 1.) return 1.;
-  float t = 0.; vec2 px = vec2(1. / 1536.);
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) t += texture(u_shadow, vec3(s.xy + vec2(x, y) * px * 1.35, s.z - .0012));
-  return t / 9.;
-}`;
+const SHADOW_SIZE = 1536;
 const FRAGMENT = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 v_n; in vec2 v_f; flat in vec2 v_fs; flat in vec4 v_col; flat in vec3 v_misc; in vec4 v_l; in vec3 v_p;
 uniform sampler2DShadow u_shadow; uniform vec3 u_sun; uniform vec4 u_ink; uniform float u_lw; uniform vec3 u_ambient; uniform vec3 u_sunCol; uniform float u_night;
 out vec4 o;
-${SHADOW}
+${sunlight(SHADOW_SIZE)}
 void main() {
   vec2 w = max(fwidth(v_f), vec2(1e-5));
   vec2 px = min(v_f, v_fs - v_f) / w; vec2 face = v_fs / w;
@@ -61,13 +55,10 @@ void main() {
   a = max(a, line * .55);
   o = vec4(c * a, a);
 }`;
-const GROUND_V = `#version 300 es
-in vec2 a_q; uniform mat4 u_vp; uniform mat4 u_light; uniform vec2 u_centre; out vec2 v_g; out vec4 v_l;
-void main() { v_g = a_q * 46.; vec3 p = vec3(v_g + u_centre, 0.); v_l = u_light * vec4(p + vec3(0., 0., .05), 1.); gl_Position = u_vp * vec4(p, 1.); }`;
 const GROUND_F = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec2 v_g; in vec4 v_l; uniform sampler2DShadow u_shadow; uniform vec3 u_line; uniform vec4 u_shade; uniform vec4 u_plate; out vec4 o;
-${SHADOW}
+${sunlight(SHADOW_SIZE)}
 void main() {
   float r = length(v_g); float fade = 1. - smoothstep(20., 40., r);
   vec2 g = abs(fract(v_g / 2.5 - .5) - .5) / fwidth(v_g / 2.5); vec2 G = abs(fract(v_g / 12.5 - .5) - .5) / fwidth(v_g / 12.5);
@@ -83,10 +74,6 @@ void main() {
 const DEPTH_F = `#version 300 es
 precision mediump float; flat in vec3 v_misc; void main() { if (v_misc.x == 1. || v_misc.x == 2.) discard; }`;
 
-type Rgb = [number, number, number];
-const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Rgb;
-const mix = (a: Rgb, b: Rgb, t: number): Rgb => [0, 1, 2].map((i) => a[i]! + (b[i]! - a[i]!) * t) as Rgb;
-
 interface Palette { tones: Record<Tone, Rgb>; alarm: Rgb; ghost: Rgb; wait: Rgb; ink: [number, number, number, number]; ambient: Rgb; sun: Rgb; line: Rgb; shade: [number, number, number, number]; plate: [number, number, number, number]; night: number }
 const tones = (t: Record<Tone, string>) => Object.fromEntries(Object.entries(t).map(([k, v]) => [k, rgb(v)])) as Record<Tone, Rgb>;
 const LIGHT: Palette = {
@@ -100,24 +87,8 @@ const DARK: Palette = {
   line: rgb('#2F3740'), shade: [...rgb('#000000'), 0.5], plate: [...rgb('#1B2026'), 0.75], night: 1,
 };
 
-const CUBE = (() => {
-  const v: number[] = [];
-  const face = (n: number[], a: number[], b: number[], c: number[], d: number[]) => { for (const p of [a, b, c, a, c, d]) v.push(...p, ...n); };
-  face([0, 0, 1], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]);
-  face([0, 0, -1], [0, 1, 0], [1, 1, 0], [1, 0, 0], [0, 0, 0]);
-  face([0, -1, 0], [0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]);
-  face([0, 1, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1], [1, 1, 1]);
-  face([-1, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1]);
-  face([1, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]);
-  return new Float32Array(v);
-})();
-
 const SUN = normalise([-0.5, -0.72, 0.82]);
-const STRIDE = 13;
-const SHADOW_SIZE = 1536;
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - (1 - t) ** 3;
-const settle = (t: number) => (t >= 1 ? 1 : 1 - (1 - t) ** 3 * Math.cos(t * 5));
 
 export interface StageOptions {
   /** Called after every drawn frame; `place` gives the position of a point of the building on the picture, in CSS pixels. */
@@ -146,50 +117,12 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
   const model = buildModel();
   const crane = buildCrane();
 
-  const compile = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const program = (v: string, f: string) => {
-    const p = gl.createProgram()!;
-    gl.attachShader(p, compile(gl.VERTEX_SHADER, v));
-    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, f));
-    ['a_v', 'a_n', 'i_pos', 'i_size', 'i_col', 'i_misc'].forEach((n, i) => v === VERTEX && gl.bindAttribLocation(p, i, n));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link');
-    const at = new Map<string, WebGLUniformLocation | null>();
-    return { p, u: (n: string) => { if (!at.has(n)) at.set(n, gl.getUniformLocation(p, n)); return at.get(n)!; } };
-  };
-  let solid: ReturnType<typeof program>, depth: typeof solid, ground: typeof solid;
-  try { solid = program(VERTEX, FRAGMENT); depth = program(VERTEX, DEPTH_F); ground = program(GROUND_V, GROUND_F); } catch { return null; }
+  let solid: Program, depth: Program, ground: Program;
+  try { solid = createProgram(gl, VERTEX, FRAGMENT); depth = createProgram(gl, VERTEX, DEPTH_F); ground = createProgram(gl, GROUND_VERTEX, GROUND_F); } catch { return null; }
 
-  // geometry: one cube, drawn once per box
-  const vao = gl.createVertexArray()!;
-  gl.bindVertexArray(vao);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, CUBE, gl.STATIC_DRAW);
-  for (const [i, o] of [[0, 0], [1, 12]] as const) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, o); }
-  const boxes = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, boxes);
-  const pointAt = (first: number) => {
-    gl.bindBuffer(gl.ARRAY_BUFFER, boxes);
-    let o = first * STRIDE * 4;
-    for (const [i, n] of [[2, 3], [3, 3], [4, 4], [5, 3]] as const) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, STRIDE * 4, o); gl.vertexAttribDivisor(i, 1); o += n * 4; }
-  };
-  const floor = gl.createVertexArray()!;
-  gl.bindVertexArray(floor);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
-  const q = gl.getAttribLocation(ground.p, 'a_q');
-  gl.enableVertexAttribArray(q);
-  gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
-
-  const shadow = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, shadow);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SHADOW_SIZE, SHADOW_SIZE, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
-  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]] as const) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  const target = gl.createFramebuffer();
-  gl.bindFramebuffer(gl.FRAMEBUFFER, target);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadow, 0);
-  gl.drawBuffers([gl.NONE]);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const cubes = createCubes(gl);
+  const floor = createGround(gl, ground);
+  const shadow = createShadow(gl, SHADOW_SIZE);
 
   // state
   const n = PARTS.length;
@@ -303,14 +236,12 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
     const h = Math.round(height * ratio);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     fill(camera());
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, boxes);
-    gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    cubes.load(data);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
 
     // what the sun sees
-    gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.target);
     gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(depth.p);
@@ -319,8 +250,7 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
     gl.uniform2f(depth.u('u_pivot'), MAST.x, MAST.y);
     gl.enable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(1.5, 3);
-    pointAt(0);
-    gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, solids);
+    cubes.draw(0, solids);
     gl.disable(gl.POLYGON_OFFSET_FILL);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -329,7 +259,7 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.bindTexture(gl.TEXTURE_2D, shadow);
+    gl.bindTexture(gl.TEXTURE_2D, shadow.texture);
 
     gl.useProgram(ground.p);
     gl.bindVertexArray(floor);
@@ -344,7 +274,7 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
     gl.depthMask(true);
 
     gl.useProgram(solid.p);
-    gl.bindVertexArray(vao);
+    gl.bindVertexArray(cubes.vao);
     gl.uniformMatrix4fv(solid.u('u_vp'), false, vp);
     gl.uniformMatrix4fv(solid.u('u_light'), false, light);
     gl.uniform2f(solid.u('u_pivot'), MAST.x, MAST.y);
@@ -354,11 +284,10 @@ export function createStage(canvas: HTMLCanvasElement, options: StageOptions = {
     gl.uniform3fv(solid.u('u_ambient'), palette.ambient);
     gl.uniform3fv(solid.u('u_sunCol'), palette.sun);
     gl.uniform1f(solid.u('u_night'), palette.night);
-    pointAt(0);
-    gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, solids);
+    cubes.draw(0, solids);
     gl.depthMask(false);
-    if (ghosts) { gl.disable(gl.CULL_FACE); pointAt(solids); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, ghosts); gl.enable(gl.CULL_FACE); }
-    if (glass) { pointAt(solids + ghosts); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, glass); }
+    if (ghosts) { gl.disable(gl.CULL_FACE); cubes.draw(solids, ghosts); gl.enable(gl.CULL_FACE); }
+    if (glass) { cubes.draw(solids + ghosts, glass); }
     gl.depthMask(true);
     options.onFrame?.((p) => { const c = transform(vp, p); return { x: ((c[0] / c[3]) * 0.5 + 0.5) * width, y: (0.5 - (c[1] / c[3]) * 0.5) * height }; });
   }

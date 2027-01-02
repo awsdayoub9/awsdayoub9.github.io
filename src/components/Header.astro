@@ -1,6 +1,6 @@
 ---
 /**
- * Running head: wordmark, the primary items linking to PAGES (Services, Work, How I work, Odoo guide, Insights,
+ * Running head: the mark (it draws itself on the home page) and the name, the primary items linking to PAGES (Services, Work, How I work, Odoo guide, Insights,
  * About, FAQ), theme toggle, language switcher, one hard CTA (desktop) or the burger menu (mobile). Contact is
  * listed in the burger menu only: on desktop the CTA beside the items goes to the same place. Item hrefs fall back to the home anchor while a locale's page is still missing.
  */
@@ -9,6 +9,7 @@ import { t, tk, localeUrl, anchorUrl, type Locale } from '../i18n';
 import { navItems, type NavKey } from '../seo/pages';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitch from './LangSwitch.astro';
+import Mark from '../icons/mark.svg';
 import Burger from '../icons/burger.svg';
 
 interface Props {
@@ -26,8 +27,8 @@ const items = await navItems(locale);
 <header class="site-header">
   <div class="doc">
     <a href={localeUrl(locale)} class="wordmark" aria-label={c.site.wordmark_aria}>
+      <Mark class={path === '' ? 'mark mark--drawn' : 'mark'} aria-hidden="true" focusable="false" />
       <span>{c.site.name}</span>
-      <span class="mono" aria-hidden="true">{c.site.wordmark_eyebrow}</span>
     </a>
     <nav class="site-nav" aria-label={c.nav.primary_label}>
       <ul>

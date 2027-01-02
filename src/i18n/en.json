@@ -92,13 +92,85 @@
     "cta_primary": "Message on WhatsApp",
     "cta_secondary": "See how an engagement runs",
     "microcopy": "Discovery first. Written scope, then the quote.",
-    "email_line": "Or email {email}",
-    "portrait_alt": "Aws Dayoub",
-    "caption_1": "Aws Dayoub — Latakia, Syria",
-    "caption_2": "UTC+3 · AR · EN · DE"
+    "email_line": "Or email {email}"
+  },
+  "company": {
+    "picture": "Three-dimensional model of a small company: a shop, a warehouse, an accounts office and two trucks, with one system above them",
+    "hint": "Drag to turn",
+    "pause": "Pause the movement",
+    "resume": "Resume the movement",
+    "sell": "Sell an item",
+    "buy": "Buy from the supplier",
+    "system": "System",
+    "note": "A small company at work, with sample figures. Sell one item and watch the stock, the invoice and the journal entry move with it.",
+    "tags": {
+      "shop": "Sales",
+      "store": "Stock",
+      "office": "Revenue",
+      "hub": "Odoo"
+    },
+    "orders": {
+      "zero": "no orders yet",
+      "one": "one order",
+      "other": "{n} orders"
+    },
+    "items": {
+      "zero": "none left",
+      "one": "one item",
+      "other": "{n} items"
+    },
+    "gap": "Book {book} · Actual {real}",
+    "money": "SAR {n}",
+    "sale": [
+      "Order recorded",
+      "Stock issued",
+      "Invoice created",
+      "Entry posted"
+    ],
+    "purchase": [
+      "Supplier arrives",
+      "Stock received",
+      "Vendor bill",
+      "Entry posted"
+    ],
+    "entry": "Latest journal entry",
+    "debit": "Dr",
+    "credit": "Cr",
+    "accounts": {
+      "receivable": "Accounts receivable",
+      "sales": "Sales",
+      "vat": "VAT",
+      "cost": "Cost of goods sold",
+      "stock": "Inventory",
+      "payable": "Accounts payable",
+      "capital": "Capital"
+    },
+    "say": {
+      "start": "Try one sale and follow what it sets off",
+      "customer": "A customer walks in and picks an item",
+      "recorded": "The salesperson records the order, once",
+      "shared": "The warehouse and the accountant know at the same moment",
+      "sold": "One sale, four steps, nothing typed twice",
+      "low": "{n} items left, the minimum. The system prepares the purchase order by itself.",
+      "supplier": "The supplier's truck brings six items",
+      "bought": "Stock is up, and the vendor bill and its entry are recorded",
+      "full": "There is no room for six more items. Sell some first.",
+      "empty": "The shelf is empty. Buy from the supplier first.",
+      "lost": "The shelf is empty and the book still says {n}. The sale is lost, and the customer with it.",
+      "off": "The system is off. Sell an item now and watch the stock.",
+      "paper": "The salesperson writes the order on paper",
+      "unseen": "The item left the warehouse, and the book does not know",
+      "nobill": "No invoice, no entry. The accountant finds out at month end.",
+      "untold": "The goods arrived, and the book does not know",
+      "counted": "The system is back. After a stock count, the book matches the shelf again.",
+      "back": "The system is back, and the departments are connected again"
+    }
   },
   "facts": {
-    "caption": "Experience and credentials",
+    "h2": "About me",
+    "text": "I am Aws Dayoub. I run the requirements session, write the specification and build what it describes, so you deal with one person from the first call to support after go-live.",
+    "more": "More about me",
+    "portrait_alt": "Aws Dayoub, Odoo developer and ERP consultant",
     "aria_label": "Experience and credentials",
     "items": [
       "iLines Solutions, Riyadh — current, remote",
@@ -887,9 +959,7 @@
   },
   "og": {
     "alt": "Aws Dayoub — Odoo developer and ERP functional consultant, from requirements to go-live.",
-    "eyebrow": "Odoo developer · ERP functional consultant",
     "positioning_line": "Odoo, from requirements to go-live — and supported after it.",
-    "cover_index": "§ 00 · Cover",
     "url": "awsdayoub9.github.io"
   },
   "jsonld": {

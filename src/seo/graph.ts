@@ -66,6 +66,7 @@ export function professionalService(locale: Locale): Node {
     '@id': ID.service,
     name: j.service_name,
     url: `${site.url}/`,
+    logo: `${site.url}/icon-512.png`,
     image: `${site.url}/og/portrait.jpg`,
     telephone: `+${site.phoneDigits}`,
     email: `mailto:${site.email}`,

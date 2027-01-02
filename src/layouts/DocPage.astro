@@ -10,6 +10,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Chip from '../components/Chip.astro';
+import Portrait from '../components/Portrait.astro';
 import { whatsappLink, mailtoLink } from '../config/site';
 import { t, td, bidi, absoluteUrl, localeUrl, formatDate, isoDate, type Locale } from '../i18n';
 import { webPage, breadcrumbList, article as articleNode, faqPage, service, webApplication, ID, type Node, type Crumb } from '../seo/graph';
@@ -40,7 +41,7 @@ interface Props {
   cta: { heading: string; body: string; whatsapp_label: string; email_label: string; whatsapp_prefill?: string };
   current?: NavKey;
   hasTwin?: boolean;
-  /** About page: ProfilePage + og:type profile. */
+  /** About page: the portrait beside the title, ProfilePage + og:type profile. */
   profile?: boolean;
   /** Further JSON-LD nodes of the page (guides: HowTo steps; guides hub: ItemList). */
   extraGraph?: Node[];
@@ -101,7 +102,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
         </div>
       </div>
       <div class="spec__body docpage__body">
-        <header class="docpage__head">
+        <header class:list={['docpage__head', { 'docpage__head--portrait': p.profile }]}>
           <h1 id="doc-h1">{p.h1}</h1>
           <p class="docpage__lead">{bidi(p.lead)}</p>
           {isArticle && (
@@ -114,6 +115,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
           {isArticle && (p.tags?.length ?? 0) > 0 && (
             <ul class="chips docpage__tags" aria-label={d.tags}>{p.tags!.map((tg) => <Chip noCase>{tg}</Chip>)}</ul>
           )}
+          {p.profile && <Portrait alt={c.facts.portrait_alt} loading="eager" />}
         </header>
         <slot name="before-body" />
         <div class="doc-body"><slot /></div>

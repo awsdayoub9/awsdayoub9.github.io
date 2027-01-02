@@ -14,7 +14,9 @@
   .name { position: absolute; inset-block-start: 176px; inset-inline-start: 84px; inset-inline-end: 84px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 72px; line-height: 1.1; letter-spacing: -.01em; margin: 0; }
   .line { position: absolute; inset-block-start: 284px; inset-inline-start: 84px; inset-inline-end: 84px; font-size: 32px; line-height: 1.35; max-inline-size: 26ch; margin: 0; color: #1A1F26; }
   .eyebrow { position: absolute; inset-block-end: 82px; inset-inline-start: 84px; }
-  .dot { display: inline-block; inline-size: 12px; block-size: 12px; border-radius: 50%; background: #0E5C58; margin-inline-end: 12px; vertical-align: middle; }
+  .mark { display: inline-block; vertical-align: middle; margin-inline-end: 10px; inline-size: 44px; block-size: 44px; margin-block: -12px; color: #0E5C58; }
+  .mark svg { display: block; inline-size: 100%; block-size: 100%; }
+  .mark__dot--end { fill: #B9842C; }
   .url { position: absolute; inset-block-end: 82px; inset-inline-end: 84px; text-transform: none; letter-spacing: 0; color: #0E5C58; }
   html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
   html[lang="ar"] .mono { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; text-transform: none; letter-spacing: 0; font-weight: 600; }
@@ -36,6 +38,16 @@
   .bare .shot { border: 0; box-shadow: none; inline-size: 620px; inset-inline-start: 560px; mask-image: linear-gradient(#000 82%, transparent), linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
   .tool .name { font-size: 46px; }
   html[lang="ar"] .tool .name { font-size: 42px; }
+  /* the cover: the mark and the name, beside the living company of the home page */
+  .cover .frame, .cover .index { display: none; }
+  .cover .shot { display: block; position: absolute; inset-inline-start: 474px; inset-block-start: 2px; inline-size: 752px; mask-image: linear-gradient(#000 86%, transparent), linear-gradient(to right, transparent, #000 14%, #000 90%, transparent); mask-composite: intersect; }
+  .cover .eyebrow { inset-block: 84px auto; inset-inline-start: 64px; }
+  .cover .mark { inline-size: 124px; block-size: 124px; margin: 0 -8px; }
+  .cover .name { inset-block-start: 222px; inset-inline-start: 64px; font-size: 68px; }
+  .cover .line { inset-block-start: 314px; inset-inline-start: 64px; max-inline-size: 390px; font-size: 31px; text-wrap: balance; }
+  .cover .url { inset-block-end: 64px; inset-inline: 64px auto; font-size: 25px; }
+  html[lang="ar"] .cover .name { inset-block-start: 204px; }
+  html[lang="ar"] .cover .line { inset-block-start: 306px; }
   /* articles: the title on a sheet of paper with a folded corner */
   .article .frame { inset: 44px; border: 0; background: #fff; clip-path: polygon(0 0, calc(100% - 92px) 0, 100% 92px, 100% 100%, 0 100%); }
   .article .frame::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; inline-size: 92px; block-size: 92px; background: #DDE9E7; clip-path: polygon(0 0, 100% 100%, 0 100%); }
@@ -54,7 +66,7 @@
   <div class="mono index" id="index"></div>
   <h1 class="name" id="name"></h1>
   <p class="line" id="line"></p>
-  <div class="mono eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrow-text"></span></div>
+  <div class="mono eyebrow" id="eyebrow"><span class="mark" id="mark"></span><span id="eyebrow-text"></span></div>
   <div class="mono url" id="url"></div>
   <img class="shot" id="shot" alt="" />
 </body>
